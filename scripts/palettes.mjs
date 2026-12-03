@@ -59,6 +59,48 @@ export const PALETTES = {
     },
     shadow: LIGHT_SHADOW("205 30% 20%"),
   },
+  sunshine: {
+    label: "Sunshine",
+    note: "Warm cream, sunny yellow panels, cobalt blue links, strawberry buttons.",
+    scheme: "light",
+    c: {
+      ground: "#fff9e8", "ground-950": "#ffefbf", "ground-850": "#fffdf5", "ground-800": "#ffffff", "ground-700": "#fff1c9",
+      panel: "#ffd23f", "panel-700": "#f5c518", "panel-400": "#ffe07a", "panel-200": "#8a7a3a",
+      text: "#1b1a2e", "text-muted": "#3f3d55", "text-subtle": "#57546c",
+      accent: "#1d47c4", "accent-hover": "#163ba8", "accent-pressed": "#1a40b2",
+      spark: "#c8243f", "spark-hover": "#ab1d35", "spark-pressed": "#97182e",
+      danger: "#b3122e", success: "#1d6b34",
+    },
+    shadow: LIGHT_SHADOW("45 60% 30%"),
+  },
+  tropical: {
+    label: "Tropical",
+    note: "Mint white, turquoise panels, deep ocean links, hot pink buttons.",
+    scheme: "light",
+    c: {
+      ground: "#effaf8", "ground-950": "#d4f3ed", "ground-850": "#f8fdfc", "ground-800": "#ffffff", "ground-700": "#dff5f1",
+      panel: "#5ee0c8", "panel-700": "#45d4ba", "panel-400": "#8debd9", "panel-200": "#4f8a80",
+      text: "#0f2329", "text-muted": "#32494f", "text-subtle": "#4a6066",
+      accent: "#0a5478", "accent-hover": "#074260", "accent-pressed": "#084b6b",
+      spark: "#c41d6e", "spark-hover": "#a8175d", "spark-pressed": "#93134f",
+      danger: "#b3122e", success: "#1d6b34",
+    },
+    shadow: LIGHT_SHADOW("170 50% 20%"),
+  },
+  coral: {
+    label: "Coral Pop",
+    note: "Blush white, coral panels, violet links, bright orange buttons.",
+    scheme: "light",
+    c: {
+      ground: "#fff4f0", "ground-950": "#ffe1d6", "ground-850": "#fffaf8", "ground-800": "#ffffff", "ground-700": "#ffe8df",
+      panel: "#ffa285", "panel-700": "#ff8f6e", "panel-400": "#ffbea9", "panel-200": "#9a6656",
+      text: "#24131a", "text-muted": "#4a3138", "text-subtle": "#62484f",
+      accent: "#5a1aa6", "accent-hover": "#47128a", "accent-pressed": "#501697",
+      spark: "#b83a0a", "spark-hover": "#9c3008", "spark-pressed": "#862906",
+      danger: "#a8102b", success: "#1d6b34",
+    },
+    shadow: LIGHT_SHADOW("10 60% 30%"),
+  },
 };
 
 // Same math and pairings as scripts/contrast.mjs.

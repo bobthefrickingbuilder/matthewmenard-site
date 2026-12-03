@@ -31,5 +31,38 @@
       "#0a5c68",
       "#b83e26"
     ]
+  },
+  "sunshine": {
+    "label": "Sunshine",
+    "note": "Warm cream, sunny yellow panels, cobalt blue links, strawberry buttons.",
+    "swatches": [
+      "#fff9e8",
+      "#ffd23f",
+      "#1b1a2e",
+      "#1d47c4",
+      "#c8243f"
+    ]
+  },
+  "tropical": {
+    "label": "Tropical",
+    "note": "Mint white, turquoise panels, deep ocean links, hot pink buttons.",
+    "swatches": [
+      "#effaf8",
+      "#5ee0c8",
+      "#0f2329",
+      "#0a5478",
+      "#c41d6e"
+    ]
+  },
+  "coral": {
+    "label": "Coral Pop",
+    "note": "Blush white, coral panels, violet links, bright orange buttons.",
+    "swatches": [
+      "#fff4f0",
+      "#ffa285",
+      "#24131a",
+      "#5a1aa6",
+      "#b83a0a"
+    ]
   }
 }
