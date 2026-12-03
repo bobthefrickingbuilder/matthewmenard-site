@@ -91,7 +91,7 @@
   max-width: 30ch;
 }
 
-/* The photo: a print laid on the page, a little turned. */
+/* The photo: a print laid on the page. */
 .hero__photo {
   position: relative;
   justify-self: center;
@@ -102,7 +102,6 @@
   border-radius: var(--radius-m);
   background: var(--ground-700);
   box-shadow: var(--shadow-3);
-  rotate: 1.5deg;
 }
 
 @media (min-width: 56rem) {
@@ -374,7 +373,6 @@
 @keyframes photo-settle {
   from {
     translate: 0 1.5rem;
-    rotate: 4deg;
   }
 }
 
