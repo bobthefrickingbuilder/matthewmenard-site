@@ -54,84 +54,39 @@ if (strip) {
   strip.addEventListener("dragstart", (e) => e.preventDefault());
 }
 
-// Singer / Composer / Conductor: each bio slides open and closed instead of jumping.
-// The <details> element still does the real work, so it opens without JS too.
-if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
-  for (const details of document.querySelectorAll(".role")) {
-    const summary = details.querySelector("summary");
-    const bio = details.querySelector(".role__bio");
-    let running = null;
-
-    summary.addEventListener("click", (event) => {
-      event.preventDefault();
-      // A closed bio still reports its full height, so it starts from 0 unless it is open or mid-slide.
-      const from = details.open ? bio.getBoundingClientRect().height : 0;
-      running?.cancel();
-      const opening = !details.open || details.classList.contains("is-closing");
-      details.classList.remove("is-closing");
-      if (opening) details.open = true;
-      else details.classList.add("is-closing");
-
-      const to = opening ? bio.scrollHeight : 0;
-      bio.style.overflow = "hidden";
-      running = bio.animate(
-        [
-          { height: `${from}px`, opacity: opening && from === 0 ? 0 : 1 },
-          { height: `${to}px`, opacity: opening ? 1 : 0 },
-        ],
-        { duration: opening ? 520 : 380, easing: EASE }
-      );
-      if (opening) {
-        [...bio.children].forEach((child, i) =>
-          child.animate([{ transform: "translateY(0.6rem)", opacity: 0 }, { transform: "none", opacity: 1 }],
-            { duration: 520, delay: 60 + i * 70, easing: EASE, fill: "backwards" }));
-      }
-      running.onfinish = () => {
-        running = null;
-        bio.style.overflow = "";
-        if (!opening) {
-          details.open = false;
-          details.classList.remove("is-closing");
-        }
-      };
+// Hero photo: ink-shaped holes open in the paper over it, one after another, until the
+// photo shows in full; then the paper is removed. Waits for the intro when it plays.
+// With reduced motion the paper is never drawn (home.css), so the photo shows at once.
+const ink = document.querySelector("[data-ink]");
+if (ink) {
+  const drops = [...ink.querySelectorAll("circle")];
+  const run = () => {
+    const start = performance.now();
+    const GROW = 2000;
+    const STAGGER = 260;
+    const step = (now) => {
+      let done = true;
+      drops.forEach((drop, i) => {
+        const t = Math.min(1, Math.max(0, (now - start - i * STAGGER) / GROW));
+        if (t < 1) done = false;
+        drop.setAttribute("r", (1 - (1 - t) ** 3) * 120);
+      });
+      if (done) ink.remove();
+      else requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  const root = document.documentElement;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) ink.remove();
+  else if (!root.classList.contains("intro-on")) setTimeout(run, 350);
+  else {
+    const watch = new MutationObserver(() => {
+      if (root.classList.contains("intro-on")) return;
+      watch.disconnect();
+      setTimeout(run, 200);
     });
+    watch.observe(root, { attributes: true, attributeFilter: ["class"] });
   }
-}
-
-// Hero panels: the open panel moves to the next role every few seconds. Hovering or
-// focusing a panel opens it and pauses the turns until the pointer leaves the hero.
-// No turns with reduced motion or while the hero is off screen.
-const hero = document.querySelector("[data-hero]");
-if (hero) {
-  const panels = [...hero.querySelectorAll(".hero__panel")];
-  const TURN = 5000;
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let current = 0;
-  let timer = 0;
-  let visible = true;
-
-  const open = (n) => {
-    current = n;
-    panels.forEach((panel, i) => panel.classList.toggle("is-active", i === n));
-  };
-  const stop = () => clearInterval(timer);
-  const start = () => {
-    stop();
-    if (still || !visible) return;
-    timer = setInterval(() => open((current + 1) % panels.length), TURN);
-  };
-
-  panels.forEach((panel, i) => {
-    panel.addEventListener("pointerenter", () => { stop(); open(i); });
-    panel.addEventListener("focus", () => { stop(); open(i); });
-    panel.addEventListener("blur", start);
-  });
-  hero.addEventListener("pointerleave", start);
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    start();
-  }).observe(hero);
 }
 
 // Scroll button: glides to the section under the hero, and fades out once the page
