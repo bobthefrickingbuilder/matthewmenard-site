@@ -84,3 +84,11 @@ for (const form of document.querySelectorAll("[data-form]")) {
     }
   });
 }
+
+// /contact?topic=website chooses "A website" in the Topic list (matched on any word of the option).
+const wanted = new URLSearchParams(location.search).get("topic");
+const topic = document.querySelector('select[name="topic"]');
+if (wanted && topic) {
+  const match = [...topic.options].find((o) => o.value && o.text.toLowerCase().split(/\W+/).includes(wanted.toLowerCase()));
+  if (match) topic.value = match.value;
+}

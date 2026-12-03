@@ -19,7 +19,7 @@ function origin(req) {
 async function start(req, res, stripe) {
   const isForm = (req.headers["content-type"] || "").includes("application/x-www-form-urlencoded");
   const fail = (message) =>
-    isForm ? res.status(400).send(`${message} Go back and try again, or email mmenardproduction@gmail.com.`) : res.status(400).json({ error: message });
+    isForm ? res.status(400).send(`${message} Go back and try again, or use the contact form at matthewmenardmusic.com/contact.`) : res.status(400).json({ error: message });
   const body = req.body && typeof req.body === "object" ? req.body : {};
   const base = origin(req);
   const common = {
@@ -84,7 +84,7 @@ async function download(req, res, stripe) {
   } catch (error) {
     return res.status(404).send("Order not found.");
   }
-  if (!unlocks(session)) return res.status(403).send("This chapter unlocks with a coffee of $5 or more. Email mmenardproduction@gmail.com if something looks wrong.");
+  if (!unlocks(session)) return res.status(403).send("This chapter unlocks with a coffee of $5 or more. Use the contact form at matthewmenardmusic.com/contact if something looks wrong.");
   const data = await readFile(path.join(process.cwd(), "private-book", file.file));
   res.setHeader("Content-Type", file.id === "zip" ? "application/zip" : "application/pdf");
   res.setHeader("Content-Disposition", `attachment; filename="${file.file}"`);
@@ -95,7 +95,7 @@ async function download(req, res, stripe) {
 async function manage(req, res, stripe) {
   const customer = String(req.query.manage);
   if (!/^cus_[A-Za-z0-9]{6,60}$/.test(customer) || !d.validSignature(customer, req.query.sig)) {
-    return res.status(404).send("This link is not valid. Email mmenardproduction@gmail.com and Matthew will cancel or change it for you.");
+    return res.status(404).send("This link is not valid. Use the contact form at matthewmenardmusic.com/contact and Matthew will cancel or change it for you.");
   }
   const portal = await stripe.billingPortal.sessions.create({
     customer,
@@ -117,6 +117,6 @@ module.exports = async function handler(req, res) {
     return res.status(405).send("Method not allowed");
   } catch (error) {
     console.error("donate", error.message);
-    return res.status(502).send("Something went wrong with the payment page. Try again, or email mmenardproduction@gmail.com.");
+    return res.status(502).send("Something went wrong with the payment page. Try again, or use the contact form at matthewmenardmusic.com/contact.");
   }
 };

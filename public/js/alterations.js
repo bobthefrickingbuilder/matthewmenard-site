@@ -122,7 +122,7 @@ form.addEventListener("submit", async (event) => {
     status.textContent = `Sent. Your request number is ${data.id}. A confirmation is on its way to your email.`;
     await load();
   } catch (error) {
-    status.textContent = `${error.message} You can also email mmenardproduction@gmail.com.`;
+    status.textContent = `${error.message} You can also use the contact form at matthewmenardmusic.com/contact.`;
   } finally {
     button.disabled = false;
   }
@@ -160,4 +160,4 @@ async function start() {
   await load(linkKey);
 }
 
-start().catch(() => showSignin("The page could not load. Refresh, or email mmenardproduction@gmail.com."));
+start().catch(() => showSignin("The page could not load. Refresh, or use the contact form at matthewmenardmusic.com/contact."));

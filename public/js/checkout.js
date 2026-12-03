@@ -59,7 +59,7 @@ payButton.addEventListener("click", async () => {
     if (!res.ok || !data.url) throw new Error(data.error);
     location.href = data.url;
   } catch (error) {
-    status.textContent = `${error.message || "Could not start checkout."} Try again, or email mmenardproduction@gmail.com.`;
+    status.textContent = `${error.message || "Could not start checkout."} Try again, or use the contact form at matthewmenardmusic.com/contact.`;
     payButton.disabled = false;
   }
 });

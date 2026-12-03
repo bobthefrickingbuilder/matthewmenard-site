@@ -60,7 +60,7 @@ module.exports = async function handler(req, res) {
       });
     } catch (error) {
       console.error("alterations signin mail", error.message);
-      return res.status(500).json({ ok: false, message: "The sign-in email could not be sent. Email mmenardproduction@gmail.com instead." });
+      return res.status(500).json({ ok: false, message: "The sign-in email could not be sent. Use the contact form at matthewmenardmusic.com/contact instead." });
     }
     return res.status(200).json(answer);
   }

@@ -19,7 +19,7 @@ module.exports = async function handler(req, res) {
     return res.status(404).send("Order not found.");
   }
   if (!result || !result.paid || !result.ids.includes(product.id)) {
-    return res.status(403).send("This download needs a completed purchase. Email mmenardproduction@gmail.com if something looks wrong.");
+    return res.status(403).send("This download needs a completed purchase. Use the contact form at matthewmenardmusic.com/contact if something looks wrong.");
   }
 
   const pdf = await readFile(path.join(process.cwd(), "private-scores", product.file));

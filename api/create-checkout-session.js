@@ -11,7 +11,7 @@ module.exports = async function handler(req, res) {
 
   const isForm = (req.headers["content-type"] || "").includes("application/x-www-form-urlencoded");
   const fail = (status, message) =>
-    isForm ? res.status(status).send(`${message} Go back and try again, or email mmenardproduction@gmail.com.`) : res.status(status).json({ error: message });
+    isForm ? res.status(status).send(`${message} Go back and try again, or use the contact form at matthewmenardmusic.com/contact.`) : res.status(status).json({ error: message });
 
   const stripe = stripeClient();
   if (!stripe) return fail(500, "Checkout is not configured yet.");
