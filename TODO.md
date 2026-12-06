@@ -2,6 +2,12 @@
 
 Everything waiting on Matthew, with the file it affects. Kept current every phase.
 
+## 2026-12-06: New-client form (/intake)
+
+- Private form for new website clients at /intake: six steps with tap-to-pick buttons, "Add another" rows for recordings and performances, answers saved in the client's browser until sent. Answers email to you (Reply-To is the client) and the client gets a fixed-wording confirmation.
+- Files: clients paste a shared-folder link for now. Direct uploads wait on the storage decision (NAS or Google Drive).
+- [ ] Send one real test from the preview and check both emails arrive.
+
 ## Colours (2026-10-24)
 
 - Site colours changed from Bass Violet (purple) to Chapel Green: forest green, moss, sage, copper. All 45 contrast pairings pass. Icons and the link preview image rebuilt to match.

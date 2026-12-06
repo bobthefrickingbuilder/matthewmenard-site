@@ -1,0 +1,223 @@
+/* New-client form (/intake): steps, progress bar, choice chips, "Add another" rows. */
+
+.intake {
+  max-width: 44rem;
+  margin-block-end: var(--space-2xl);
+}
+
+.intake__step {
+  display: grid;
+  gap: var(--space-m);
+}
+
+/* Without JS every step shows, one after another. */
+.intake:not(.intake--steps) .intake__step + .intake__step {
+  padding-block-start: var(--space-l);
+  border-block-start: 1px solid var(--color-border-subtle);
+}
+
+.intake__title {
+  margin-block-end: var(--space-2xs);
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  line-height: var(--leading-snug);
+  color: var(--color-heading);
+}
+
+.intake__title:focus {
+  outline: none;
+}
+
+/* ---- Progress ------------------------------------------------------------- */
+.intake__progress {
+  display: grid;
+  gap: var(--space-2xs);
+}
+
+.intake__step-label {
+  font-size: var(--step--1);
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.intake__progress progress {
+  appearance: none;
+  width: 100%;
+  height: 0.5rem;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--panel);
+  overflow: hidden;
+}
+
+.intake__progress progress::-webkit-progress-bar {
+  background: var(--panel);
+  border-radius: var(--radius-pill);
+}
+
+.intake__progress progress::-webkit-progress-value {
+  background: var(--accent);
+  border-radius: var(--radius-pill);
+  transition: width var(--dur-med) var(--ease-out);
+}
+
+.intake__progress progress::-moz-progress-bar {
+  background: var(--accent);
+  border-radius: var(--radius-pill);
+}
+
+/* ---- Choice chips (radio and checkbox buttons) ----------------------------- */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
+  margin-block-start: var(--space-3xs);
+}
+
+.chip {
+  position: relative;
+  display: inline-flex;
+}
+
+/* The real input stays in place for keyboards and screen readers, under the label. */
+.chip input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.chip span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  min-height: 2.75rem; /* 44px touch target. */
+  padding: 0.5em 1.1em;
+  border: 1.5px solid var(--color-border-control);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-2);
+  color: var(--color-text);
+  font-weight: 600;
+  line-height: 1.2;
+  transition: background-color var(--dur-fast) ease, border-color var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+
+.chip:hover span {
+  border-color: var(--accent);
+  background: var(--panel-400);
+}
+
+.chip input:checked + span {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--color-on-accent);
+}
+
+/* A tick, so the choice does not rely on colour alone. */
+.chip input:checked + span::before {
+  content: "✓";
+}
+
+.chip input:focus-visible + span {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+.field--error .chip span {
+  border-color: var(--danger);
+}
+
+/* ---- "Add another" rows ----------------------------------------------------- */
+.repeater__list {
+  display: grid;
+  gap: var(--space-s);
+  margin: var(--space-2xs) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.repeater__row {
+  display: grid;
+  gap: var(--space-xs);
+  padding: var(--space-s);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-m);
+  background: var(--color-surface);
+}
+
+.repeater__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-s);
+}
+
+.repeater__title {
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.repeater__fields {
+  display: grid;
+  gap: var(--space-xs) var(--space-s);
+  grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
+}
+
+.repeater__fields label {
+  font-weight: 400;
+  font-size: var(--step--1);
+  color: var(--text-muted);
+}
+
+.repeater__add {
+  justify-self: start;
+}
+
+.repeater__remove,
+.intake__reset-button {
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-link);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.repeater__remove:hover,
+.intake__reset-button:hover {
+  color: var(--color-link-hover);
+}
+
+/* ---- Step buttons ------------------------------------------------------------ */
+.intake__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+}
+
+.intake__nav [data-next],
+.intake__nav [data-submit] {
+  margin-inline-start: auto;
+}
+
+.intake__nav [hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chip span,
+  .intake__progress progress::-webkit-progress-value {
+    transition: none;
+  }
+}
+
+/* Steps, the phone field and the plain boxes behind "Add another" use display rules above;
+   make sure the hidden attribute still wins. */
+.intake [hidden] {
+  display: none !important;
+}

@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en-CA" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>New website: your details — Matthew Menard</title>
+  <meta name="description" content="Private form for new website clients: your details, files, and the look you want.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f6f1e7">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <script>document.documentElement.classList.replace("no-js","js")</script>
+  <link rel="preload" href="/fonts/fraunces-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/source-sans-3-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/pages/forms.css">
+  <link rel="stylesheet" href="/css/pages/intake.css">
+  <script type="module" src="/js/nav.js"></script>
+  <script type="module" src="/js/intake.js"></script>
+</head>
+<body>
+  <!-- header -->
+  <a class="skip-link" href="#main">Skip to content</a>
+  
+  <header class="site-header">
+    <div class="wrapper site-header__inner">
+      <a class="wordmark" href="/">Matthew Menard</a>
+      <nav class="nav" aria-label="Primary">
+        <ul class="nav__list">
+          <li><a href="/about">About</a></li>
+          <li><a href="/compositions">Compositions</a></li>
+          <li><a href="/teaching">Teaching</a></li>
+          <li><a href="/commissions">Websites</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li class="nav__store"><a href="/compositions">Store</a></li>
+        </ul>
+      </nav>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-open>Menu</button>
+    </div>
+  </header>
+  
+  <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Site menu" hidden>
+    <div class="mobile-menu__top">
+      <a class="wordmark" href="/">Matthew Menard</a>
+      <button class="menu-toggle" type="button" data-menu-close>Close</button>
+    </div>
+    <ul class="mobile-menu__list">
+      <li><a href="/">Home</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/compositions">Compositions</a></li>
+      <li><a href="/teaching">Teaching</a></li>
+      <li><a href="/commissions">Websites</a></li>
+      <li><a href="/contact">Contact</a></li>
+      <li class="mobile-menu__store"><a href="/compositions">Store</a></li>
+    </ul>
+  </div>
+  <!-- /header -->
+
+    <main id="main" tabindex="-1">
+    <div class="wrapper">
+      <header class="page-head measure">
+        <p class="eyebrow">New website</p>
+        <h1>Your details</h1>
+        <p class="lead">Your CV, your photos and a recording are enough to build your site. Everything marked optional makes it richer, and can come later. It takes about 15 minutes.</p>
+        <p class="meta">Your answers are saved in this browser as you go, so you can close the page and come back. If something is not ready, write “later”: nothing on your site is invented.</p>
+      </header>
+
+      <form class="form-stack intake" method="post" action="/api/intake" data-intake novalidate>
+        <div class="intake__progress" data-progress hidden>
+          <p class="intake__step-label" aria-live="polite" data-step-label></p>
+          <progress max="6" value="1" data-progress-bar></progress>
+        </div>
+
+        <fieldset class="intake__step" data-step="About you">
+          <legend class="intake__title">1. About you</legend>
+          <div class="field-row">
+            <div class="field">
+              <label for="i-name">Your name, as it should appear <span class="required">(required)</span></label>
+              <input class="input" id="i-name" name="name" type="text" autocomplete="name" maxlength="120" required>
+            </div>
+            <div class="field">
+              <label for="i-role">Role line <span class="required">(required)</span></label>
+              <input class="input" id="i-role" name="role" type="text" maxlength="160" required aria-describedby="i-role-hint">
+              <p class="hint" id="i-role-hint">For example “Soprano” or “Composer and conductor”.</p>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="i-email">Email <span class="required">(required)</span></label>
+              <input class="input" id="i-email" name="email" type="email" autocomplete="email" maxlength="200" required aria-describedby="i-email-hint">
+              <p class="hint" id="i-email-hint">Shown on your site, and where Matthew replies.</p>
+            </div>
+            <div class="field">
+              <label for="i-city">City <span class="required">(required)</span></label>
+              <input class="input" id="i-city" name="city" type="text" autocomplete="address-level2" maxlength="120" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="i-inbox">Inbox for messages from your site’s contact form <span class="optional">(optional)</span></label>
+            <input class="input" id="i-inbox" name="inbox" type="email" maxlength="200" aria-describedby="i-inbox-hint">
+            <p class="hint" id="i-inbox-hint">Leave empty to use the email above. This one is never shown.</p>
+          </div>
+          <fieldset class="field">
+            <legend>Package <span class="required">(required)</span></legend>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="package" value="Artist Bio" required><span>Artist Bio</span></label>
+              <label class="chip"><input type="radio" name="package" value="Portfolio"><span>Portfolio</span></label>
+              <label class="chip"><input type="radio" name="package" value="Studio"><span>Studio</span></label>
+              <label class="chip"><input type="radio" name="package" value="Not sure yet"><span>Not sure yet</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="field">
+            <legend>Show a phone number on your site? <span class="required">(required)</span></legend>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="phonePublish" value="No" required><span>No</span></label>
+              <label class="chip"><input type="radio" name="phonePublish" value="Yes" data-reveal="phone"><span>Yes</span></label>
+            </div>
+          </fieldset>
+          <div class="field" data-reveal-target="phone">
+            <label for="i-phone">Phone number to show <span class="optional">(optional)</span></label>
+            <input class="input" id="i-phone" name="phone" type="tel" autocomplete="tel" maxlength="40">
+          </div>
+          <div class="field">
+            <label for="i-launch">Launch date you are aiming for, and any hard deadline <span class="optional">(optional)</span></label>
+            <input class="input" id="i-launch" name="launch" type="text" maxlength="200" aria-describedby="i-launch-hint">
+            <p class="hint" id="i-launch-hint">For example “Before my recital on 14 March”.</p>
+          </div>
+        </fieldset>
+
+        <fieldset class="intake__step" data-step="Your story">
+          <legend class="intake__title">2. Your story</legend>
+          <p class="meta">Matthew writes your short and long bio from your CV for you to approve. Add anything the CV does not say.</p>
+          <div class="field">
+            <label for="i-bio">Your bio, if you already have one you like <span class="optional">(optional)</span></label>
+            <textarea class="textarea" id="i-bio" name="bio" maxlength="6000" rows="6"></textarea>
+          </div>
+          <div class="field">
+            <label for="i-highlight">What you most want visitors to know about you <span class="optional">(optional)</span></label>
+            <textarea class="textarea" id="i-highlight" name="highlight" maxlength="2000" rows="3"></textarea>
+          </div>
+          <div class="field">
+            <label for="i-avoid">Anything you do not want mentioned <span class="optional">(optional)</span></label>
+            <textarea class="textarea" id="i-avoid" name="avoid" maxlength="2000" rows="3"></textarea>
+          </div>
+          <div class="field">
+            <label for="i-press">Press quotes, with who wrote them and when <span class="optional">(optional)</span></label>
+            <textarea class="textarea" id="i-press" name="press" maxlength="3000" rows="3" aria-describedby="i-press-hint"></textarea>
+            <p class="hint" id="i-press-hint">Short, real quotes only. For example: “A luminous voice.” Jane Doe, Ottawa Citizen, May 2025.</p>
+          </div>
+        </fieldset>
+
+        <fieldset class="intake__step" data-step="Files">
+          <legend class="intake__title">3. Files</legend>
+          <p class="meta">Put your files in one shared folder (Google Drive, Dropbox or WeTransfer) and paste its link here. Send originals, full size: Matthew resizes them.</p>
+          <div class="field">
+            <label for="i-folder">Link to your shared folder <span class="required">(required)</span></label>
+            <input class="input" id="i-folder" name="folder" type="url" inputmode="url" maxlength="1000" placeholder="https://" required aria-describedby="i-folder-hint">
+            <p class="hint" id="i-folder-hint">Set sharing to “anyone with the link can view”.</p>
+          </div>
+          <fieldset class="field">
+            <legend>What is in the folder? <span class="optional">(choose all that apply)</span></legend>
+            <div class="chips">
+              <label class="chip"><input type="checkbox" name="contents" value="CV or résumé"><span>CV or résumé</span></label>
+              <label class="chip"><input type="checkbox" name="contents" value="Photos"><span>Photos</span></label>
+              <label class="chip"><input type="checkbox" name="contents" value="Recordings"><span>Recordings</span></label>
+              <label class="chip"><input type="checkbox" name="contents" value="Logo or graphics"><span>Logo or graphics</span></label>
+              <label class="chip"><input type="checkbox" name="contents" value="Other"><span>Other</span></label>
+            </div>
+            <p class="hint">Best results: your CV, 10 to 30 photos (headshots, performing, rehearsing) and 1 to 5 recordings.</p>
+          </fieldset>
+          <div class="field">
+            <label for="i-credits">Photographer for each photo <span class="required">(required)</span></label>
+            <textarea class="textarea" id="i-credits" name="credits" maxlength="3000" rows="3" required aria-describedby="i-credits-hint"></textarea>
+            <p class="hint" id="i-credits-hint">Names or handles for the photo credits, for example “Headshots: Jane Doe. Concert photos: @studio_x”. Only send photos you have the photographer’s permission to use online.</p>
+          </div>
+          <div class="field">
+            <label for="i-favourite">Your favourite photo for the home page, and any you do not want used <span class="optional">(optional)</span></label>
+            <input class="input" id="i-favourite" name="favourite" type="text" maxlength="500">
+          </div>
+          <div class="field" data-repeater="recordings">
+            <label for="i-recordings">Recordings <span class="optional">(optional)</span></label>
+            <p class="hint" id="i-recordings-hint">One per line: title, composer or work, performers, and a link (YouTube, Vimeo, Spotify) or the file name in your folder.</p>
+            <textarea class="textarea" id="i-recordings" name="recordings" maxlength="4000" rows="4" aria-describedby="i-recordings-hint"></textarea>
+          </div>
+        </fieldset>
+
+        <fieldset class="intake__step" data-step="Dates and links">
+          <legend class="intake__title">4. Dates and links</legend>
+          <div class="field" data-repeater="performances">
+            <label for="i-performances">Upcoming performances or events <span class="optional">(optional)</span></label>
+            <p class="hint" id="i-performances-hint">One per line: date, time, title, venue, city, ticket link. Past dates move off the list on their own.</p>
+            <textarea class="textarea" id="i-performances" name="performances" maxlength="6000" rows="4" aria-describedby="i-performances-hint"></textarea>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="i-instagram">Instagram <span class="optional">(optional)</span></label>
+              <input class="input" id="i-instagram" name="instagram" type="text" maxlength="300" placeholder="@handle or link">
+            </div>
+            <div class="field">
+              <label for="i-facebook">Facebook <span class="optional">(optional)</span></label>
+              <input class="input" id="i-facebook" name="facebook" type="text" maxlength="300" placeholder="Link">
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="i-youtube">YouTube <span class="optional">(optional)</span></label>
+              <input class="input" id="i-youtube" name="youtube" type="text" maxlength="300" placeholder="Link">
+            </div>
+            <div class="field">
+              <label for="i-spotify">Spotify or Apple Music <span class="optional">(optional)</span></label>
+              <input class="input" id="i-spotify" name="spotify" type="text" maxlength="300" placeholder="Link">
+            </div>
+          </div>
+          <div class="field">
+            <label for="i-links">Other links: ensembles, schools, agency, Bandcamp, LinkedIn <span class="optional">(optional)</span></label>
+            <textarea class="textarea" id="i-links" name="links" maxlength="3000" rows="3"></textarea>
+          </div>
+        </fieldset>
+
+        <fieldset class="intake__step" data-step="Look and feel">
+          <legend class="intake__title">5. Look and feel</legend>
+          <div class="field">
+            <label for="i-words">Three words for how your site should feel <span class="required">(required)</span></label>
+            <input class="input" id="i-words" name="words" type="text" maxlength="200" required placeholder="For example: warm, elegant, bold">
+          </div>
+          <fieldset class="field">
+            <legend>Light or dark? <span class="optional">(optional)</span></legend>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="theme" value="Light"><span>Light</span></label>
+              <label class="chip"><input type="radio" name="theme" value="Dark"><span>Dark</span></label>
+              <label class="chip"><input type="radio" name="theme" value="No preference"><span>No preference</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="field">
+            <legend>Pages you want <span class="optional">(choose all that apply)</span></legend>
+            <div class="chips">
+              <label class="chip"><input type="checkbox" name="pages" value="Home"><span>Home</span></label>
+              <label class="chip"><input type="checkbox" name="pages" value="About"><span>About</span></label>
+              <label class="chip"><input type="checkbox" name="pages" value="Events"><span>Events</span></label>
+              <label class="chip"><input type="checkbox" name="pages" value="Photos"><span>Photos</span></label>
+              <label class="chip"><input type="checkbox" name="pages" value="Listen"><span>Listen</span></label>
+              <label class="chip"><input type="checkbox" name="pages" value="Works"><span>Works</span></label>
+              <label class="chip"><input type="checkbox" name="pages" value="Teaching"><span>Teaching</span></label>
+              <label class="chip"><input type="checkbox" name="pages" value="Contact"><span>Contact</span></label>
+              <label class="chip"><input type="checkbox" name="pages" value="Not sure"><span>Not sure</span></label>
+            </div>
+          </fieldset>
+          <div class="field">
+            <label for="i-sites">One or two websites you like, and why <span class="optional">(optional)</span></label>
+            <textarea class="textarea" id="i-sites" name="sites" maxlength="2000" rows="3"></textarea>
+          </div>
+          <div class="field">
+            <label for="i-colours">Colours you love, or want to avoid <span class="optional">(optional)</span></label>
+            <input class="input" id="i-colours" name="colours" type="text" maxlength="300">
+          </div>
+        </fieldset>
+
+        <fieldset class="intake__step" data-step="Extras and privacy">
+          <legend class="intake__title">6. Extras and privacy</legend>
+          <fieldset class="field">
+            <legend>Do you want to sell anything on your site? <span class="optional">(optional)</span></legend>
+            <p class="hint">Scores, artwork, recordings or lessons. Matthew follows up with a few questions.</p>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="sell" value="Yes"><span>Yes</span></label>
+              <label class="chip"><input type="radio" name="sell" value="No"><span>No</span></label>
+              <label class="chip"><input type="radio" name="sell" value="Maybe later"><span>Maybe later</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="field">
+            <legend>Is the site for a group? <span class="optional">(optional)</span></legend>
+            <p class="hint">A choir, ensemble or organization. Matthew follows up with a few questions.</p>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="group" value="Yes"><span>Yes</span></label>
+              <label class="chip"><input type="radio" name="group" value="No"><span>No</span></label>
+            </div>
+          </fieldset>
+          <div class="field">
+            <label for="i-domain">Your domain, if you have one, or names you would like <span class="optional">(optional)</span></label>
+            <input class="input" id="i-domain" name="domain" type="text" maxlength="300" placeholder="yourname.com">
+          </div>
+          <div class="field">
+            <label for="i-private">Anything that must never be published <span class="optional">(optional)</span></label>
+            <textarea class="textarea" id="i-private" name="private" maxlength="2000" rows="3" aria-describedby="i-private-hint"></textarea>
+            <p class="hint" id="i-private-hint">For example your home address, a phone number, or certain photos.</p>
+          </div>
+          <div class="honeypot" aria-hidden="true">
+            <label for="i-website">Leave this field empty</label>
+            <input id="i-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <input type="hidden" name="t" value="">
+          <label class="choice"><input type="checkbox" name="consent" required data-error="Tick the box to confirm you can share these files and facts."> <span>I own or have permission to use every file I have shared, and the facts I gave can be published. Matthew may store this form to build my site. <a href="/privacy">Privacy policy</a> <span class="required">(required)</span></span></label>
+        </fieldset>
+
+        <p class="meta" role="status" aria-live="polite" data-form-status></p>
+        <div class="intake__nav">
+          <button class="button" type="button" data-back hidden>Back</button>
+          <button class="button button--primary" type="button" data-next hidden>Next</button>
+          <button class="button button--primary" type="submit" data-submit>Send to Matthew</button>
+        </div>
+        <p class="meta intake__reset"><button class="intake__reset-button" type="button" data-reset hidden>Clear my answers and start over</button></p>
+      </form>
+    </div>
+  </main>
+
+  <!-- footer -->
+  <footer class="site-footer">
+    <div class="wrapper">
+      <div class="site-footer__grid">
+        <div class="stack">
+          <a class="wordmark" href="/">Matthew Menard</a>
+          <p>Bass, composer, and conductor in Ottawa.</p>
+          <a href="/contact">Send Matthew a message</a>
+        </div>
+        <nav aria-label="Footer">
+          <ul>
+            <li><a href="/about">About</a></li>
+            <li><a href="/compositions">Compositions</a></li>
+            <li><a href="/teaching">Teaching</a></li>
+            <li><a href="/contact">Contact</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Services and policies">
+          <ul>
+            <li><a href="/commissions">Websites</a></li>
+            <li><a href="/privacy">Privacy</a></li>
+            <li><a href="/refund">Refund policy</a></li>
+          </ul>
+        </nav>
+        <ul class="cluster" aria-label="Social">
+          <li><a href="https://instagram.com/matthewmenardbass" rel="me"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Zm5-3.25a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5Z"/></svg><span class="visually-hidden">Instagram</span></a></li>
+          <li><a href="https://www.facebook.com/profile.php?id=61580524025330" rel="me"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.1h-3.1V8.9c0-.9.3-1.5 1.6-1.5h1.7V4.6a22 22 0 0 0-2.5-.1c-2.4 0-4.1 1.5-4.1 4.2v2.2H7.5V14h2.7v8h3.3Z"/></svg><span class="visually-hidden">Facebook</span></a></li>
+        </ul>
+      </div>
+      <p class="site-footer__legal">© 2026 Matthew Menard. All rights reserved. <a class="site-footer__studio" href="/studio">Studio</a></p>
+    </div>
+  </footer>
+  <!-- /footer -->
+</body>
+</html>

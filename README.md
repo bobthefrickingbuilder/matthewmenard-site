@@ -17,6 +17,7 @@ Hand-coded static site on Vercel. Plain HTML, CSS, and JavaScript. No framework,
 | `lib/forms.js`, `lib/mail.js` | Form checking, spam defenses, and sending email through Resend. | no |
 | `partials/` | The header and footer, copied into every page. | no |
 | `public/data/performances.js` | Upcoming performances list. | yes |
+| `public/intake.html`, `api/intake.js` | New-client form at `/intake` (not linked, noindex). Send clients the link; their answers arrive by email, grouped by section. Files come as a shared-folder link. | yes / runs on Vercel |
 | `private-scores/` | The paid PDFs. Only sent after payment is confirmed. | no |
 | `source-media/` | Original photos before optimizing. | no |
 | `scripts/contrast.mjs` | Checks every color pairing meets accessibility contrast. | no |
