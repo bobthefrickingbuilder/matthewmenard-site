@@ -25,6 +25,11 @@ const IMAGES = [
   { name: "site-esmee-peets", src: "sites/esmee-peets.png", widths: [480, 800, 1200] },
   { name: "site-madox-terrell", src: "sites/madox-terrell.png", widths: [480, 800, 1200] },
   { name: "site-paige-robinson", src: "sites/paige-robinson.png", widths: [480, 800, 1200] },
+  // Package examples on /commissions: full-length page screenshots from `npm run site-shots`.
+  ...["artist-bio-home", "artist-bio-about", "artist-bio-photos", "artist-bio-contact",
+    "portfolio-home", "portfolio-work", "portfolio-store", "portfolio-about",
+    "studio-home", "studio-compositions", "studio-score", "studio-teaching",
+  ].map((n) => ({ name: `example-${n}`, src: `sites/examples/${n}.png`, widths: [640, 1100] })),
   { name: "piano-hands", src: "photos/piano-hands.jpg", widths: [800, 1200, 1600, 2000] },
   { name: "choir-strings", src: "gallery/photo-1.jpg" },
   { name: "singing-folder", src: "gallery/photo-2.jpg" },

@@ -10,6 +10,7 @@
     "check:todo": "node scripts/todo-check.mjs",
     "check": "npm run check:contrast && npm run check:todo",
     "images": "node scripts/images.mjs",
+    "site-shots": "node scripts/site-shots.mjs",
     "partials": "node scripts/partials.mjs",
     "icons": "node scripts/icons.mjs",
     "sitemap": "node scripts/sitemap.mjs"

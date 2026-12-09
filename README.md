@@ -125,6 +125,13 @@ Website clients request alterations from a private page; you track them on anoth
 - **Plans** (names and alterations per month) live in `lib/alterations.js`. Keep them in step with the package cards on `/commissions`.
 - **Setup on Vercel:** add Upstash for Redis under Storage and connect it to the project, then set `ADMIN_PASSWORD` and `ADMIN_SESSION_SECRET` (see `.env.example`). Locally, without Upstash, requests are kept in memory until the dev server stops.
 
+## Package examples
+
+On `/commissions`, clicking a pricing card opens a pop-up tour of a real site at that level: Artist Bio is Paige Robinson, Portfolio is Esmée Peets, Studio is this site. Each has a browser-style window with a tab per page, and a button to the contact form with the package filled in (`?package=` in `js/form.js`). Visitors never leave the page.
+
+- The pop-ups are the `<dialog class="example">` blocks near the end of `public/commissions.html`; the script is `public/js/examples.js`; styles are at the end of `public/css/pages/forms.css`.
+- To refresh the screenshots after a client's site changes: `npm run site-shots` (needs Edge or Chrome), then `npm run images`. To show different pages, edit the list at the top of `scripts/site-shots.mjs` and the tabs in the dialog, and update each image's `height` to the new screenshot's height.
+
 ## Motion
 
 - Sections rise into view as you scroll, pages cross-fade when you click between them, and buttons, cards, photos, and menu links ease on hover. All of it lives in the Motion section at the end of `public/css/components.css` and in `public/js/motion.js`.

@@ -30,6 +30,7 @@
   <link rel="stylesheet" href="/css/pages/forms.css">
   <script type="module" src="/js/nav.js"></script>
   <script type="module" src="/js/form.js"></script>
+  <script type="module" src="/js/examples.js"></script>
 </head>
 <body>
   <!-- header -->
@@ -152,6 +153,7 @@
               <li>One round of revisions</li>
               <li>About 2 weeks</li>
             </ul>
+            <button class="tier__example" type="button" data-example="example-artist-bio" aria-haspopup="dialog">See an example<span class="visually-hidden"> Artist Bio site</span> <span aria-hidden="true">→</span></button>
           </li>
           <li class="card tier">
             <h3 class="tier__name">Portfolio</h3>
@@ -169,6 +171,7 @@
               <li>Two rounds of revisions</li>
               <li>About 2 to 4 weeks</li>
             </ul>
+            <button class="tier__example" type="button" data-example="example-portfolio" aria-haspopup="dialog">See an example<span class="visually-hidden"> Portfolio site</span> <span aria-hidden="true">→</span></button>
           </li>
           <li class="card tier">
             <h3 class="tier__name">Studio</h3>
@@ -185,6 +188,7 @@
               <li>Alterations handled first</li>
               <li>About 2 to 6 weeks</li>
             </ul>
+            <button class="tier__example" type="button" data-example="example-studio" aria-haspopup="dialog">See an example<span class="visually-hidden"> Studio site</span> <span aria-hidden="true">→</span></button>
           </li>
         </ul>
         <p class="meta">Not sure which fits? <a href="/contact?topic=website">Describe the project</a> and Matthew will suggest one.</p>
@@ -275,6 +279,186 @@
       </section>
     </div>
   </main>
+
+  <!-- Package examples: each pricing card opens one of these (js/examples.js). To change a
+       tour, swap the screenshots (npm run site-shots, then npm run images) and the text here. -->
+  <dialog class="example" id="example-artist-bio" aria-labelledby="example-artist-bio-title">
+    <div class="example__inner">
+      <header class="example__head">
+        <div>
+          <p class="example__kicker">Artist Bio example</p>
+          <h2 id="example-artist-bio-title">Paige Robinson</h2>
+          <p class="example__desc">A bio site for a soprano based in Rochester, New York.</p>
+        </div>
+        <button class="example__close" type="button" data-example-close>
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+          <span class="visually-hidden">Close</span>
+        </button>
+      </header>
+      <div class="example__browser">
+        <div class="example__bar" aria-hidden="true">
+          <span class="example__dots"><span></span><span></span><span></span></span>
+          <span class="example__address" data-example-address>paigerobinson.ca</span>
+        </div>
+        <div class="example__tabs" role="tablist" aria-label="Pages of Paige Robinson's site">
+          <button class="example__tab" type="button" role="tab" id="example-artist-bio-tab-home" aria-controls="example-artist-bio-home" aria-selected="true" data-address="paigerobinson.ca">Home</button>
+          <button class="example__tab" type="button" role="tab" id="example-artist-bio-tab-about" aria-controls="example-artist-bio-about" aria-selected="false" tabindex="-1" data-address="paigerobinson.ca/about">About</button>
+          <button class="example__tab" type="button" role="tab" id="example-artist-bio-tab-photos" aria-controls="example-artist-bio-photos" aria-selected="false" tabindex="-1" data-address="paigerobinson.ca/photos">Photos</button>
+          <button class="example__tab" type="button" role="tab" id="example-artist-bio-tab-contact" aria-controls="example-artist-bio-contact" aria-selected="false" tabindex="-1" data-address="paigerobinson.ca/contact">Contact</button>
+        </div>
+        <div class="example__page" role="tabpanel" id="example-artist-bio-home" aria-labelledby="example-artist-bio-tab-home" tabindex="0">
+          <picture>
+              <source type="image/avif" srcset="/img/example-artist-bio-home-640.avif 640w, /img/example-artist-bio-home-1100.avif 1100w" sizes="(min-width: 74rem) 68rem, 94vw">
+              <source type="image/webp" srcset="/img/example-artist-bio-home-640.webp 640w, /img/example-artist-bio-home-1100.webp 1100w" sizes="(min-width: 74rem) 68rem, 94vw">
+              <img src="/img/example-artist-bio-home-1100.jpg" srcset="/img/example-artist-bio-home-640.jpg 640w, /img/example-artist-bio-home-1100.jpg 1100w" sizes="(min-width: 74rem) 68rem, 94vw" width="1440" height="4437" loading="lazy" alt="Paige Robinson's home page: her name over a portrait in a green gown, then recordings, upcoming performances, and recent roles.">
+            </picture>
+        </div>
+        <div class="example__page" role="tabpanel" id="example-artist-bio-about" aria-labelledby="example-artist-bio-tab-about" tabindex="0" hidden>
+          <picture>
+              <source type="image/avif" srcset="/img/example-artist-bio-about-640.avif 640w, /img/example-artist-bio-about-1100.avif 1100w" sizes="(min-width: 74rem) 68rem, 94vw">
+              <source type="image/webp" srcset="/img/example-artist-bio-about-640.webp 640w, /img/example-artist-bio-about-1100.webp 1100w" sizes="(min-width: 74rem) 68rem, 94vw">
+              <img src="/img/example-artist-bio-about-1100.jpg" srcset="/img/example-artist-bio-about-640.jpg 640w, /img/example-artist-bio-about-1100.jpg 1100w" sizes="(min-width: 74rem) 68rem, 94vw" width="1440" height="7000" loading="lazy" alt="Her About page: a biography with a portrait, her roles year by year, honours and training, and teachers.">
+            </picture>
+        </div>
+        <div class="example__page" role="tabpanel" id="example-artist-bio-photos" aria-labelledby="example-artist-bio-tab-photos" tabindex="0" hidden>
+          <picture>
+              <source type="image/avif" srcset="/img/example-artist-bio-photos-640.avif 640w, /img/example-artist-bio-photos-1100.avif 1100w" sizes="(min-width: 74rem) 68rem, 94vw">
+              <source type="image/webp" srcset="/img/example-artist-bio-photos-640.webp 640w, /img/example-artist-bio-photos-1100.webp 1100w" sizes="(min-width: 74rem) 68rem, 94vw">
+              <img src="/img/example-artist-bio-photos-1100.jpg" srcset="/img/example-artist-bio-photos-640.jpg 640w, /img/example-artist-bio-photos-1100.jpg 1100w" sizes="(min-width: 74rem) 68rem, 94vw" width="1440" height="7000" loading="lazy" alt="Her Photos page: press photos, then production photos grouped by opera.">
+            </picture>
+        </div>
+        <div class="example__page" role="tabpanel" id="example-artist-bio-contact" aria-labelledby="example-artist-bio-tab-contact" tabindex="0" hidden>
+          <picture>
+              <source type="image/avif" srcset="/img/example-artist-bio-contact-640.avif 640w, /img/example-artist-bio-contact-1100.avif 1100w" sizes="(min-width: 74rem) 68rem, 94vw">
+              <source type="image/webp" srcset="/img/example-artist-bio-contact-640.webp 640w, /img/example-artist-bio-contact-1100.webp 1100w" sizes="(min-width: 74rem) 68rem, 94vw">
+              <img src="/img/example-artist-bio-contact-1100.jpg" srcset="/img/example-artist-bio-contact-640.jpg 640w, /img/example-artist-bio-contact-1100.jpg 1100w" sizes="(min-width: 74rem) 68rem, 94vw" width="1440" height="1266" loading="lazy" alt="Her Contact page: her email address and a contact form.">
+            </picture>
+        </div>
+      </div>
+      <footer class="example__foot">
+        <p class="example__hint">Scroll inside the window to see each whole page.</p>
+        <a class="button button--primary" href="/contact?topic=website&amp;package=Artist+Bio">Request Artist Bio</a>
+      </footer>
+    </div>
+  </dialog>
+  <dialog class="example" id="example-portfolio" aria-labelledby="example-portfolio-title">
+    <div class="example__inner">
+      <header class="example__head">
+        <div>
+          <p class="example__kicker">Portfolio example</p>
+          <h2 id="example-portfolio-title">Esmée Peets</h2>
+          <p class="example__desc">Portfolio and shop for a painter and graphite artist working between Ottawa and Montréal.</p>
+        </div>
+        <button class="example__close" type="button" data-example-close>
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+          <span class="visually-hidden">Close</span>
+        </button>
+      </header>
+      <div class="example__browser">
+        <div class="example__bar" aria-hidden="true">
+          <span class="example__dots"><span></span><span></span><span></span></span>
+          <span class="example__address" data-example-address>esmeepeets.com</span>
+        </div>
+        <div class="example__tabs" role="tablist" aria-label="Pages of Esmée Peets's site">
+          <button class="example__tab" type="button" role="tab" id="example-portfolio-tab-home" aria-controls="example-portfolio-home" aria-selected="true" data-address="esmeepeets.com">Home</button>
+          <button class="example__tab" type="button" role="tab" id="example-portfolio-tab-work" aria-controls="example-portfolio-work" aria-selected="false" tabindex="-1" data-address="esmeepeets.com/work">Work</button>
+          <button class="example__tab" type="button" role="tab" id="example-portfolio-tab-store" aria-controls="example-portfolio-store" aria-selected="false" tabindex="-1" data-address="esmeepeets.com/store">Store</button>
+          <button class="example__tab" type="button" role="tab" id="example-portfolio-tab-about" aria-controls="example-portfolio-about" aria-selected="false" tabindex="-1" data-address="esmeepeets.com/about">About</button>
+        </div>
+        <div class="example__page" role="tabpanel" id="example-portfolio-home" aria-labelledby="example-portfolio-tab-home" tabindex="0">
+          <picture>
+              <source type="image/avif" srcset="/img/example-portfolio-home-640.avif 640w, /img/example-portfolio-home-1100.avif 1100w" sizes="(min-width: 74rem) 68rem, 94vw">
+              <source type="image/webp" srcset="/img/example-portfolio-home-640.webp 640w, /img/example-portfolio-home-1100.webp 1100w" sizes="(min-width: 74rem) 68rem, 94vw">
+              <img src="/img/example-portfolio-home-1100.jpg" srcset="/img/example-portfolio-home-640.jpg 640w, /img/example-portfolio-home-1100.jpg 1100w" sizes="(min-width: 74rem) 68rem, 94vw" width="1440" height="4506" loading="lazy" alt="Esmée Peets's home page: her name beside three paintings, then recent work, a studio photo, and work by medium.">
+            </picture>
+        </div>
+        <div class="example__page" role="tabpanel" id="example-portfolio-work" aria-labelledby="example-portfolio-tab-work" tabindex="0" hidden>
+          <picture>
+              <source type="image/avif" srcset="/img/example-portfolio-work-640.avif 640w, /img/example-portfolio-work-1100.avif 1100w" sizes="(min-width: 74rem) 68rem, 94vw">
+              <source type="image/webp" srcset="/img/example-portfolio-work-640.webp 640w, /img/example-portfolio-work-1100.webp 1100w" sizes="(min-width: 74rem) 68rem, 94vw">
+              <img src="/img/example-portfolio-work-1100.jpg" srcset="/img/example-portfolio-work-640.jpg 640w, /img/example-portfolio-work-1100.jpg 1100w" sizes="(min-width: 74rem) 68rem, 94vw" width="1440" height="4551" loading="lazy" alt="Her Work page: a grid of paintings and drawings with filters by medium.">
+            </picture>
+        </div>
+        <div class="example__page" role="tabpanel" id="example-portfolio-store" aria-labelledby="example-portfolio-tab-store" tabindex="0" hidden>
+          <picture>
+              <source type="image/avif" srcset="/img/example-portfolio-store-640.avif 640w, /img/example-portfolio-store-1100.avif 1100w" sizes="(min-width: 74rem) 68rem, 94vw">
+              <source type="image/webp" srcset="/img/example-portfolio-store-640.webp 640w, /img/example-portfolio-store-1100.webp 1100w" sizes="(min-width: 74rem) 68rem, 94vw">
+              <img src="/img/example-portfolio-store-1100.jpg" srcset="/img/example-portfolio-store-640.jpg 640w, /img/example-portfolio-store-1100.jpg 1100w" sizes="(min-width: 74rem) 68rem, 94vw" width="1440" height="1630" loading="lazy" alt="Her Store page: original works for sale.">
+            </picture>
+        </div>
+        <div class="example__page" role="tabpanel" id="example-portfolio-about" aria-labelledby="example-portfolio-tab-about" tabindex="0" hidden>
+          <picture>
+              <source type="image/avif" srcset="/img/example-portfolio-about-640.avif 640w, /img/example-portfolio-about-1100.avif 1100w" sizes="(min-width: 74rem) 68rem, 94vw">
+              <source type="image/webp" srcset="/img/example-portfolio-about-640.webp 640w, /img/example-portfolio-about-1100.webp 1100w" sizes="(min-width: 74rem) 68rem, 94vw">
+              <img src="/img/example-portfolio-about-1100.jpg" srcset="/img/example-portfolio-about-640.jpg 640w, /img/example-portfolio-about-1100.jpg 1100w" sizes="(min-width: 74rem) 68rem, 94vw" width="1440" height="2937" loading="lazy" alt="Her About page: a portrait, her biography, and two graphite drawings.">
+            </picture>
+        </div>
+      </div>
+      <footer class="example__foot">
+        <p class="example__hint">Scroll inside the window to see each whole page.</p>
+        <a class="button button--primary" href="/contact?topic=website&amp;package=Portfolio">Request Portfolio</a>
+      </footer>
+    </div>
+  </dialog>
+  <dialog class="example" id="example-studio" aria-labelledby="example-studio-title">
+    <div class="example__inner">
+      <header class="example__head">
+        <div>
+          <p class="example__kicker">Studio example</p>
+          <h2 id="example-studio-title">Matthew Menard</h2>
+          <p class="example__desc">This site: compositions with a score store, a free textbook that takes donations, and custom motion throughout.</p>
+        </div>
+        <button class="example__close" type="button" data-example-close>
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+          <span class="visually-hidden">Close</span>
+        </button>
+      </header>
+      <div class="example__browser">
+        <div class="example__bar" aria-hidden="true">
+          <span class="example__dots"><span></span><span></span><span></span></span>
+          <span class="example__address" data-example-address>matthewmenardmusic.com</span>
+        </div>
+        <div class="example__tabs" role="tablist" aria-label="Pages of Matthew Menard's site">
+          <button class="example__tab" type="button" role="tab" id="example-studio-tab-home" aria-controls="example-studio-home" aria-selected="true" data-address="matthewmenardmusic.com">Home</button>
+          <button class="example__tab" type="button" role="tab" id="example-studio-tab-compositions" aria-controls="example-studio-compositions" aria-selected="false" tabindex="-1" data-address="matthewmenardmusic.com/compositions">Compositions</button>
+          <button class="example__tab" type="button" role="tab" id="example-studio-tab-score" aria-controls="example-studio-score" aria-selected="false" tabindex="-1" data-address="matthewmenardmusic.com/compositions/when-i-am-dead">Score page</button>
+          <button class="example__tab" type="button" role="tab" id="example-studio-tab-teaching" aria-controls="example-studio-teaching" aria-selected="false" tabindex="-1" data-address="matthewmenardmusic.com/teaching">Teaching</button>
+        </div>
+        <div class="example__page" role="tabpanel" id="example-studio-home" aria-labelledby="example-studio-tab-home" tabindex="0">
+          <picture>
+              <source type="image/avif" srcset="/img/example-studio-home-640.avif 640w, /img/example-studio-home-1100.avif 1100w" sizes="(min-width: 74rem) 68rem, 94vw">
+              <source type="image/webp" srcset="/img/example-studio-home-640.webp 640w, /img/example-studio-home-1100.webp 1100w" sizes="(min-width: 74rem) 68rem, 94vw">
+              <img src="/img/example-studio-home-1100.jpg" srcset="/img/example-studio-home-640.jpg 640w, /img/example-studio-home-1100.jpg 1100w" sizes="(min-width: 74rem) 68rem, 94vw" width="1440" height="4632" loading="lazy" alt="This site's home page: Matthew's name on a music staff beside a photo, then featured scores, choirs, and a short bio.">
+            </picture>
+        </div>
+        <div class="example__page" role="tabpanel" id="example-studio-compositions" aria-labelledby="example-studio-tab-compositions" tabindex="0" hidden>
+          <picture>
+              <source type="image/avif" srcset="/img/example-studio-compositions-640.avif 640w, /img/example-studio-compositions-1100.avif 1100w" sizes="(min-width: 74rem) 68rem, 94vw">
+              <source type="image/webp" srcset="/img/example-studio-compositions-640.webp 640w, /img/example-studio-compositions-1100.webp 1100w" sizes="(min-width: 74rem) 68rem, 94vw">
+              <img src="/img/example-studio-compositions-1100.jpg" srcset="/img/example-studio-compositions-640.jpg 640w, /img/example-studio-compositions-1100.jpg 1100w" sizes="(min-width: 74rem) 68rem, 94vw" width="1440" height="1995" loading="lazy" alt="The Compositions page: a full-width photo heading, then score cards with sort options.">
+            </picture>
+        </div>
+        <div class="example__page" role="tabpanel" id="example-studio-score" aria-labelledby="example-studio-tab-score" tabindex="0" hidden>
+          <picture>
+              <source type="image/avif" srcset="/img/example-studio-score-640.avif 640w, /img/example-studio-score-1100.avif 1100w" sizes="(min-width: 74rem) 68rem, 94vw">
+              <source type="image/webp" srcset="/img/example-studio-score-640.webp 640w, /img/example-studio-score-1100.webp 1100w" sizes="(min-width: 74rem) 68rem, 94vw">
+              <img src="/img/example-studio-score-1100.jpg" srcset="/img/example-studio-score-640.jpg 640w, /img/example-studio-score-1100.jpg 1100w" sizes="(min-width: 74rem) 68rem, 94vw" width="1440" height="1876" loading="lazy" alt="A score page: details about the work, a sample page of the score, and a buy box.">
+            </picture>
+        </div>
+        <div class="example__page" role="tabpanel" id="example-studio-teaching" aria-labelledby="example-studio-tab-teaching" tabindex="0" hidden>
+          <picture>
+              <source type="image/avif" srcset="/img/example-studio-teaching-640.avif 640w, /img/example-studio-teaching-1100.avif 1100w" sizes="(min-width: 74rem) 68rem, 94vw">
+              <source type="image/webp" srcset="/img/example-studio-teaching-640.webp 640w, /img/example-studio-teaching-1100.webp 1100w" sizes="(min-width: 74rem) 68rem, 94vw">
+              <img src="/img/example-studio-teaching-1100.jpg" srcset="/img/example-studio-teaching-640.jpg 640w, /img/example-studio-teaching-1100.jpg 1100w" sizes="(min-width: 74rem) 68rem, 94vw" width="1440" height="2795" loading="lazy" alt="The Teaching page: a free music theory textbook, its chapter list, and donation options.">
+            </picture>
+        </div>
+      </div>
+      <footer class="example__foot">
+        <p class="example__hint">Scroll inside the window to see each whole page.</p>
+        <a class="button button--primary" href="/contact?topic=website&amp;package=Studio">Request Studio</a>
+      </footer>
+    </div>
+  </dialog>
 
   <!-- footer -->
   <footer class="site-footer">

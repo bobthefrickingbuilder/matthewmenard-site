@@ -92,3 +92,11 @@ if (wanted && topic) {
   const match = [...topic.options].find((o) => o.value && o.text.toLowerCase().split(/\W+/).includes(wanted.toLowerCase()));
   if (match) topic.value = match.value;
 }
+
+// &package=Artist+Bio (from the package examples on /commissions) starts the message for them.
+const PACKAGES = ["Artist Bio", "Portfolio", "Studio"];
+const pkg = new URLSearchParams(location.search).get("package");
+const message = document.querySelector('textarea[name="message"]');
+if (PACKAGES.includes(pkg) && message && !message.value) {
+  message.value = `I'm interested in the ${pkg} package.\n\n`;
+}
