@@ -147,6 +147,27 @@ h2 + .grid {
   color: var(--accent);
 }
 
+/* Sale: a tag above the price, and the regular price struck through beside it. */
+.tier__sale {
+  justify-self: start;
+  padding: var(--space-3xs) var(--space-xs);
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--color-on-accent);
+  font-size: var(--step--1);
+  font-weight: 600;
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+}
+
+.tier__was {
+  margin-right: 0.15em;
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  color: var(--text-muted);
+  text-decoration-thickness: 2px;
+}
+
 .tier__monthly-note {
   color: var(--text-muted);
   font-size: var(--step--1);
