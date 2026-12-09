@@ -125,22 +125,6 @@ h2 + .grid {
   color: var(--text-muted);
 }
 
-.tier__price {
-  font-family: var(--font-display);
-  font-size: var(--step-3);
-  line-height: var(--leading-tight);
-  color: var(--color-heading);
-}
-
-.tier__from {
-  display: block;
-  font-family: var(--font-body);
-  font-size: var(--step--1);
-  letter-spacing: var(--tracking-caps);
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
-
 /* Monthly plan price: the headline number on each card. */
 .tier__monthly {
   display: grid;
