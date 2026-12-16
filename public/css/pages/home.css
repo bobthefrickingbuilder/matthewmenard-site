@@ -5,7 +5,6 @@
   position: relative;
   min-height: 100svh;
   display: grid;
-  grid-template-rows: 1fr auto;
   overflow: hidden;
   isolation: isolate;
 }
@@ -14,7 +13,7 @@
   z-index: 2;
   align-self: end;
   padding-top: calc(var(--header-h) + var(--space-2xl));
-  padding-bottom: var(--space-xl);
+  padding-bottom: var(--space-3xl);
 }
 .hero__text { max-width: 52rem; }
 .hero__name { position: relative; margin-block: var(--space-m) var(--space-l); }
@@ -78,71 +77,33 @@
   .hero__name .staff { right: calc(var(--gutter) * -1); }
 }
 
-/* The two ways in, set like a concert programme along the foot of the hero. */
-.hero__programme { position: relative; z-index: 2; border-top: 1px solid var(--band-line); }
-.hero__programme ol {
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
-}
-.hero__programme li + li { border-top: 1px solid var(--band-line); }
-@media (min-width: 48rem) {
-  .hero__programme li + li { border-top: 0; border-left: 1px solid var(--band-line); padding-left: var(--space-l); }
-}
-.hero__programme a {
-  position: relative;
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  grid-template-areas: "num act arrow" ". note .";
-  column-gap: var(--space-s);
-  align-items: baseline;
-  padding-block: var(--space-m) var(--space-l);
-  color: var(--on-band);
-  text-decoration: none;
-}
-.hero__num {
-  grid-area: num;
-  min-width: 1.6em;
-  font-family: var(--font-ui);
-  font-size: var(--step--1);
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  color: var(--band-accent);
-}
-.hero__act {
-  grid-area: act;
-  font-family: var(--font-display);
-  font-size: var(--step-2);
-  font-style: italic;
-  line-height: 1.15;
-}
-.hero__note { grid-area: note; margin-top: 0.3rem; font-family: var(--font-ui); font-size: var(--step--1); color: var(--on-band-muted); }
-.hero__programme a::after {
-  content: "→";
-  grid-area: arrow;
-  margin-right: var(--space-s);
-  font-family: var(--font-ui);
-  font-size: var(--step-1);
-  color: var(--band-accent);
-  transition: transform var(--dur-med) var(--ease-spring);
-}
-/* A rule draws in along the top of the line on hover, in orange. */
-.hero__programme a::before {
-  content: "";
+/* Scroll cue: a thin line that drops through a ring, bottom right. */
+.hero__scroll {
   position: absolute;
-  left: 0;
-  right: 0;
-  top: -1px;
-  height: 2px;
-  background: var(--band-accent);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 700ms var(--ease-out);
+  z-index: 3;
+  right: var(--gutter);
+  bottom: var(--space-l);
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid var(--band-line);
+  border-radius: 50%;
+  transition: border-color var(--dur-med);
 }
-.hero__programme a:hover::before, .hero__programme a:focus-visible::before { transform: none; }
-.hero__programme a:hover::after { transform: translateX(0.5rem); }
-.hero__programme a:hover .hero__act { color: var(--band-accent); }
-.hero__act { transition: color var(--dur-med) var(--ease-out); }
+.hero__scroll:hover { border-color: var(--band-accent); }
+.hero__scroll span {
+  width: 1px;
+  height: 1.1rem;
+  background: var(--band-accent);
+  animation: scroll-cue 2.2s var(--ease-in-out) infinite;
+}
+@keyframes scroll-cue {
+  0% { transform: scaleY(0); transform-origin: top; }
+  45% { transform: scaleY(1); transform-origin: top; }
+  55% { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
 
 /* As the hero leaves, the name lifts and fades (scroll-driven, where supported). */
 @supports (animation-timeline: view()) {
@@ -231,4 +192,7 @@
 
 /* ---- About ----------------------------------------------------------- */
 .home-about__photo { aspect-ratio: 4 / 5; max-width: 30rem; justify-self: end; width: 100%; }
-.home-about p:not(.eyebrow) { font-size: var(--step-1); line-height: 1.5; max-width: 34ch; }
+.home-about p:not(.eyebrow) { font-size: var(--step-1); line-height: 1.5; max-width: 42ch; }
+/* The portrait's pale studio backdrop takes on the section's Almond tint. */
+.home-about__photo > picture { mix-blend-mode: multiply; }
+.home-about__photo { background: transparent; box-shadow: none; }
