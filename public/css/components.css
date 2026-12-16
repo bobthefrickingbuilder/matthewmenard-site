@@ -755,10 +755,11 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 .motion .split-words.is-in .w { opacity: 1; filter: blur(0); transform: none; }
 
 /* Image wipes into view (webassets 008), with a slow settle in scale. */
-.motion [data-wipe] { clip-path: inset(100% 0 0 0); transition: clip-path 1.3s var(--ease-in-out); }
+/* The clip sits on the children: a fully clipped element never reports as in view. */
+.motion [data-wipe] > * { clip-path: inset(100% 0 0 0); transition: clip-path 1.3s var(--ease-in-out); }
 .motion [data-wipe] img { transform: scale(1.18); transition: transform 1.8s var(--ease-out); }
-.motion [data-wipe="left"] { clip-path: inset(0 100% 0 0); }
-.motion [data-wipe].is-in { clip-path: inset(0 0 0 0); }
+.motion [data-wipe="left"] > * { clip-path: inset(0 100% 0 0); }
+.motion [data-wipe].is-in > * { clip-path: inset(0 0 0 0); }
 .motion [data-wipe].is-in img { transform: scale(1); }
 
 /* A rule that draws itself */
