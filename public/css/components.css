@@ -3,7 +3,7 @@
    1 Header and menu   2 Footer   3 Buttons and links   4 Forms
    5 Cards and panels  6 Lists (events, facts, breadcrumb)  7 Staff divider
    8 Marquee  9 FAQ  10 Media (photos, embeds, lightbox)  11 Motion
-   12 Page transitions  13 Scheme review bar
+   12 Page transitions
    ========================================================================== */
 
 /* ==== 1 Header and menu ================================================= */
@@ -289,8 +289,8 @@
   --btn-bg: var(--spark);
   --btn-fg: var(--color-on-spark);
   --btn-border: var(--spark);
-  --btn-hover-bg: var(--spark-pressed);
-  --btn-hover-fg: var(--color-on-spark);
+  --btn-hover-bg: var(--spark-hover);
+  --btn-hover-fg: var(--on-spark-hover);
 }
 .button--secondary {
   --btn-border: color-mix(in srgb, currentColor 45%, transparent);
@@ -837,72 +837,6 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 ::view-transition-group(site-header) { animation: none; }
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
-}
-
-/* ==== 13 Scheme review bar ============================================= */
-/* Only while choosing colours. Delete this block and /js/scheme.js's bar once one is chosen. */
-
-.scheme-bar {
-  position: fixed;
-  right: 1rem;
-  bottom: 1rem;
-  z-index: 180;
-  display: flex;
-  align-items: center;
-  gap: 0.2rem;
-  padding: 0.3rem;
-  border-radius: var(--radius-pill);
-  background: color-mix(in srgb, var(--band) 94%, transparent);
-  backdrop-filter: blur(10px);
-  color: var(--on-band);
-  box-shadow: var(--shadow-3);
-  font-family: var(--font-ui);
-  font-size: 0.82rem;
-}
-.scheme-bar button {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  border: 0;
-  border-radius: var(--radius-pill);
-  background: transparent;
-  color: var(--on-band);
-  font-weight: 600;
-  transition: background-color var(--dur-med) var(--ease-out);
-}
-.scheme-bar button:hover { background: var(--band-2); }
-.scheme-bar__step { width: 2.1rem; height: 2.1rem; justify-content: center; font-size: 1.25rem; line-height: 1; }
-.scheme-bar__current { min-width: 12.5rem; padding: 0.45rem 0.85rem; background: var(--band-line) !important; }
-.scheme-bar__count { min-width: 3.2rem; padding-inline: 0.35rem; color: var(--on-band-muted); font-variant-numeric: tabular-nums; text-align: center; }
-.scheme-bar__hide { width: 2.1rem; height: 2.1rem; justify-content: center; color: var(--on-band-muted) !important; }
-.scheme-bar i { display: inline-flex; flex: none; width: 2rem; height: 0.9rem; border-radius: 0.5rem; overflow: hidden; border: 1px solid var(--band-line); }
-.scheme-bar i b { flex: 1; }
-
-/* The grid of every scheme, opening upward from the bar. */
-.scheme-grid {
-  position: absolute;
-  right: 0;
-  bottom: calc(100% + 0.6rem);
-  width: min(36rem, calc(100vw - 2rem));
-  max-height: min(70vh, 40rem);
-  overflow: auto;
-  padding: 0.5rem 1rem 1rem;
-  border-radius: var(--radius-l);
-  background: var(--band);
-  box-shadow: var(--shadow-3);
-  transform-origin: bottom right;
-  animation: scheme-grid-in var(--dur-med) var(--ease-out);
-}
-.scheme-grid[hidden] { display: none; }
-@keyframes scheme-grid-in { from { opacity: 0; transform: translateY(8px) scale(0.98); } }
-.scheme-grid__group { margin: 0.85rem 0 0.4rem; color: var(--on-band-muted); font-size: 0.7rem; font-weight: 600; letter-spacing: var(--tracking-caps); text-transform: uppercase; }
-.scheme-grid__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: 0.3rem; }
-.scheme-bar .scheme-grid__item { padding: 0.5rem 0.6rem; border-radius: var(--radius-m); text-align: left; }
-.scheme-bar .scheme-grid__item[aria-pressed="true"] { background: var(--band-line); }
-@media (max-width: 40rem) {
-  .scheme-bar { left: 0.75rem; right: 0.75rem; justify-content: space-between; }
-  .scheme-bar__current { min-width: 0; flex: 1; }
-  .scheme-bar__count { display: none; }
 }
 
 /* ==== 14 Shared page blocks ============================================ */

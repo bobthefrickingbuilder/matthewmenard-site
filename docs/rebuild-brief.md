@@ -31,7 +31,7 @@ Upcoming performances: prominent on Home.
 - Light pages with dark feature bands (hero, performances, footer).
 - Type: Garamond (EB Garamond, self-hosted) for display; a clean sans for small UI text if needed.
 - Mark: keep the bass clef.
-- Colour: three schemes built and switchable for review, then one is chosen.
+- Colour: fifteen schemes were reviewed (three originals, plus three arrangements of each of four owner palettes). Chosen: Black & Molten, with true Molten Orange buttons and black labels.
   1. Ink and Ivory: ivory ground, near-black ink, oxblood accent.
   2. Midnight and Brass: deep navy bands, warm white, brass accent.
   3. Forest and Bone: deep green bands, bone white, copper accent.

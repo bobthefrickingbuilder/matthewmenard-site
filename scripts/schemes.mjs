@@ -1,9 +1,8 @@
 // Builds the review colour schemes from the owner's palettes.
 // Each scheme names which palette colour plays which role; every other shade is derived here,
 // and a colour is nudged lighter or darker only where text would otherwise fail WCAG AA.
-// Writes the scheme blocks into public/css/tokens.css and the list into public/js/scheme.js,
-// between the "generated schemes" markers. Run: npm run schemes (then npm run check:contrast)
-import { readFileSync, writeFileSync } from "node:fs";
+// Black & Molten (molten-black) was chosen and now lives by hand in tokens.css. This script
+// prints the scheme blocks so other arrangements can be revisited. Run: npm run schemes
 
 // Palettes as supplied by the owner.
 const P = {
@@ -127,15 +126,6 @@ for (const s of SCHEMES) {
   list.push({ id: s.id, group: s.group, name: s.name, swatch: [t.band, t.ground, t.spark, t["band-accent"]] });
 }
 
-function inject(file, start, end, body) {
-  const src = readFileSync(file, "utf8");
-  const esc = (x) => x.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&");
-  const re = new RegExp(`(${esc(start)})[\\s\\S]*?(${esc(end)})`);
-  if (!re.test(src)) throw new Error(`Markers missing in ${file}`);
-  writeFileSync(file, src.replace(re, `$1\n${body}\n$2`));
-}
-inject("public/css/tokens.css", "/* ---- generated schemes: start (npm run schemes) ---- */", "/* ---- generated schemes: end ---- */", blocks.join("\n\n"));
-inject("public/js/scheme.js", "// ---- generated schemes: start (npm run schemes)", "    // ---- generated schemes: end",
-  list.map((x) => `    ${JSON.stringify(x)},`).join("\n"));
-console.log(`${SCHEMES.length} schemes written.`);
+console.log(blocks.join("\n\n"));
+console.log(`\n${SCHEMES.length} schemes.`);
 if (nudged.length) console.log("Adjusted for contrast:\n  " + nudged.join("\n  "));
