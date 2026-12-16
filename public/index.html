@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Matthew Menard — Bass, Composer, Conductor · Ottawa</title>
-  <meta name="description" content="Matthew Menard is a bass singer, composer, and conductor in Ottawa. Choral and sacred music, art songs, and performances.">
+  <title>Matthew Menard — Bass Singer and Composer · Ottawa</title>
+  <meta name="description" content="Matthew Menard is a bass singer and composer in Ottawa: oratorio, opera, art song, and choral and sacred music.">
   <link rel="canonical" href="https://www.matthewmenardmusic.com/">
   <meta name="theme-color" content="#f6f1e7">
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
@@ -13,8 +13,8 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Matthew Menard">
   <meta property="og:locale" content="en_CA">
-  <meta property="og:title" content="Matthew Menard — Bass, Composer, Conductor · Ottawa">
-  <meta property="og:description" content="Matthew Menard is a bass singer, composer, and conductor in Ottawa. Choral and sacred music, art songs, and performances.">
+  <meta property="og:title" content="Matthew Menard — Bass Singer and Composer · Ottawa">
+  <meta property="og:description" content="Matthew Menard is a bass singer and composer in Ottawa: oratorio, opera, art song, and choral and sacred music.">
   <meta property="og:url" content="https://www.matthewmenardmusic.com/">
   <meta property="og:image" content="https://www.matthewmenardmusic.com/img/share.jpg">
   <meta property="og:image:width" content="1200">
@@ -22,121 +22,92 @@
   <meta property="og:image:alt" content="Matthew Menard singing with a choir and string players">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Matthew Menard", "url": "https://www.matthewmenardmusic.com/", "image": "https://www.matthewmenardmusic.com/img/headshot-800.jpg", "description": "Bass singer, composer, and conductor in Ottawa.", "jobTitle": "Composer, bass singer, and conductor", "homeLocation": {"@type": "Place", "name": "Ottawa, Ontario"}, "sameAs": ["https://instagram.com/matthewmenardbass", "https://www.facebook.com/profile.php?id=61580524025330"]}</script>
-  <script>(function(d){d.classList.replace("no-js","js");try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&(/[?&]intro\b/.test(location.search)||!localStorage.getItem("mm-intro-played")&&!(document.referrer.indexOf(location.origin+"/")===0)))d.classList.add("intro-on")}catch(e){}})(document.documentElement)</script>
-  <link rel="preload" href="/fonts/fraunces-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/source-sans-3-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <script>document.documentElement.classList.replace("no-js","js")</script>
+  <script src="/js/scheme.js"></script>
+  <link rel="preload" href="/fonts/eb-garamond-latin-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/tokens.css">
   <link rel="stylesheet" href="/css/base.css">
   <link rel="stylesheet" href="/css/components.css">
-  <link rel="stylesheet" href="/css/intro.css">
   <link rel="stylesheet" href="/css/pages/home.css">
   <script type="module" src="/js/nav.js"></script>
   <script type="module" src="/js/home.js"></script>
+  <script type="module" src="/js/performances.js"></script>
 </head>
 <body>
-  <div class="intro" data-intro aria-hidden="true">
-    <div class="intro-stage is-waiting">
-      <div class="intro-name">
-        <span class="intro-word"><span class="intro-letter">M</span><span class="intro-letter">A</span><span class="intro-letter">T</span><span class="intro-letter">T</span><span class="intro-letter">H</span><span class="intro-letter">E</span><span class="intro-letter">W</span></span>
-        <span class="intro-word"><span class="intro-letter">M</span><span class="intro-letter">E</span><span class="intro-letter">N</span><span class="intro-letter">A</span><span class="intro-letter">R</span><span class="intro-letter">D</span></span>
-      </div>
-    </div>
-    <div class="intro-tiles"></div>
-    <p class="intro-hint"></p>
-  </div>
-  <button class="intro-skip" type="button" data-intro-skip>Skip intro</button>
 
   <!-- header -->
   <a class="skip-link" href="#main">Skip to content</a>
   
   <header class="site-header">
     <div class="wrapper site-header__inner">
-      <a class="wordmark" href="/">Matthew Menard</a>
+      <a class="wordmark" href="/"><svg class="wordmark__clef" viewBox="0 0 40 48" aria-hidden="true" focusable="false"><circle cx="7.6" cy="15.2" r="4.7"/><path d="M4.4 14.2C5.6 5.4 15.6 1.8 23 5.3c8 3.8 9.4 15.6 2.3 24.6-6 7.6-13.8 12.2-22.3 16.4l-.7-1.2c7.6-4.4 14.2-9.8 18.2-16.4 4.4-7.4 4-17.2-2-20.8-5.4-3.2-11.6-.2-12.6 5.7z"/><circle cx="34.2" cy="13.2" r="2.6"/><circle cx="34.2" cy="24.6" r="2.6"/></svg><span>Matthew Menard</span></a>
       <nav class="nav" aria-label="Primary">
         <ul class="nav__list">
-          <li><a href="/about">About</a></li>
+          <li><a href="/singing">Singing</a></li>
           <li><a href="/compositions">Compositions</a></li>
           <li><a href="/teaching">Teaching</a></li>
+          <li><a href="/about">About</a></li>
           <li><a href="/commissions">Websites</a></li>
           <li><a href="/contact">Contact</a></li>
-          <li class="nav__store"><a href="/compositions">Store</a></li>
+          <li class="nav__cta"><a class="button button--primary" href="/contact?topic=booking">Book Matthew</a></li>
         </ul>
       </nav>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-open>Menu</button>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-open><span>Menu</span><span class="menu-toggle__icon" aria-hidden="true"><i></i><i></i></span></button>
     </div>
   </header>
   
   <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Site menu" hidden>
     <div class="mobile-menu__top">
-      <a class="wordmark" href="/">Matthew Menard</a>
-      <button class="menu-toggle" type="button" data-menu-close>Close</button>
+      <a class="wordmark" href="/"><svg class="wordmark__clef" viewBox="0 0 40 48" aria-hidden="true" focusable="false"><circle cx="7.6" cy="15.2" r="4.7"/><path d="M4.4 14.2C5.6 5.4 15.6 1.8 23 5.3c8 3.8 9.4 15.6 2.3 24.6-6 7.6-13.8 12.2-22.3 16.4l-.7-1.2c7.6-4.4 14.2-9.8 18.2-16.4 4.4-7.4 4-17.2-2-20.8-5.4-3.2-11.6-.2-12.6 5.7z"/><circle cx="34.2" cy="13.2" r="2.6"/><circle cx="34.2" cy="24.6" r="2.6"/></svg><span>Matthew Menard</span></a>
+      <button class="menu-toggle" type="button" data-menu-close><span>Close</span></button>
     </div>
     <ul class="mobile-menu__list">
       <li><a href="/" aria-current="page">Home</a></li>
-      <li><a href="/about">About</a></li>
+      <li><a href="/singing">Singing</a></li>
       <li><a href="/compositions">Compositions</a></li>
       <li><a href="/teaching">Teaching</a></li>
+      <li><a href="/about">About</a></li>
       <li><a href="/commissions">Websites</a></li>
       <li><a href="/contact">Contact</a></li>
-      <li class="mobile-menu__store"><a href="/compositions">Store</a></li>
     </ul>
+    <div class="mobile-menu__foot cluster">
+      <a class="button button--primary" href="/contact?topic=booking">Book Matthew</a>
+      <a href="https://instagram.com/matthewmenardbass" rel="me">Instagram</a>
+      <a href="https://www.facebook.com/profile.php?id=61580524025330" rel="me">Facebook</a>
+    </div>
   </div>
   <!-- /header -->
 
   <main id="main" tabindex="-1">
-    <!-- Hero: the name set on a five-line staff that draws itself across the page, and a
-         photo that soaks in like ink on paper (adapted from webassets: 015 SVG path draw,
-         181 ink bleed reveal, 106 film grain). Layout and motion in home.css, ink in home.js. -->
-    <section class="hero" aria-labelledby="hero-title" data-hero>
+    <section class="hero band" aria-labelledby="hero-title" data-band-top>
+      <div class="hero__photo" data-wipe>
+        <div class="hero__photo-inner" data-parallax="0.08">
+          <picture>
+            <source type="image/avif" srcset="/img/singing-front-480.avif 480w, /img/singing-front-800.avif 800w, /img/singing-front-1200.avif 1200w, /img/singing-front-1333.avif 1333w" sizes="(min-width: 56rem) 44vw, 100vw">
+            <source type="image/webp" srcset="/img/singing-front-480.webp 480w, /img/singing-front-800.webp 800w, /img/singing-front-1200.webp 1200w, /img/singing-front-1333.webp 1333w" sizes="(min-width: 56rem) 44vw, 100vw">
+            <img src="/img/singing-front-800.jpg" srcset="/img/singing-front-480.jpg 480w, /img/singing-front-800.jpg 800w, /img/singing-front-1200.jpg 1200w, /img/singing-front-1333.jpg 1333w" sizes="(min-width: 56rem) 44vw, 100vw" width="1333" height="2000" fetchpriority="high" alt="Matthew Menard singing, holding a black choir folder">
+          </picture>
+        </div>
+      </div>
       <div class="wrapper hero__inner">
         <div class="hero__text">
-          <p class="eyebrow">Bass · Composer · Conductor</p>
+          <p class="eyebrow" data-reveal>Bass · Ottawa, Canada</p>
           <div class="hero__name">
-            <span class="hero__staff" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-            <h1 id="hero-title"><span class="hero__word"><span>Matthew</span></span> <span class="hero__word"><span>Menard</span></span></h1>
+            <svg class="staff" viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true" focusable="false" data-delay="200"><line x1="0" y1="1" x2="100" y2="1" pathLength="1"/><line x1="0" y1="9" x2="100" y2="9" pathLength="1"/><line x1="0" y1="17" x2="100" y2="17" pathLength="1"/><line x1="0" y1="25" x2="100" y2="25" pathLength="1"/><line x1="0" y1="33" x2="100" y2="33" pathLength="1"/></svg>
+            <h1 id="hero-title" class="hero__title" data-split>Matthew <em>Menard</em></h1>
           </div>
-          <p class="lead">Bass singer, composer, and conductor based in Ottawa.</p>
-          <div class="cluster">
-            <a class="button button--secondary" href="/compositions">Compositions</a>
-            <a class="button" href="/about">About</a>
+          <p class="hero__lead" data-reveal data-delay="500">Singer and composer.</p>
+          <div class="cluster hero__actions" data-reveal data-delay="700">
+            <a class="button button--primary magnetic" href="/contact?topic=booking"><span class="button__label">Book Matthew</span></a>
+            <a class="button magnetic" href="/compositions"><span class="button__label">Browse scores</span></a>
           </div>
         </div>
-        <figure class="hero__photo">
-          <picture>
-            <source type="image/avif" srcset="/img/singing-front-480.avif 480w, /img/singing-front-800.avif 800w, /img/singing-front-1200.avif 1200w, /img/singing-front-1333.avif 1333w" sizes="(min-width: 56rem) 34vw, 92vw">
-            <source type="image/webp" srcset="/img/singing-front-480.webp 480w, /img/singing-front-800.webp 800w, /img/singing-front-1200.webp 1200w, /img/singing-front-1333.webp 1333w" sizes="(min-width: 56rem) 34vw, 92vw">
-            <img src="/img/singing-front-800.jpg" srcset="/img/singing-front-480.jpg 480w, /img/singing-front-800.jpg 800w, /img/singing-front-1200.jpg 1200w, /img/singing-front-1333.jpg 1333w" sizes="(min-width: 56rem) 34vw, 92vw" width="1333" height="2000" fetchpriority="high" alt="Matthew Menard singing">
-          </picture>
-          <svg class="hero__ink" viewBox="0 0 100 125" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" data-ink>
-            <defs>
-              <filter id="ink-bleed" x="-30%" y="-30%" width="160%" height="160%">
-                <feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="4" seed="7" result="noise"/>
-                <feDisplacementMap in="SourceGraphic" in2="noise" scale="22" xChannelSelector="R" yChannelSelector="G"/>
-              </filter>
-              <mask id="ink-mask" maskUnits="userSpaceOnUse" x="-20" y="-20" width="140" height="165">
-                <rect x="-20" y="-20" width="140" height="165" fill="#fff"/>
-                <g filter="url(#ink-bleed)" fill="#000">
-                  <circle cx="48" cy="34" r="0"/>
-                  <circle cx="30" cy="70" r="0"/>
-                  <circle cx="74" cy="64" r="0"/>
-                  <circle cx="44" cy="104" r="0"/>
-                  <circle cx="82" cy="18" r="0"/>
-                </g>
-              </mask>
-            </defs>
-            <rect class="hero__ink-paper" x="-20" y="-20" width="140" height="165" mask="url(#ink-mask)"/>
-          </svg>
-        </figure>
       </div>
-      <a class="hero__scroll" href="#after-hero" data-hero-next>
-        <span class="hero__scroll-label">Scroll</span>
-        <span class="hero__scroll-ring" aria-hidden="true"><span class="hero__scroll-line"></span></span>
-        <span class="visually-hidden"> down to the rest of the page</span>
-      </a>
+      <a class="hero__scroll" href="#marquee" aria-label="Scroll to the rest of the page"><span aria-hidden="true"></span></a>
     </section>
 
-    <section class="marquee" id="after-hero" aria-labelledby="marquee-title">
-      <p class="eyebrow wrapper" id="marquee-title">Sung with and performed by</p>
+    <section class="marquee" id="marquee" aria-labelledby="marquee-title">
+      <p class="eyebrow wrapper marquee__label" id="marquee-title">Sung with and performed by</p>
       <div class="marquee__viewport">
         <div class="marquee__track">
           <!-- Ensembles Matthew sings or has sung with, then choirs that have performed his music. Keep both lists the same. -->
@@ -174,315 +145,223 @@
       </div>
     </section>
 
+    <section class="section wrapper home-singing" aria-labelledby="singing-title">
+      <figure class="photo home-singing__photo" data-wipe>
+        <picture>
+          <source type="image/avif" srcset="/img/choir-stage-480.avif 480w, /img/choir-stage-800.avif 800w, /img/choir-stage-1080.avif 1080w" sizes="(min-width: 56rem) 40vw, 92vw">
+          <source type="image/webp" srcset="/img/choir-stage-480.webp 480w, /img/choir-stage-800.webp 800w, /img/choir-stage-1080.webp 1080w" sizes="(min-width: 56rem) 40vw, 92vw">
+          <img src="/img/choir-stage-800.jpg" srcset="/img/choir-stage-480.jpg 480w, /img/choir-stage-800.jpg 800w, /img/choir-stage-1080.jpg 1080w" sizes="(min-width: 56rem) 40vw, 92vw" width="1080" height="1350" loading="lazy" alt="Matthew Menard singing in a choir on a stage lit in blue, with an orchestra in front">
+        </picture>
+      </figure>
+      <div class="home-singing__text stack stack-l">
+        <div class="stack">
+          <p class="eyebrow" data-reveal>Singing</p>
+          <h2 id="singing-title" data-split>A bass voice for <em>oratorio, opera, and song.</em></h2>
+        </div>
+        <p class="lead" data-reveal>Matthew sings as a soloist and with choirs in Ontario and Québec, in concert halls and churches alike.</p>
+        <ul class="home-singing__list" role="list" data-stagger>
+          <li><span>Oratorio and concert soloist</span></li>
+          <li><span>Opera</span></li>
+          <li><span>Art song and recitals</span></li>
+          <li><span>Church services, weddings, and funerals</span></li>
+        </ul>
+        <div class="cluster" data-reveal>
+          <a class="button button--primary magnetic" href="/contact?topic=booking"><span class="button__label">Book Matthew</span></a>
+          <a class="link-arrow" href="/singing">Repertoire and history</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section band upcoming" aria-labelledby="perf-title">
+      <div class="wrapper">
+        <div class="section-head">
+          <div class="stack">
+            <p class="eyebrow" data-reveal>On stage</p>
+            <h2 id="perf-title" data-split>Upcoming performances</h2>
+          </div>
+          <a class="link-arrow" href="/singing#upcoming">All dates</a>
+        </div>
+        <ul class="events" data-performances data-limit="4" data-stagger>
+          <li class="events__empty-row"><p class="events__empty">New dates are on the way. Planning a concert or service? <a href="/contact?topic=booking">Ask about booking Matthew</a>.</p></li>
+        </ul>
+      </div>
+    </section>
+
     <section class="section wrapper" aria-labelledby="work-title">
       <div class="section-head">
         <div class="stack">
-          <p class="eyebrow">Compositions</p>
-          <h2 id="work-title">Featured work</h2>
+          <p class="eyebrow" data-reveal>Compositions</p>
+          <h2 id="work-title" data-split>Scores for choirs <em>and singers</em></h2>
         </div>
         <a class="link-arrow" href="/compositions">All compositions</a>
       </div>
-      <div class="grid grid--fit featured">
-        <article class="card work-card">
-          <div class="card__media">
+      <div class="score-grid" data-stagger>
+        <article class="card score-card glow">
+          <div class="card__media score-card__media">
             <picture>
-              <source type="image/avif" srcset="/img/score-when-i-am-dead-480.avif 480w, /img/score-when-i-am-dead-800.avif 800w" sizes="(min-width: 60rem) 30vw, 92vw">
-              <source type="image/webp" srcset="/img/score-when-i-am-dead-480.webp 480w, /img/score-when-i-am-dead-800.webp 800w" sizes="(min-width: 60rem) 30vw, 92vw">
-              <img src="/img/score-when-i-am-dead-480.jpg" srcset="/img/score-when-i-am-dead-480.jpg 480w, /img/score-when-i-am-dead-800.jpg 800w" sizes="(min-width: 60rem) 30vw, 92vw" width="2550" height="3300" loading="lazy" alt="">
+              <source type="image/avif" srcset="/img/score-when-i-am-dead-480.avif 480w, /img/score-when-i-am-dead-800.avif 800w" sizes="(min-width: 64rem) 22vw, (min-width: 40rem) 45vw, 90vw">
+              <source type="image/webp" srcset="/img/score-when-i-am-dead-480.webp 480w, /img/score-when-i-am-dead-800.webp 800w" sizes="(min-width: 64rem) 22vw, (min-width: 40rem) 45vw, 90vw">
+              <img src="/img/score-when-i-am-dead-800.jpg" srcset="/img/score-when-i-am-dead-480.jpg 480w, /img/score-when-i-am-dead-800.jpg 800w" sizes="(min-width: 64rem) 22vw, (min-width: 40rem) 45vw, 90vw" width="2550" height="3300" loading="lazy" alt="">
             </picture>
           </div>
-          <p class="eyebrow">Art song · Bass voice and piano</p>
-          <h3><a href="/compositions/when-i-am-dead"><em>When I am dead, my dearest</em></a></h3>
-          <p>A setting of Christina Rossetti’s poem on grief, and the quiet it leaves behind.</p>
+          <div class="score-card__body">
+            <p class="eyebrow">Art song</p>
+            <h3><a href="/compositions/when-i-am-dead"><em>When I am dead, my dearest</em></a></h3>
+            <p class="meta">Bass voice and piano · $4.00</p>
+          </div>
         </article>
-        <article class="card work-card">
-          <div class="card__media">
+        <article class="card score-card glow">
+          <div class="card__media score-card__media">
             <picture>
-              <source type="image/avif" srcset="/img/score-golden-sunset-480.avif 480w, /img/score-golden-sunset-800.avif 800w" sizes="(min-width: 60rem) 30vw, 92vw">
-              <source type="image/webp" srcset="/img/score-golden-sunset-480.webp 480w, /img/score-golden-sunset-800.webp 800w" sizes="(min-width: 60rem) 30vw, 92vw">
-              <img src="/img/score-golden-sunset-480.jpg" srcset="/img/score-golden-sunset-480.jpg 480w, /img/score-golden-sunset-800.jpg 800w" sizes="(min-width: 60rem) 30vw, 92vw" width="2550" height="3300" loading="lazy" alt="">
+              <source type="image/avif" srcset="/img/score-sorrowing-of-winds-480.avif 480w, /img/score-sorrowing-of-winds-800.avif 800w" sizes="(min-width: 64rem) 22vw, (min-width: 40rem) 45vw, 90vw">
+              <source type="image/webp" srcset="/img/score-sorrowing-of-winds-480.webp 480w, /img/score-sorrowing-of-winds-800.webp 800w" sizes="(min-width: 64rem) 22vw, (min-width: 40rem) 45vw, 90vw">
+              <img src="/img/score-sorrowing-of-winds-800.jpg" srcset="/img/score-sorrowing-of-winds-480.jpg 480w, /img/score-sorrowing-of-winds-800.jpg 800w" sizes="(min-width: 64rem) 22vw, (min-width: 40rem) 45vw, 90vw" width="2550" height="3300" loading="lazy" alt="">
             </picture>
           </div>
-          <p class="eyebrow">Art song · Baritone and piano</p>
-          <h3><a href="/compositions/golden-sunset"><em>The Golden Sunset</em></a></h3>
-          <p>A setting of Samuel Longfellow’s poem on the passage between day and night.</p>
+          <div class="score-card__body">
+            <p class="eyebrow">Choral</p>
+            <h3><a href="/compositions/sorrowing-of-winds"><em>Sorrowing of Winds</em></a></h3>
+            <p class="meta">SATB a cappella · $1.50 per copy</p>
+          </div>
         </article>
-        <article class="card work-card">
-          <div class="card__media">
+        <article class="card score-card glow">
+          <div class="card__media score-card__media">
             <picture>
-              <source type="image/avif" srcset="/img/score-sorrowing-of-winds-480.avif 480w, /img/score-sorrowing-of-winds-800.avif 800w" sizes="(min-width: 60rem) 30vw, 92vw">
-              <source type="image/webp" srcset="/img/score-sorrowing-of-winds-480.webp 480w, /img/score-sorrowing-of-winds-800.webp 800w" sizes="(min-width: 60rem) 30vw, 92vw">
-              <img src="/img/score-sorrowing-of-winds-480.jpg" srcset="/img/score-sorrowing-of-winds-480.jpg 480w, /img/score-sorrowing-of-winds-800.jpg 800w" sizes="(min-width: 60rem) 30vw, 92vw" width="2550" height="3300" loading="lazy" alt="First page of the score of Sorrowing of Winds">
+              <source type="image/avif" srcset="/img/score-in-flanders-fields-480.avif 480w, /img/score-in-flanders-fields-800.avif 800w" sizes="(min-width: 64rem) 22vw, (min-width: 40rem) 45vw, 90vw">
+              <source type="image/webp" srcset="/img/score-in-flanders-fields-480.webp 480w, /img/score-in-flanders-fields-800.webp 800w" sizes="(min-width: 64rem) 22vw, (min-width: 40rem) 45vw, 90vw">
+              <img src="/img/score-in-flanders-fields-800.jpg" srcset="/img/score-in-flanders-fields-480.jpg 480w, /img/score-in-flanders-fields-800.jpg 800w" sizes="(min-width: 64rem) 22vw, (min-width: 40rem) 45vw, 90vw" width="2550" height="3300" loading="lazy" alt="">
             </picture>
           </div>
-          <p class="eyebrow">Choral · SATB a cappella</p>
-          <h3><a href="/compositions/sorrowing-of-winds"><em>Sorrowing of Winds</em></a></h3>
-          <p>A setting of Clark Ashton Smith’s poem on the winds that carry their grief through a peaceful spring.</p>
+          <div class="score-card__body">
+            <p class="eyebrow">Choral</p>
+            <h3><a href="/compositions/in-flanders-fields"><em>In Flanders Fields</em></a></h3>
+            <p class="meta">SATB a cappella · $1.50 per copy</p>
+          </div>
+        </article>
+        <article class="card score-card glow">
+          <div class="card__media score-card__media">
+            <picture>
+              <source type="image/avif" srcset="/img/score-golden-sunset-480.avif 480w, /img/score-golden-sunset-800.avif 800w" sizes="(min-width: 64rem) 22vw, (min-width: 40rem) 45vw, 90vw">
+              <source type="image/webp" srcset="/img/score-golden-sunset-480.webp 480w, /img/score-golden-sunset-800.webp 800w" sizes="(min-width: 64rem) 22vw, (min-width: 40rem) 45vw, 90vw">
+              <img src="/img/score-golden-sunset-800.jpg" srcset="/img/score-golden-sunset-480.jpg 480w, /img/score-golden-sunset-800.jpg 800w" sizes="(min-width: 64rem) 22vw, (min-width: 40rem) 45vw, 90vw" width="2550" height="3300" loading="lazy" alt="">
+            </picture>
+          </div>
+          <div class="score-card__body">
+            <p class="eyebrow">Art song</p>
+            <h3><a href="/compositions/golden-sunset"><em>The Golden Sunset</em></a></h3>
+            <p class="meta">Baritone and piano · $4.00</p>
+          </div>
         </article>
       </div>
+      <p class="meta score-grid__note" data-reveal>Instant PDF downloads. Choral scores are licensed by the number of copies.</p>
     </section>
 
-    <section class="section wrapper" aria-labelledby="perf-title" data-performances-section hidden>
-      <div class="section-head">
-        <div class="stack">
-          <p class="eyebrow">Performance</p>
-          <h2 id="perf-title">Upcoming performances</h2>
-        </div>
-        <a class="link-arrow" href="/about#performance">More about Matthew</a>
-      </div>
-      <ul class="events" data-performances data-limit="3"></ul>
-    </section>
+    <svg class="staff wrapper-staff" viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line x1="0" y1="1" x2="100" y2="1" pathLength="1"/><line x1="0" y1="9" x2="100" y2="9" pathLength="1"/><line x1="0" y1="17" x2="100" y2="17" pathLength="1"/><line x1="0" y1="25" x2="100" y2="25" pathLength="1"/><line x1="0" y1="33" x2="100" y2="33" pathLength="1"/></svg>
 
-    <section class="section wrapper" aria-labelledby="explore-title">
-      <div class="section-head">
-        <div class="stack">
-          <p class="eyebrow">Explore</p>
-          <h2 id="explore-title">Scores, teaching, and more</h2>
-        </div>
-      </div>
-      <ul class="explore" role="list">
-        <li class="explore__item">
-          <div class="explore__media explore__media--paper">
-            <picture>
-              <source type="image/avif" srcset="/img/score-golden-sunset-480.avif 480w, /img/score-golden-sunset-800.avif 800w" sizes="(min-width: 56rem) 20vw, (min-width: 40rem) 30vw, 60vw">
-              <source type="image/webp" srcset="/img/score-golden-sunset-480.webp 480w, /img/score-golden-sunset-800.webp 800w" sizes="(min-width: 56rem) 20vw, (min-width: 40rem) 30vw, 60vw">
-              <img src="/img/score-golden-sunset-800.jpg" srcset="/img/score-golden-sunset-480.jpg 480w, /img/score-golden-sunset-800.jpg 800w" sizes="(min-width: 56rem) 20vw, (min-width: 40rem) 30vw, 60vw" width="2550" height="3300" loading="lazy" alt="">
-            </picture>
-          </div>
-          <div class="explore__text">
-            <h3><a href="/compositions">Scores</a></h3>
-            <p>Art songs and choral music, sold as PDF downloads.</p>
-          </div>
-        </li>
-        <li class="explore__item">
-          <div class="explore__media explore__media--paper">
-            <picture>
-              <source type="image/avif" srcset="/img/teach-ch01-400.avif 400w, /img/teach-ch01-800.avif 800w" sizes="(min-width: 56rem) 20vw, (min-width: 40rem) 30vw, 60vw">
-              <source type="image/webp" srcset="/img/teach-ch01-400.webp 400w, /img/teach-ch01-800.webp 800w" sizes="(min-width: 56rem) 20vw, (min-width: 40rem) 30vw, 60vw">
-              <img src="/img/teach-ch01-800.jpg" srcset="/img/teach-ch01-400.jpg 400w, /img/teach-ch01-800.jpg 800w" sizes="(min-width: 56rem) 20vw, (min-width: 40rem) 30vw, 60vw" width="1224" height="1584" loading="lazy" alt="">
-            </picture>
-          </div>
-          <div class="explore__text">
-            <h3><a href="/teaching">Free textbook</a></h3>
-            <p>Music Theory Fundamentals, in 23 short chapters. Part 1 is free to download.</p>
-          </div>
-        </li>
-        <li class="explore__item">
-          <figure class="explore__media photo">
-            <picture>
-              <source type="image/avif" srcset="/img/choir-stage-480.avif 480w, /img/choir-stage-800.avif 800w, /img/choir-stage-1080.avif 1080w" sizes="(min-width: 56rem) 30vw, 92vw">
-              <source type="image/webp" srcset="/img/choir-stage-480.webp 480w, /img/choir-stage-800.webp 800w, /img/choir-stage-1080.webp 1080w" sizes="(min-width: 56rem) 30vw, 92vw">
-              <img src="/img/choir-stage-800.jpg" srcset="/img/choir-stage-480.jpg 480w, /img/choir-stage-800.jpg 800w, /img/choir-stage-1080.jpg 1080w" sizes="(min-width: 56rem) 30vw, 92vw" width="1080" height="1350" loading="lazy" alt="">
-            </picture>
-          </figure>
-          <div class="explore__text">
-            <h3><a href="/about">About</a></h3>
-            <p>Bass, composer, and conductor in Ottawa, and the ensembles he sings with.</p>
-          </div>
-        </li>
-      </ul>
-    </section>
-
-    <section class="section strip-section" aria-labelledby="strip-title">
-      <div class="wrapper section-head">
-        <div class="stack">
-          <h2 class="eyebrow" id="strip-title">Photos</h2>
-        </div>
-        <div class="cluster strip__controls">
-          <button class="strip__button" type="button" data-strip="-1" aria-label="Previous photos" hidden>←</button>
-          <button class="strip__button" type="button" data-strip="1" aria-label="Next photos" hidden>→</button>
-          <a class="link-arrow" href="/about#photos">All photos</a>
+    <section class="section wrapper home-book" aria-labelledby="book-title">
+      <div class="home-book__fan" aria-hidden="true">
+        <div class="fan" data-reveal="scale">
+          <picture>
+            <source type="image/avif" srcset="/img/teach-ch15-400.avif 400w, /img/teach-ch15-800.avif 800w" sizes="(min-width: 56rem) 16vw, 36vw">
+            <source type="image/webp" srcset="/img/teach-ch15-400.webp 400w, /img/teach-ch15-800.webp 800w" sizes="(min-width: 56rem) 16vw, 36vw">
+            <img class="fan__page fan__page--3" src="/img/teach-ch15-800.jpg" srcset="/img/teach-ch15-400.jpg 400w, /img/teach-ch15-800.jpg 800w" sizes="(min-width: 56rem) 16vw, 36vw" width="1224" height="1584" loading="lazy" alt="">
+          </picture>
+          <picture>
+            <source type="image/avif" srcset="/img/teach-ch08-400.avif 400w, /img/teach-ch08-800.avif 800w" sizes="(min-width: 56rem) 16vw, 36vw">
+            <source type="image/webp" srcset="/img/teach-ch08-400.webp 400w, /img/teach-ch08-800.webp 800w" sizes="(min-width: 56rem) 16vw, 36vw">
+            <img class="fan__page fan__page--2" src="/img/teach-ch08-800.jpg" srcset="/img/teach-ch08-400.jpg 400w, /img/teach-ch08-800.jpg 800w" sizes="(min-width: 56rem) 16vw, 36vw" width="1224" height="1584" loading="lazy" alt="">
+          </picture>
+          <picture>
+            <source type="image/avif" srcset="/img/teach-ch01-400.avif 400w, /img/teach-ch01-800.avif 800w" sizes="(min-width: 56rem) 16vw, 36vw">
+            <source type="image/webp" srcset="/img/teach-ch01-400.webp 400w, /img/teach-ch01-800.webp 800w" sizes="(min-width: 56rem) 16vw, 36vw">
+            <img class="fan__page fan__page--1" src="/img/teach-ch01-800.jpg" srcset="/img/teach-ch01-400.jpg 400w, /img/teach-ch01-800.jpg 800w" sizes="(min-width: 56rem) 16vw, 36vw" width="1224" height="1584" loading="lazy" alt="">
+          </picture>
         </div>
       </div>
-      <ul class="strip" role="list" tabindex="0" aria-label="Photos of Matthew Menard">
-        <li>
-          <figure class="photo">
-            <picture>
-              <source type="image/avif" srcset="/img/singing-folder-480.avif 480w, /img/singing-folder-800.avif 800w" sizes="(min-width: 48rem) 34vw, 80vw">
-              <source type="image/webp" srcset="/img/singing-folder-480.webp 480w, /img/singing-folder-800.webp 800w" sizes="(min-width: 48rem) 34vw, 80vw">
-              <img src="/img/singing-folder-800.jpg" srcset="/img/singing-folder-480.jpg 480w, /img/singing-folder-800.jpg 800w" sizes="(min-width: 48rem) 34vw, 80vw" width="1333" height="2000" loading="lazy" alt="Matthew Menard singing from a black choir folder">
-            </picture>
-          </figure>
-        </li>
-        <li>
-          <figure class="photo">
-            <picture>
-              <source type="image/avif" srcset="/img/choir-strings-480.avif 480w, /img/choir-strings-800.avif 800w" sizes="(min-width: 48rem) 34vw, 80vw">
-              <source type="image/webp" srcset="/img/choir-strings-480.webp 480w, /img/choir-strings-800.webp 800w" sizes="(min-width: 48rem) 34vw, 80vw">
-              <img src="/img/choir-strings-800.jpg" srcset="/img/choir-strings-480.jpg 480w, /img/choir-strings-800.jpg 800w" sizes="(min-width: 48rem) 34vw, 80vw" width="1400" height="980" loading="lazy" alt="Matthew Menard singing in a choir with string players in front, in a church">
-            </picture>
-          </figure>
-        </li>
-        <li>
-          <figure class="photo">
-            <picture>
-              <source type="image/avif" srcset="/img/conducting-suit-480.avif 480w, /img/conducting-suit-800.avif 800w" sizes="(min-width: 48rem) 34vw, 80vw">
-              <source type="image/webp" srcset="/img/conducting-suit-480.webp 480w, /img/conducting-suit-800.webp 800w" sizes="(min-width: 48rem) 34vw, 80vw">
-              <img src="/img/conducting-suit-800.jpg" srcset="/img/conducting-suit-480.jpg 480w, /img/conducting-suit-800.jpg 800w" sizes="(min-width: 48rem) 34vw, 80vw" width="1333" height="2000" loading="lazy" alt="Matthew Menard conducting in a church, in a black suit">
-            </picture>
-          </figure>
-        </li>
-        <li>
-          <figure class="photo">
-            <picture>
-              <source type="image/avif" srcset="/img/singing-warm-480.avif 480w, /img/singing-warm-800.avif 800w" sizes="(min-width: 48rem) 34vw, 80vw">
-              <source type="image/webp" srcset="/img/singing-warm-480.webp 480w, /img/singing-warm-800.webp 800w" sizes="(min-width: 48rem) 34vw, 80vw">
-              <img src="/img/singing-warm-800.jpg" srcset="/img/singing-warm-480.jpg 480w, /img/singing-warm-800.jpg 800w" sizes="(min-width: 48rem) 34vw, 80vw" width="1400" height="933" loading="lazy" alt="Matthew Menard singing beside another chorister in warm light">
-            </picture>
-          </figure>
-        </li>
-        <li>
-          <figure class="photo">
-            <picture>
-              <source type="image/avif" srcset="/img/choir-stage-480.avif 480w, /img/choir-stage-800.avif 800w" sizes="(min-width: 48rem) 34vw, 80vw">
-              <source type="image/webp" srcset="/img/choir-stage-480.webp 480w, /img/choir-stage-800.webp 800w" sizes="(min-width: 48rem) 34vw, 80vw">
-              <img src="/img/choir-stage-800.jpg" srcset="/img/choir-stage-480.jpg 480w, /img/choir-stage-800.jpg 800w" sizes="(min-width: 48rem) 34vw, 80vw" width="1080" height="1350" loading="lazy" alt="Matthew Menard singing in a choir on a stage lit in blue, with an orchestra in front">
-            </picture>
-          </figure>
-        </li>
-        <li>
-          <figure class="photo">
-            <picture>
-              <source type="image/avif" srcset="/img/choir-bw-480.avif 480w, /img/choir-bw-800.avif 800w" sizes="(min-width: 48rem) 34vw, 80vw">
-              <source type="image/webp" srcset="/img/choir-bw-480.webp 480w, /img/choir-bw-800.webp 800w" sizes="(min-width: 48rem) 34vw, 80vw">
-              <img src="/img/choir-bw-800.jpg" srcset="/img/choir-bw-480.jpg 480w, /img/choir-bw-800.jpg 800w" sizes="(min-width: 48rem) 34vw, 80vw" width="1400" height="933" loading="lazy" alt="Black-and-white photo of Matthew Menard at a music stand in front of a youth choir">
-            </picture>
-          </figure>
-        </li>
-        <li>
-          <figure class="photo">
-            <picture>
-              <source type="image/avif" srcset="/img/portrait-bw-480.avif 480w, /img/portrait-bw-800.avif 800w" sizes="(min-width: 48rem) 34vw, 80vw">
-              <source type="image/webp" srcset="/img/portrait-bw-480.webp 480w, /img/portrait-bw-800.webp 800w" sizes="(min-width: 48rem) 34vw, 80vw">
-              <img src="/img/portrait-bw-800.jpg" srcset="/img/portrait-bw-480.jpg 480w, /img/portrait-bw-800.jpg 800w" sizes="(min-width: 48rem) 34vw, 80vw" width="1440" height="1794" loading="lazy" alt="Black-and-white portrait of Matthew Menard in a dark shirt, looking over his shoulder">
-            </picture>
-          </figure>
-        </li>
-        <li>
-          <figure class="photo">
-            <picture>
-              <source type="image/avif" srcset="/img/conducting-profile-480.avif 480w, /img/conducting-profile-800.avif 800w" sizes="(min-width: 48rem) 34vw, 80vw">
-              <source type="image/webp" srcset="/img/conducting-profile-480.webp 480w, /img/conducting-profile-800.webp 800w" sizes="(min-width: 48rem) 34vw, 80vw">
-              <img src="/img/conducting-profile-800.jpg" srcset="/img/conducting-profile-480.jpg 480w, /img/conducting-profile-800.jpg 800w" sizes="(min-width: 48rem) 34vw, 80vw" width="1600" height="2000" loading="lazy" alt="Matthew Menard in profile, conducting with both hands raised">
-            </picture>
-          </figure>
-        </li>
-        <li>
-          <figure class="photo">
-            <picture>
-              <source type="image/avif" srcset="/img/conducting-choir-800.avif 800w, /img/conducting-choir-1200.avif 1200w" sizes="(min-width: 48rem) 34vw, 80vw">
-              <source type="image/webp" srcset="/img/conducting-choir-800.webp 800w, /img/conducting-choir-1200.webp 1200w" sizes="(min-width: 48rem) 34vw, 80vw">
-              <img src="/img/conducting-choir-1200.jpg" srcset="/img/conducting-choir-800.jpg 800w, /img/conducting-choir-1200.jpg 1200w" sizes="(min-width: 48rem) 34vw, 80vw" width="2000" height="1334" loading="lazy" alt="Matthew Menard, seen from behind, conducting a choir holding black folders">
-            </picture>
-          </figure>
-        </li>
-        <li>
-          <figure class="photo">
-            <picture>
-              <source type="image/avif" srcset="/img/rehearsal-480.avif 480w, /img/rehearsal-800.avif 800w" sizes="(min-width: 48rem) 34vw, 80vw">
-              <source type="image/webp" srcset="/img/rehearsal-480.webp 480w, /img/rehearsal-800.webp 800w" sizes="(min-width: 48rem) 34vw, 80vw">
-              <img src="/img/rehearsal-800.jpg" srcset="/img/rehearsal-480.jpg 480w, /img/rehearsal-800.jpg 800w" sizes="(min-width: 48rem) 34vw, 80vw" width="1600" height="2000" loading="lazy" alt="Matthew Menard smiling with a colleague over sheet music at a music stand in a church">
-            </picture>
-          </figure>
-        </li>
-        <li>
-          <figure class="photo">
-            <picture>
-              <source type="image/avif" srcset="/img/singing-pews-480.avif 480w, /img/singing-pews-800.avif 800w" sizes="(min-width: 48rem) 34vw, 80vw">
-              <source type="image/webp" srcset="/img/singing-pews-480.webp 480w, /img/singing-pews-800.webp 800w" sizes="(min-width: 48rem) 34vw, 80vw">
-              <img src="/img/singing-pews-800.jpg" srcset="/img/singing-pews-480.jpg 480w, /img/singing-pews-800.jpg 800w" sizes="(min-width: 48rem) 34vw, 80vw" width="1600" height="2000" loading="lazy" alt="Matthew Menard singing from a folder, standing behind church pews">
-            </picture>
-          </figure>
-        </li>
-        <li>
-          <figure class="photo">
-            <picture>
-              <source type="image/avif" srcset="/img/piano-hands-800.avif 800w, /img/piano-hands-1200.avif 1200w" sizes="(min-width: 48rem) 34vw, 80vw">
-              <source type="image/webp" srcset="/img/piano-hands-800.webp 800w, /img/piano-hands-1200.webp 1200w" sizes="(min-width: 48rem) 34vw, 80vw">
-              <img src="/img/piano-hands-1200.jpg" srcset="/img/piano-hands-800.jpg 800w, /img/piano-hands-1200.jpg 1200w" sizes="(min-width: 48rem) 34vw, 80vw" width="2000" height="1125" loading="lazy" alt="Matthew Menard's hands on a piano keyboard">
-            </picture>
-          </figure>
-        </li>
-        <li>
-          <figure class="photo">
-            <picture>
-              <source type="image/avif" srcset="/img/singing-front-480.avif 480w, /img/singing-front-800.avif 800w" sizes="(min-width: 48rem) 34vw, 80vw">
-              <source type="image/webp" srcset="/img/singing-front-480.webp 480w, /img/singing-front-800.webp 800w" sizes="(min-width: 48rem) 34vw, 80vw">
-              <img src="/img/singing-front-800.jpg" srcset="/img/singing-front-480.jpg 480w, /img/singing-front-800.jpg 800w" sizes="(min-width: 48rem) 34vw, 80vw" width="1333" height="2000" loading="lazy" alt="Matthew Menard singing in a choir, holding a black folder">
-            </picture>
-          </figure>
-        </li>
-        <li>
-          <figure class="photo">
-            <picture>
-              <source type="image/avif" srcset="/img/headshot-480.avif 480w, /img/headshot-800.avif 800w" sizes="(min-width: 48rem) 34vw, 80vw">
-              <source type="image/webp" srcset="/img/headshot-480.webp 480w, /img/headshot-800.webp 800w" sizes="(min-width: 48rem) 34vw, 80vw">
-              <img src="/img/headshot-800.jpg" srcset="/img/headshot-480.jpg 480w, /img/headshot-800.jpg 800w" sizes="(min-width: 48rem) 34vw, 80vw" width="1400" height="1050" loading="lazy" alt="Portrait of Matthew Menard smiling, in a green shirt">
-            </picture>
-          </figure>
-        </li>
-      </ul>
-    </section>
-
-    <section class="section wrapper" aria-labelledby="bio-title">
-      <div class="bio-teaser">
-        <div class="arch">
-          <figure class="photo">
-            <picture>
-              <source type="image/avif" srcset="/img/headshot-480.avif 480w, /img/headshot-800.avif 800w, /img/headshot-1200.avif 1200w" sizes="(min-width: 52rem) 36vw, 92vw">
-              <source type="image/webp" srcset="/img/headshot-480.webp 480w, /img/headshot-800.webp 800w, /img/headshot-1200.webp 1200w" sizes="(min-width: 52rem) 36vw, 92vw">
-              <img src="/img/headshot-800.jpg" srcset="/img/headshot-480.jpg 480w, /img/headshot-800.jpg 800w, /img/headshot-1200.jpg 1200w" sizes="(min-width: 52rem) 36vw, 92vw" width="1400" height="1050" loading="lazy" alt="Portrait of Matthew Menard smiling, in a green shirt">
-            </picture>
-          </figure>
-        </div>
+      <div class="stack stack-l">
         <div class="stack">
-          <p class="eyebrow">About</p>
-          <h2 id="bio-title">Matthew Menard</h2>
-          <p>Matthew Menard is a Taiwanese-Canadian composer and bass singer from Ottawa. His focus is choral and sacred composition. He is composer-in-residence at St. Joseph’s Parish in downtown Ottawa, and his music has been performed by the Capital Chamber Choir, Ontario Youth Choir, York University Chamber Choir, and the Ottawa Bach Choir.</p>
-          <a class="link-arrow" href="/about">Full biography</a>
+          <p class="eyebrow" data-reveal>Teaching · Free textbook</p>
+          <h2 id="book-title" data-split>Music Theory <em>Fundamentals</em></h2>
+        </div>
+        <p class="lead" data-reveal>From the first note on the staff to chords in minor keys, in short chapters of two or three pages.</p>
+        <dl class="stats" data-stagger>
+          <div><dt>Chapters</dt><dd data-count="23">23</dd></div>
+          <div><dt>Parts</dt><dd data-count="4">4</dd></div>
+          <div><dt>Part 1</dt><dd>Free</dd></div>
+        </dl>
+        <div class="cluster" data-reveal>
+          <a class="button button--primary magnetic" href="/teaching"><span class="button__label">Start reading</span></a>
+          <a class="link-arrow" href="/teaching#chapters">See the chapters</a>
         </div>
       </div>
     </section>
 
-    <section class="section wrapper contact-cta stack" aria-labelledby="contact-title">
-      <h2 id="contact-title">Get in touch</h2>
-      <p class="lead measure">Questions about a score, a commission, or a performance?</p>
-      <div class="cluster">
-        <a class="button button--primary" href="/contact">Contact Matthew</a>
+    <section class="section tint home-about" aria-labelledby="bio-title">
+      <div class="wrapper split split--center">
+        <div class="stack stack-l">
+          <div class="stack">
+            <p class="eyebrow" data-reveal>About</p>
+            <h2 id="bio-title" data-split>Rooted in Ottawa’s <em>choral world</em></h2>
+          </div>
+          <p data-reveal>Matthew Menard is a Taiwanese-Canadian bass and composer. He sings with the Capital Chamber Choir and the Ottawa Regional Youth Choir, where he is also Assistant Conductor, and is composer-in-residence at St. Joseph’s Parish in downtown Ottawa.</p>
+          <a class="link-arrow" href="/about" data-reveal>Full biography</a>
+        </div>
+        <figure class="photo home-about__photo" data-wipe="left">
+          <picture>
+            <source type="image/avif" srcset="/img/portrait-bw-480.avif 480w, /img/portrait-bw-800.avif 800w, /img/portrait-bw-1200.avif 1200w, /img/portrait-bw-1440.avif 1440w" sizes="(min-width: 56rem) 36vw, 92vw">
+            <source type="image/webp" srcset="/img/portrait-bw-480.webp 480w, /img/portrait-bw-800.webp 800w, /img/portrait-bw-1200.webp 1200w, /img/portrait-bw-1440.webp 1440w" sizes="(min-width: 56rem) 36vw, 92vw">
+            <img src="/img/portrait-bw-800.jpg" srcset="/img/portrait-bw-480.jpg 480w, /img/portrait-bw-800.jpg 800w, /img/portrait-bw-1200.jpg 1200w, /img/portrait-bw-1440.jpg 1440w" sizes="(min-width: 56rem) 36vw, 92vw" width="1440" height="1794" loading="lazy" alt="Black-and-white portrait of Matthew Menard in a dark shirt, looking over his shoulder">
+          </picture>
+        </figure>
       </div>
     </section>
   </main>
 
   <!-- footer -->
-  <footer class="site-footer">
+  <footer class="site-footer band">
     <div class="wrapper">
-      <div class="site-footer__grid">
-        <div class="stack">
-          <a class="wordmark" href="/">Matthew Menard</a>
-          <p>Bass, composer, and conductor in Ottawa.</p>
-          <a href="/contact">Send Matthew a message</a>
+      <div class="site-footer__cta">
+        <p class="display" data-split>Let’s make <em>music.</em></p>
+        <div class="cluster" data-reveal>
+          <a class="button button--primary magnetic" href="/contact?topic=booking"><span class="button__label">Book Matthew to sing</span></a>
+          <a class="button magnetic" href="/compositions"><span class="button__label">Browse scores</span></a>
         </div>
-        <nav aria-label="Footer">
+      </div>
+      <div class="site-footer__grid">
+        <div>
+          <p class="site-footer__label">Matthew Menard</p>
           <ul>
-            <li><a href="/about">About</a></li>
+            <li>Bass singer and composer</li>
+            <li>Ottawa, Canada</li>
+          </ul>
+        </div>
+        <nav aria-label="Music">
+          <p class="site-footer__label">Music</p>
+          <ul>
+            <li><a href="/singing">Singing</a></li>
             <li><a href="/compositions">Compositions</a></li>
             <li><a href="/teaching">Teaching</a></li>
-            <li><a href="/contact">Contact</a></li>
+            <li><a href="/about">About</a></li>
           </ul>
         </nav>
-        <nav aria-label="Services and policies">
+        <nav aria-label="More">
+          <p class="site-footer__label">More</p>
           <ul>
+            <li><a href="/contact">Contact</a></li>
             <li><a href="/commissions">Websites</a></li>
             <li><a href="/privacy">Privacy</a></li>
             <li><a href="/refund">Refund policy</a></li>
           </ul>
         </nav>
-        <ul class="cluster" aria-label="Social">
-          <li><a href="https://instagram.com/matthewmenardbass" rel="me"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Zm5-3.25a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5Z"/></svg><span class="visually-hidden">Instagram</span></a></li>
-          <li><a href="https://www.facebook.com/profile.php?id=61580524025330" rel="me"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.1h-3.1V8.9c0-.9.3-1.5 1.6-1.5h1.7V4.6a22 22 0 0 0-2.5-.1c-2.4 0-4.1 1.5-4.1 4.2v2.2H7.5V14h2.7v8h3.3Z"/></svg><span class="visually-hidden">Facebook</span></a></li>
-        </ul>
+        <div>
+          <p class="site-footer__label">Follow</p>
+          <ul class="site-footer__social">
+            <li><a href="https://instagram.com/matthewmenardbass" rel="me"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Zm5-3.25a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5Z"/></svg>Instagram</a></li>
+            <li><a href="https://www.facebook.com/profile.php?id=61580524025330" rel="me"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.1h-3.1V8.9c0-.9.3-1.5 1.6-1.5h1.7V4.6a22 22 0 0 0-2.5-.1c-2.4 0-4.1 1.5-4.1 4.2v2.2H7.5V14h2.7v8h3.3Z"/></svg>Facebook</a></li>
+          </ul>
+        </div>
       </div>
-      <p class="site-footer__legal">© 2026 Matthew Menard. All rights reserved. <a class="site-footer__studio" href="/studio">Studio</a></p>
+      <p class="site-footer__legal"><span>© 2026 Matthew Menard. All rights reserved.</span> <a href="/studio">Studio</a></p>
     </div>
   </footer>
   <!-- /footer -->

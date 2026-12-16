@@ -66,13 +66,86 @@ function apply() {
   empty.hidden = shown > 0;
 }
 
-form.addEventListener("change", (event) => (event.target === sort ? order() : apply()));
+// Changes glide: each card keeps a view-transition name, so filtering and sorting move the
+// cards to their new places instead of jumping (webassets 126).
+const smooth = document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+cards.forEach((card, i) => (card.style.viewTransitionName = `work-${i}`));
+const glide = (change) => (smooth ? document.startViewTransition(change) : change());
+
+form.addEventListener("change", (event) => glide(() => (event.target === sort ? order() : apply())));
 form.addEventListener("submit", (event) => event.preventDefault());
 document.querySelector("[data-filter-reset]").addEventListener("click", () => {
-  form.reset();
-  order();
-  apply();
+  glide(() => {
+    form.reset();
+    order();
+    apply();
+  });
 });
+
+// Grid or list. The choice is remembered for the visit.
+const toggle = document.querySelector("[data-view-toggle]");
+if (toggle) {
+  toggle.hidden = false;
+  const buttons = [...toggle.querySelectorAll("[data-view]")];
+  const setView = (view) => {
+    list.dataset.view = view;
+    buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === view)));
+    try { sessionStorage.setItem("mm-works-view", view); } catch {}
+  };
+  let saved = null;
+  try { saved = sessionStorage.getItem("mm-works-view"); } catch {}
+  if (saved) setView(saved);
+  buttons.forEach((b) => b.addEventListener("click", () => glide(() => setView(b.dataset.view))));
+}
+
+// List view: the first page of the score follows the pointer (webassets 137). Mouse only.
+if (matchMedia("(hover: hover) and (pointer: fine)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const peek = document.createElement("div");
+  peek.className = "peek";
+  peek.setAttribute("aria-hidden", "true");
+  document.body.append(peek);
+  const imgs = new Map();
+  let x = 0, y = 0, tx = 0, ty = 0, rot = 0, running = false, current = null;
+  const loop = () => {
+    const dx = tx - x;
+    x += dx * 0.14;
+    y += (ty - y) * 0.14;
+    rot += (Math.max(-10, Math.min(10, dx * 0.06)) - rot) * 0.15;
+    peek.style.transform = `translate(${x + 24}px, ${y - 120}px) rotate(${rot}deg)`;
+    if (peek.classList.contains("is-on") || Math.abs(dx) > 0.5) requestAnimationFrame(loop);
+    else running = false;
+  };
+  addEventListener("pointermove", (e) => {
+    tx = e.clientX;
+    ty = e.clientY;
+    if (!running && peek.classList.contains("is-on")) { running = true; requestAnimationFrame(loop); }
+  });
+  for (const card of cards) {
+    card.addEventListener("pointerenter", (e) => {
+      if (list.dataset.view !== "list" || !card.dataset.peek) return;
+      if (!peek.classList.contains("is-on")) { x = tx = e.clientX; y = ty = e.clientY; }
+      let img = imgs.get(card);
+      if (!img) {
+        img = new Image();
+        img.src = card.dataset.peek;
+        img.alt = "";
+        peek.append(img);
+        imgs.set(card, img);
+      }
+      for (const other of imgs.values()) if (other !== img && other !== current) other.classList.remove("is-shown");
+      peek.append(img);
+      requestAnimationFrame(() => img.classList.add("is-shown"));
+      current = img;
+      peek.classList.add("is-on");
+      if (!running) { running = true; requestAnimationFrame(loop); }
+    });
+  }
+  list.addEventListener("pointerleave", () => {
+    peek.classList.remove("is-on");
+    for (const img of imgs.values()) img.classList.remove("is-shown");
+    current = null;
+  });
+}
 
 // Filters and sorting only show once there is something to choose between.
 form.hidden = [...selects, sort].every((s) => s.closest(".field").hidden);

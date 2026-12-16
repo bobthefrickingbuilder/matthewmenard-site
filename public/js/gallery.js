@@ -1,47 +1,65 @@
-// Photo collage: deals the photos into columns of different widths, each photo going
-// to whichever column is shortest so far. Every photo keeps its own shape and fills its
-// column, so there are no holes inside the collage; only the bottom edge is ragged.
-// Without JS the photos sit in plain equal columns at their natural shape (components.css).
+// About photos: a lightbox (webassets 130). The photo grows out of its place in the grid with
+// a view transition; arrows and the arrow keys step through, Escape or a click outside closes.
+// Without JS the buttons do nothing and the grid is just a grid.
 
-const LAYOUTS = [
-  // [minimum screen width, column widths]
-  [832, [1.25, 0.8, 1.05]],
-  [576, [1.15, 0.85]],
-  [0, [1]],
-];
+const grid = document.querySelector("[data-lightbox]");
 
-for (const gallery of document.querySelectorAll(".gallery")) {
-  const photos = [...gallery.querySelectorAll(":scope > .photo")];
-  // Each photo carries its shape as data-r (width ÷ height). It is set here because the
-  // security policy blocks style="" attributes in the HTML.
-  for (const photo of photos) photo.style.setProperty("--r", photo.dataset.r);
-  let current = null;
+if (grid && typeof HTMLDialogElement === "function") {
+  const items = [...grid.querySelectorAll("[data-full]")];
+  const dialog = document.createElement("dialog");
+  dialog.className = "lightbox";
+  dialog.setAttribute("aria-label", "Photo");
+  dialog.innerHTML = `
+    <figure><img alt=""><figcaption></figcaption></figure>
+    <button class="lightbox__close" type="button" aria-label="Close">✕</button>
+    <button class="lightbox__nav lightbox__nav--prev" type="button" aria-label="Previous photo">←</button>
+    <button class="lightbox__nav lightbox__nav--next" type="button" aria-label="Next photo">→</button>`;
+  document.body.append(dialog);
+  const img = dialog.querySelector("img");
+  const caption = dialog.querySelector("figcaption");
+  const smooth = document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let index = 0;
 
-  const layout = () => {
-    let widths = LAYOUTS.find(([min]) => innerWidth >= min)[1];
-    if (photos.length < 5) widths = widths.slice(0, 2); // Two photos never need three columns.
-    const key = widths.join();
-    if (key === current) return;
-    current = key;
-
-    gallery.replaceChildren();
-    gallery.classList.add("gallery--columns");
-    gallery.style.gridTemplateColumns = widths.map((w) => `${w}fr`).join(" ");
-    const columns = widths.map((w) => {
-      const column = document.createElement("div");
-      column.className = "gallery__column";
-      gallery.append(column);
-      return { column, width: w, height: 0 };
-    });
-    for (const photo of photos) {
-      const ratio = parseFloat(photo.dataset.r) || 1;
-      // Height of this photo relative to the others: column width ÷ photo shape.
-      const shortest = columns.reduce((a, b) => (b.height < a.height ? b : a));
-      shortest.column.append(photo);
-      shortest.height += shortest.width / ratio;
-    }
+  const show = (i) => {
+    index = (i + items.length) % items.length;
+    const thumb = items[index].querySelector("img");
+    img.src = items[index].dataset.full;
+    img.alt = thumb.alt;
+    caption.textContent = thumb.alt;
   };
 
-  layout();
-  addEventListener("resize", layout);
+  const open = (i) => {
+    const thumb = items[i].querySelector("img");
+    const go = () => {
+      thumb.style.viewTransitionName = "";
+      show(i);
+      img.style.viewTransitionName = "lightbox";
+      dialog.showModal();
+    };
+    if (!smooth) return go();
+    thumb.style.viewTransitionName = "lightbox";
+    document.startViewTransition(go);
+  };
+
+  const close = () => {
+    const thumb = items[index].querySelector("img");
+    if (!smooth) return dialog.close();
+    const t = document.startViewTransition(() => {
+      dialog.close();
+      img.style.viewTransitionName = "";
+      thumb.style.viewTransitionName = "lightbox";
+    });
+    t.finished.finally(() => (thumb.style.viewTransitionName = ""));
+  };
+
+  items.forEach((item, i) => item.addEventListener("click", () => open(i)));
+  dialog.querySelector(".lightbox__close").addEventListener("click", close);
+  dialog.querySelector(".lightbox__nav--prev").addEventListener("click", () => show(index - 1));
+  dialog.querySelector(".lightbox__nav--next").addEventListener("click", () => show(index + 1));
+  dialog.addEventListener("click", (e) => { if (e.target === dialog) close(); });
+  dialog.addEventListener("cancel", (e) => { e.preventDefault(); close(); });
+  dialog.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") show(index - 1);
+    if (e.key === "ArrowRight") show(index + 1);
+  });
 }

@@ -22,14 +22,13 @@
   <meta property="og:image:alt" content="Matthew Menard singing with a choir and string players">
   <meta name="twitter:card" content="summary_large_image">
   <script>document.documentElement.classList.replace("no-js","js")</script>
-  <link rel="preload" href="/fonts/fraunces-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/source-sans-3-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="/js/scheme.js"></script>
+  <link rel="preload" href="/fonts/eb-garamond-latin-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/tokens.css">
   <link rel="stylesheet" href="/css/base.css">
   <link rel="stylesheet" href="/css/components.css">
   <link rel="stylesheet" href="/css/pages/forms.css">
   <script type="module" src="/js/nav.js"></script>
-  <script type="module" src="/js/form.js"></script>
   <script type="module" src="/js/examples.js"></script>
 </head>
 <body>
@@ -38,246 +37,275 @@
   
   <header class="site-header">
     <div class="wrapper site-header__inner">
-      <a class="wordmark" href="/">Matthew Menard</a>
+      <a class="wordmark" href="/"><svg class="wordmark__clef" viewBox="0 0 40 48" aria-hidden="true" focusable="false"><circle cx="7.6" cy="15.2" r="4.7"/><path d="M4.4 14.2C5.6 5.4 15.6 1.8 23 5.3c8 3.8 9.4 15.6 2.3 24.6-6 7.6-13.8 12.2-22.3 16.4l-.7-1.2c7.6-4.4 14.2-9.8 18.2-16.4 4.4-7.4 4-17.2-2-20.8-5.4-3.2-11.6-.2-12.6 5.7z"/><circle cx="34.2" cy="13.2" r="2.6"/><circle cx="34.2" cy="24.6" r="2.6"/></svg><span>Matthew Menard</span></a>
       <nav class="nav" aria-label="Primary">
         <ul class="nav__list">
-          <li><a href="/about">About</a></li>
+          <li><a href="/singing">Singing</a></li>
           <li><a href="/compositions">Compositions</a></li>
           <li><a href="/teaching">Teaching</a></li>
+          <li><a href="/about">About</a></li>
           <li><a href="/commissions" aria-current="page">Websites</a></li>
           <li><a href="/contact">Contact</a></li>
-          <li class="nav__store"><a href="/compositions">Store</a></li>
+          <li class="nav__cta"><a class="button button--primary" href="/contact?topic=booking">Book Matthew</a></li>
         </ul>
       </nav>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-open>Menu</button>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-open><span>Menu</span><span class="menu-toggle__icon" aria-hidden="true"><i></i><i></i></span></button>
     </div>
   </header>
   
   <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Site menu" hidden>
     <div class="mobile-menu__top">
-      <a class="wordmark" href="/">Matthew Menard</a>
-      <button class="menu-toggle" type="button" data-menu-close>Close</button>
+      <a class="wordmark" href="/"><svg class="wordmark__clef" viewBox="0 0 40 48" aria-hidden="true" focusable="false"><circle cx="7.6" cy="15.2" r="4.7"/><path d="M4.4 14.2C5.6 5.4 15.6 1.8 23 5.3c8 3.8 9.4 15.6 2.3 24.6-6 7.6-13.8 12.2-22.3 16.4l-.7-1.2c7.6-4.4 14.2-9.8 18.2-16.4 4.4-7.4 4-17.2-2-20.8-5.4-3.2-11.6-.2-12.6 5.7z"/><circle cx="34.2" cy="13.2" r="2.6"/><circle cx="34.2" cy="24.6" r="2.6"/></svg><span>Matthew Menard</span></a>
+      <button class="menu-toggle" type="button" data-menu-close><span>Close</span></button>
     </div>
     <ul class="mobile-menu__list">
       <li><a href="/">Home</a></li>
-      <li><a href="/about">About</a></li>
+      <li><a href="/singing">Singing</a></li>
       <li><a href="/compositions">Compositions</a></li>
       <li><a href="/teaching">Teaching</a></li>
+      <li><a href="/about">About</a></li>
       <li><a href="/commissions" aria-current="page">Websites</a></li>
       <li><a href="/contact">Contact</a></li>
-      <li class="mobile-menu__store"><a href="/compositions">Store</a></li>
     </ul>
+    <div class="mobile-menu__foot cluster">
+      <a class="button button--primary" href="/contact?topic=booking">Book Matthew</a>
+      <a href="https://instagram.com/matthewmenardbass" rel="me">Instagram</a>
+      <a href="https://www.facebook.com/profile.php?id=61580524025330" rel="me">Facebook</a>
+    </div>
   </div>
   <!-- /header -->
 
   <main id="main" tabindex="-1">
-    <div class="wrapper">
-      <!-- This page is the website-building service, separate from the music. -->
-      <header class="page-head commissions-hero stack">
-        <p class="eyebrow">Website commissions</p>
-        <h1>Commission a website</h1>
-        <p class="lead">Matthew also designs and builds websites: hand-coded, fast, and accessible.</p>
-        <p class="meta">Looking for a music commission? Use the <a href="/contact">contact form</a> instead.</p>
-        <div class="cluster">
-          <a class="button button--primary" href="/contact?topic=website">Request a website</a>
-          <!-- Existing website clients: their sites credit Matthew with a link to this page. -->
-          <a class="button button--secondary" href="/alterations">Request an alteration</a>
+    <!-- The website-building service, separate from the music. Built so it can move to its own site later. -->
+    <section class="web-hero band" aria-labelledby="page-title" data-band-top>
+      <div class="wrapper web-hero__inner">
+        <div class="stack stack-l web-hero__text">
+          <p class="eyebrow" data-reveal>Websites by Matthew Menard</p>
+          <h1 id="page-title" class="display" data-split>Websites for <em>musicians and artists</em></h1>
+          <p class="lead" data-reveal data-delay="400">Designed, hand-coded, and looked after for you. Fast, accessible, and yours.</p>
+          <div class="cluster" data-reveal data-delay="600">
+            <a class="button button--primary magnetic" href="/contact?topic=website"><span class="button__label">Request a website</span></a>
+            <!-- Existing website clients: their sites credit Matthew with a link to this page. -->
+            <a class="button magnetic" href="/alterations"><span class="button__label">Request an alteration</span></a>
+          </div>
         </div>
-      </header>
+        <div class="web-hero__stack" aria-hidden="true">
+          <div class="web-hero__shot web-hero__shot--1" data-reveal="scale" data-delay="300">
+            <picture>
+              <source type="image/avif" srcset="/img/site-paige-robinson-480.avif 480w, /img/site-paige-robinson-800.avif 800w" sizes="(min-width: 56rem) 30vw, 70vw">
+              <source type="image/webp" srcset="/img/site-paige-robinson-480.webp 480w, /img/site-paige-robinson-800.webp 800w" sizes="(min-width: 56rem) 30vw, 70vw">
+              <img src="/img/site-paige-robinson-800.jpg" srcset="/img/site-paige-robinson-480.jpg 480w, /img/site-paige-robinson-800.jpg 800w" sizes="(min-width: 56rem) 30vw, 70vw" width="1440" height="900" alt="">
+            </picture>
+          </div>
+          <div class="web-hero__shot web-hero__shot--2" data-reveal="scale" data-delay="450">
+            <picture>
+              <source type="image/avif" srcset="/img/site-esmee-peets-480.avif 480w, /img/site-esmee-peets-800.avif 800w" sizes="(min-width: 56rem) 30vw, 70vw">
+              <source type="image/webp" srcset="/img/site-esmee-peets-480.webp 480w, /img/site-esmee-peets-800.webp 800w" sizes="(min-width: 56rem) 30vw, 70vw">
+              <img src="/img/site-esmee-peets-800.jpg" srcset="/img/site-esmee-peets-480.jpg 480w, /img/site-esmee-peets-800.jpg 800w" sizes="(min-width: 56rem) 30vw, 70vw" width="1440" height="900" alt="">
+            </picture>
+          </div>
+          <div class="web-hero__shot web-hero__shot--3" data-reveal="scale" data-delay="600">
+            <picture>
+              <source type="image/avif" srcset="/img/site-madox-terrell-480.avif 480w, /img/site-madox-terrell-800.avif 800w" sizes="(min-width: 56rem) 30vw, 70vw">
+              <source type="image/webp" srcset="/img/site-madox-terrell-480.webp 480w, /img/site-madox-terrell-800.webp 800w" sizes="(min-width: 56rem) 30vw, 70vw">
+              <img src="/img/site-madox-terrell-800.jpg" srcset="/img/site-madox-terrell-480.jpg 480w, /img/site-madox-terrell-800.jpg 800w" sizes="(min-width: 56rem) 30vw, 70vw" width="1440" height="900" alt="">
+            </picture>
+          </div>
+        </div>
+      </div>
+    </section>
 
-      <section class="section split" aria-labelledby="built-title">
+    <section class="section wrapper" aria-labelledby="packages-title">
+      <!-- [TODO: owner to confirm package names, scope, timelines, and prices.] Plans also live in lib/alterations.js. -->
+      <div class="section-head">
         <div class="stack">
-          <!-- [TODO: owner to confirm the audience and wording of this section] -->
-          <h2 id="built-title">What gets built</h2>
-          <p>Hand-coded, fast, accessible websites for musicians, ensembles, artists, and small organizations.</p>
+          <p class="eyebrow" data-reveal>Packages</p>
+          <h2 id="packages-title" data-split>One monthly price, <em>everything looked after</em></h2>
         </div>
-      </section>
+        <p class="meta packages__note" data-reveal>Hosting, updates, backups, and alterations included. Prices in CAD.</p>
+      </div>
+      <ul class="tiers" role="list" data-stagger>
+        <li class="tier glow">
+          <div class="tier__top">
+            <h3 class="tier__name">Artist Bio</h3>
+            <p class="tier__sale">25% off</p>
+          </div>
+          <p class="tier__for">Who you are, your work, and how to reach you.</p>
+          <p class="tier__price"><s class="tier__was"><span class="visually-hidden">Regular price </span>$20</s> <span class="tier__amount"><span class="visually-hidden">Sale price </span>$15</span><span class="tier__per"> a month</span></p>
+          <p class="tier__alterations"><strong>4</strong> alterations a month</p>
+          <ul class="tier__list" role="list">
+            <li>Up to 4 pages</li>
+            <li>Custom design</li>
+            <li>Contact form to your inbox</li>
+            <li>One round of revisions</li>
+            <li>About 2 weeks</li>
+          </ul>
+          <button class="tier__example" type="button" data-example="example-artist-bio" aria-haspopup="dialog">See an example<span class="visually-hidden"> Artist Bio site</span> <span aria-hidden="true">→</span></button>
+        </li>
+        <li class="tier glow">
+          <div class="tier__top">
+            <h3 class="tier__name">Portfolio</h3>
+          </div>
+          <p class="tier__for">For performers, composers, and ensembles with work to show.</p>
+          <p class="tier__price"><span class="tier__amount">$50</span><span class="tier__per"> a month</span></p>
+          <p class="tier__alterations"><strong>8</strong> alterations a month</p>
+          <ul class="tier__list" role="list">
+            <li>Up to 6 pages</li>
+            <li>Design shared before the build</li>
+            <li>Events list that tidies itself</li>
+            <li>Visitor statistics, no cookie banner</li>
+            <li>Two rounds of revisions</li>
+            <li>About 2 to 4 weeks</li>
+          </ul>
+          <button class="tier__example" type="button" data-example="example-portfolio" aria-haspopup="dialog">See an example<span class="visually-hidden"> Portfolio site</span> <span aria-hidden="true">→</span></button>
+        </li>
+        <li class="tier glow">
+          <div class="tier__top">
+            <h3 class="tier__name">Studio</h3>
+          </div>
+          <p class="tier__for">For selling work, taking bookings, or something distinctive.</p>
+          <p class="tier__price"><span class="tier__amount">$100</span><span class="tier__per"> a month</span></p>
+          <p class="tier__alterations"><strong>20</strong> alterations a month</p>
+          <ul class="tier__list" role="list">
+            <li>Everything in Portfolio, more pages</li>
+            <li>Online store or booking page</li>
+            <li>Custom motion and interaction</li>
+            <li>Three rounds of revisions</li>
+            <li>Alterations handled first</li>
+            <li>About 2 to 6 weeks</li>
+          </ul>
+          <button class="tier__example" type="button" data-example="example-studio" aria-haspopup="dialog">See an example<span class="visually-hidden"> Studio site</span> <span aria-hidden="true">→</span></button>
+        </li>
+      </ul>
+      <p class="meta" data-reveal>Every site works on phones and computers and meets WCAG 2.2 AA. Not sure which fits? <a href="/contact?topic=website">Describe the project</a>.</p>
+    </section>
 
-      <section class="section" aria-labelledby="process-title">
+    <section class="section tint" aria-labelledby="process-title">
+      <div class="wrapper">
         <!-- [TODO: owner to confirm each process step] -->
-        <h2 id="process-title">How it works</h2>
-        <ol class="process" role="list">
-          <li>
-            <h3 class="h4">Inquiry</h3>
-            <p>You send the contact form. Matthew replies by email.</p>
+        <div class="section-head">
+          <div class="stack">
+            <p class="eyebrow" data-reveal>Process</p>
+            <h2 id="process-title" data-split>How it works</h2>
+          </div>
+        </div>
+        <ol class="steps" role="list" data-steps>
+          <li data-reveal data-delay="0">
+            <span class="steps__n">01</span>
+            <h3 class="h4">Ask</h3>
+            <p>Send a message with what the site is for, sites you like, and your timeline.</p>
           </li>
-          <li>
-            <h3 class="h4">Planning by email</h3>
-            <p>A few emails about what the site needs to do, who it is for, and what content exists.</p>
+          <li data-reveal data-delay="90">
+            <span class="steps__n">02</span>
+            <h3 class="h4">Plan</h3>
+            <p>A few emails about what the site needs, who it is for, and what content exists.</p>
           </li>
-          <li>
-            <h3 class="h4">Design direction</h3>
-            <p>A look and feel for your site, shared for your feedback before anything is built.</p>
+          <li data-reveal data-delay="180">
+            <span class="steps__n">03</span>
+            <h3 class="h4">Design</h3>
+            <p>A look and feel, shared for your feedback before anything is built.</p>
           </li>
-          <li>
-            <h3 class="h4">Build</h3>
-            <p>The site is hand-coded and tested on phones and computers.</p>
+          <li data-reveal data-delay="270">
+            <span class="steps__n">04</span>
+            <h3 class="h4">Build and review</h3>
+            <p>Hand-coded and tested on phones and computers. You review a private preview.</p>
           </li>
-          <li>
-            <h3 class="h4">Review</h3>
-            <p>You review a private preview link and ask for changes.</p>
-          </li>
-          <li>
-            <h3 class="h4">Launch</h3>
-            <p>The site goes live on your domain.</p>
-          </li>
-          <li>
-            <h3 class="h4">Ongoing care</h3>
-            <p>Matthew hosts the site and keeps it running. Request alterations with the Request an alteration button at the top of this page, and he makes them.</p>
+          <li data-reveal data-delay="360">
+            <span class="steps__n">05</span>
+            <h3 class="h4">Launch and care</h3>
+            <p>Live on your domain. Matthew hosts it and makes your alterations each month.</p>
           </li>
         </ol>
-        <!-- A deposit step may be added here later, between Planning by email and Design direction. Not built yet. -->
-      </section>
+      </div>
+    </section>
 
-      <section class="section" aria-labelledby="packages-title">
-        <!-- [TODO: owner to confirm package names, scope, timelines, and prices. Draft for discussion.] -->
-        <div class="stack measure">
-          <h2 id="packages-title">Packages</h2>
-          <p>Every site is hand-coded, works on phones and computers, and meets WCAG 2.2 AA accessibility. Prices are in Canadian dollars. Each package is a starting point; the planning emails set the final quote.</p>
-          <p>Matthew hosts and looks after every site he builds, so you never have to touch the code. A monthly plan covers hosting, security and software updates, backups, and a set number of alterations each month. You request an alteration, such as new dates, a new photo, or a text edit, through your private request page, and Matthew makes it.</p>
+    <section class="section wrapper" aria-labelledby="portfolio-title">
+      <div class="section-head">
+        <div class="stack">
+          <p class="eyebrow" data-reveal>Recent work</p>
+          <h2 id="portfolio-title" data-split>Recent sites</h2>
         </div>
-        <ul class="tiers" role="list">
-          <li class="card tier">
-            <h3 class="tier__name">Artist Bio</h3>
-            <p class="tier__for">A simple bio site for artists: who you are, your work, and how to reach you.</p>
-            <div class="tier__monthly">
-              <p class="tier__sale">25% off</p>
-              <p class="tier__monthly-price"><s class="tier__was"><span class="visually-hidden">Regular price </span>$20</s> <span class="tier__monthly-amount"><span class="visually-hidden">Sale price </span>$15</span> a month</p>
-              <p class="tier__monthly-note">Includes 4 alterations per month</p>
-            </div>
-            <ul class="tier__list" role="list">
-              <li>Up to 4 pages, such as Home, About, Media, and Contact</li>
-              <li>Custom design to suit you</li>
-              <li>Contact form that sends to your inbox</li>
-              <li>Search-friendly titles and descriptions</li>
-              <li>One round of revisions</li>
-              <li>About 2 weeks</li>
-            </ul>
-            <button class="tier__example" type="button" data-example="example-artist-bio" aria-haspopup="dialog">See an example<span class="visually-hidden"> Artist Bio site</span> <span aria-hidden="true">→</span></button>
-          </li>
-          <li class="card tier">
-            <h3 class="tier__name">Portfolio</h3>
-            <p class="tier__for">For performers, composers, and ensembles with work to show.</p>
-            <div class="tier__monthly">
-              <p class="tier__monthly-price"><span class="tier__monthly-amount">$50</span> a month</p>
-              <p class="tier__monthly-note">Includes 8 alterations per month</p>
-            </div>
-            <ul class="tier__list" role="list">
-              <li>Up to 6 pages, such as Home, About, Works, Events, Listen, and Contact</li>
-              <li>Custom design, with a look and feel shared before the build</li>
-              <li>Events list that hides past dates on its own</li>
-              <li>Contact form with spam protection</li>
-              <li>Visitor statistics without cookie banners</li>
-              <li>Two rounds of revisions</li>
-              <li>About 2 to 4 weeks</li>
-            </ul>
-            <button class="tier__example" type="button" data-example="example-portfolio" aria-haspopup="dialog">See an example<span class="visually-hidden"> Portfolio site</span> <span aria-hidden="true">→</span></button>
-          </li>
-          <li class="card tier">
-            <h3 class="tier__name">Studio</h3>
-            <p class="tier__for">For anyone selling work, taking bookings, or wanting something distinctive.</p>
-            <div class="tier__monthly">
-              <p class="tier__monthly-price"><span class="tier__monthly-amount">$100</span> a month</p>
-              <p class="tier__monthly-note">Includes 20 alterations per month</p>
-            </div>
-            <ul class="tier__list" role="list">
-              <li>Everything in Portfolio, with more pages as needed</li>
-              <li>An online store for scores, recordings, or tickets, or a booking page</li>
-              <li>Custom motion and interactive touches</li>
-              <li>Three rounds of revisions</li>
-              <li>Alterations handled first</li>
-              <li>About 2 to 6 weeks</li>
-            </ul>
-            <button class="tier__example" type="button" data-example="example-studio" aria-haspopup="dialog">See an example<span class="visually-hidden"> Studio site</span> <span aria-hidden="true">→</span></button>
-          </li>
-        </ul>
-        <p class="meta">Not sure which fits? <a href="/contact?topic=website">Describe the project</a> and Matthew will suggest one.</p>
-      </section>
+      </div>
+      <ul class="sites" role="list" data-stagger>
+        <li class="card site-card">
+          <div class="card__media site-card__media">
+            <picture>
+              <source type="image/avif" srcset="/img/site-paige-robinson-480.avif 480w, /img/site-paige-robinson-800.avif 800w, /img/site-paige-robinson-1200.avif 1200w" sizes="(min-width: 60rem) 30vw, (min-width: 36rem) 46vw, 92vw">
+              <source type="image/webp" srcset="/img/site-paige-robinson-480.webp 480w, /img/site-paige-robinson-800.webp 800w, /img/site-paige-robinson-1200.webp 1200w" sizes="(min-width: 60rem) 30vw, (min-width: 36rem) 46vw, 92vw">
+              <img src="/img/site-paige-robinson-800.jpg" srcset="/img/site-paige-robinson-480.jpg 480w, /img/site-paige-robinson-800.jpg 800w, /img/site-paige-robinson-1200.jpg 1200w" sizes="(min-width: 60rem) 30vw, (min-width: 36rem) 46vw, 92vw" width="1440" height="900" loading="lazy" alt="Home page of paigerobinson.ca: her name in large serif type over a portrait in a green gown, on a dark teal background">
+            </picture>
+          </div>
+          <h3 class="h4"><a href="https://paigerobinson.ca">Paige Robinson</a></h3>
+          <p class="meta">Soprano, Rochester, New York · paigerobinson.ca</p>
+        </li>
+        <li class="card site-card">
+          <div class="card__media site-card__media">
+            <picture>
+              <source type="image/avif" srcset="/img/site-esmee-peets-480.avif 480w, /img/site-esmee-peets-800.avif 800w, /img/site-esmee-peets-1200.avif 1200w" sizes="(min-width: 60rem) 30vw, (min-width: 36rem) 46vw, 92vw">
+              <source type="image/webp" srcset="/img/site-esmee-peets-480.webp 480w, /img/site-esmee-peets-800.webp 800w, /img/site-esmee-peets-1200.webp 1200w" sizes="(min-width: 60rem) 30vw, (min-width: 36rem) 46vw, 92vw">
+              <img src="/img/site-esmee-peets-800.jpg" srcset="/img/site-esmee-peets-480.jpg 480w, /img/site-esmee-peets-800.jpg 800w, /img/site-esmee-peets-1200.jpg 1200w" sizes="(min-width: 60rem) 30vw, (min-width: 36rem) 46vw, 92vw" width="1440" height="900" loading="lazy" alt="Home page of esmeepeets.com: the name in large serif type beside three of her paintings on a plum background">
+            </picture>
+          </div>
+          <h3 class="h4"><a href="https://esmeepeets.com">Esmée Peets</a></h3>
+          <p class="meta">Painter and graphite artist, Ottawa and Montréal · esmeepeets.com</p>
+        </li>
+        <li class="card site-card">
+          <div class="card__media site-card__media">
+            <picture>
+              <source type="image/avif" srcset="/img/site-madox-terrell-480.avif 480w, /img/site-madox-terrell-800.avif 800w, /img/site-madox-terrell-1200.avif 1200w" sizes="(min-width: 60rem) 30vw, (min-width: 36rem) 46vw, 92vw">
+              <source type="image/webp" srcset="/img/site-madox-terrell-480.webp 480w, /img/site-madox-terrell-800.webp 800w, /img/site-madox-terrell-1200.webp 1200w" sizes="(min-width: 60rem) 30vw, (min-width: 36rem) 46vw, 92vw">
+              <img src="/img/site-madox-terrell-800.jpg" srcset="/img/site-madox-terrell-480.jpg 480w, /img/site-madox-terrell-800.jpg 800w, /img/site-madox-terrell-1200.jpg 1200w" sizes="(min-width: 60rem) 30vw, (min-width: 36rem) 46vw, 92vw" width="1440" height="900" loading="lazy" alt="Home page of madoxterrell.com: his name in large monospaced type beside a black-and-white portrait and album art, on a slate-blue background">
+            </picture>
+          </div>
+          <h3 class="h4"><a href="https://www.madoxterrell.com">Madox Terrell</a></h3>
+          <p class="meta">Composer, vocalist, and producer, Ottawa · madoxterrell.com</p>
+        </li>
+      </ul>
+    </section>
 
-      <section class="section" aria-labelledby="portfolio-title">
-        <h2 id="portfolio-title">Recent sites</h2>
-        <ul class="grid grid--fit" role="list">
-          <li class="card stack">
-            <div class="card__media card__media--site">
-              <picture>
-                <source type="image/avif" srcset="/img/site-paige-robinson-480.avif 480w, /img/site-paige-robinson-800.avif 800w, /img/site-paige-robinson-1200.avif 1200w" sizes="(min-width: 60rem) 30vw, (min-width: 36rem) 46vw, 92vw">
-                <source type="image/webp" srcset="/img/site-paige-robinson-480.webp 480w, /img/site-paige-robinson-800.webp 800w, /img/site-paige-robinson-1200.webp 1200w" sizes="(min-width: 60rem) 30vw, (min-width: 36rem) 46vw, 92vw">
-                <img src="/img/site-paige-robinson-800.jpg" srcset="/img/site-paige-robinson-480.jpg 480w, /img/site-paige-robinson-800.jpg 800w, /img/site-paige-robinson-1200.jpg 1200w" sizes="(min-width: 60rem) 30vw, (min-width: 36rem) 46vw, 92vw" width="1440" height="900" loading="lazy" alt="Home page of paigerobinson.ca: her name in large serif type over a portrait in a green gown, on a dark teal background">
-              </picture>
-            </div>
-            <h3><a href="https://paigerobinson.ca">Paige Robinson</a></h3>
-            <p>Website for a soprano based in Rochester, New York.</p>
-            <p class="meta">paigerobinson.ca</p>
-          </li>
-          <li class="card stack">
-            <div class="card__media card__media--site">
-              <picture>
-                <source type="image/avif" srcset="/img/site-esmee-peets-480.avif 480w, /img/site-esmee-peets-800.avif 800w, /img/site-esmee-peets-1200.avif 1200w" sizes="(min-width: 60rem) 30vw, (min-width: 36rem) 46vw, 92vw">
-                <source type="image/webp" srcset="/img/site-esmee-peets-480.webp 480w, /img/site-esmee-peets-800.webp 800w, /img/site-esmee-peets-1200.webp 1200w" sizes="(min-width: 60rem) 30vw, (min-width: 36rem) 46vw, 92vw">
-                <img src="/img/site-esmee-peets-800.jpg" srcset="/img/site-esmee-peets-480.jpg 480w, /img/site-esmee-peets-800.jpg 800w, /img/site-esmee-peets-1200.jpg 1200w" sizes="(min-width: 60rem) 30vw, (min-width: 36rem) 46vw, 92vw" width="1440" height="900" loading="lazy" alt="Home page of esmeepeets.com: the name in large serif type beside three of her paintings on a plum background">
-              </picture>
-            </div>
-            <h3><a href="https://esmeepeets.com">Esmée Peets</a></h3>
-            <p>Portfolio and shop for a painter and graphite artist working between Ottawa and Montréal.</p>
-            <p class="meta">esmeepeets.com</p>
-          </li>
-          <li class="card stack">
-            <div class="card__media card__media--site">
-              <picture>
-                <source type="image/avif" srcset="/img/site-madox-terrell-480.avif 480w, /img/site-madox-terrell-800.avif 800w, /img/site-madox-terrell-1200.avif 1200w" sizes="(min-width: 60rem) 30vw, (min-width: 36rem) 46vw, 92vw">
-                <source type="image/webp" srcset="/img/site-madox-terrell-480.webp 480w, /img/site-madox-terrell-800.webp 800w, /img/site-madox-terrell-1200.webp 1200w" sizes="(min-width: 60rem) 30vw, (min-width: 36rem) 46vw, 92vw">
-                <img src="/img/site-madox-terrell-800.jpg" srcset="/img/site-madox-terrell-480.jpg 480w, /img/site-madox-terrell-800.jpg 800w, /img/site-madox-terrell-1200.jpg 1200w" sizes="(min-width: 60rem) 30vw, (min-width: 36rem) 46vw, 92vw" width="1440" height="900" loading="lazy" alt="Home page of madoxterrell.com: his name in large monospaced type beside a black-and-white portrait and album art, on a slate-blue background">
-              </picture>
-            </div>
-            <h3><a href="https://www.madoxterrell.com">Madox Terrell</a></h3>
-            <p>Website for a choral composer, vocalist, and electronic producer in Ottawa.</p>
-            <p class="meta">madoxterrell.com</p>
-          </li>
-        </ul>
-      </section>
-
-      <section class="section" aria-labelledby="faq-title">
-        <!-- [TODO: owner to confirm the FAQ answers. Drafted 2026-10-25.] -->
-        <h2 id="faq-title">Questions</h2>
-        <div class="faq measure">
+    <section class="section wrapper section--flush-top" aria-labelledby="faq-title">
+      <!-- [TODO: owner to confirm the FAQ answers.] -->
+      <div class="split">
+        <div class="stack">
+          <p class="eyebrow" data-reveal>Questions</p>
+          <h2 id="faq-title" data-split>Good to know</h2>
+        </div>
+        <div class="faq" data-stagger>
           <details class="faq__item">
-            <summary>Who owns the code and content?</summary>
-            <p>You own your content: your words, photos, recordings, and your domain name. Matthew owns the code and design, and runs the site for you as part of your monthly plan. If you leave the plan, you can take the whole site with you (see below).</p>
+            <summary>Who owns the site?</summary>
+            <p>You own your content and your domain name. Matthew owns the code and design and runs the site as part of your plan. Leave the plan and you can take the whole site with you.</p>
           </details>
           <details class="faq__item">
-            <summary>Who handles hosting and the domain?</summary>
-            <p>Matthew handles hosting, and it is included in your monthly plan. Your domain name (like yourname.com) is registered in your name, and you pay the yearly fee directly to the registrar. Matthew connects it to your site and handles all the technical setup.</p>
+            <summary>What does the monthly plan cover?</summary>
+            <p>Hosting, security and software updates, backups, and alterations each month: 4 with Artist Bio, 8 with Portfolio, 20 with Studio. The count starts again on the 1st.</p>
           </details>
           <details class="faq__item">
-            <summary>Is maintenance included after launch?</summary>
-            <p>Yes. Your monthly plan covers hosting, security and software updates, backups, and a set number of alterations each month: 4 with Artist Bio, 8 with Portfolio, and 20 with Studio. You request alterations from your own private page, and the count starts again on the 1st of each month.</p>
+            <summary>What about my domain?</summary>
+            <p>It is registered in your name and you pay the yearly fee to the registrar. Matthew connects it and handles the setup.</p>
           </details>
           <details class="faq__item">
-            <summary>How long does a site take?</summary>
-            <p>About 2 weeks for Artist Bio, 2 to 4 weeks for Portfolio, and 2 to 6 weeks for Studio. The biggest factor is content: the sooner your text and photos are ready, the sooner the site launches.</p>
+            <summary>How long does it take?</summary>
+            <p>About 2 weeks for Artist Bio, 2 to 4 for Portfolio, and 2 to 6 for Studio. Ready content is the biggest factor.</p>
           </details>
           <details class="faq__item">
-            <summary>How many rounds of revisions are included?</summary>
-            <p>Before launch: one round with Artist Bio, two with Portfolio, and three with Studio. After launch, changes are made as alterations through your monthly plan.</p>
-          </details>
-          <details class="faq__item">
-            <summary>What if I want to leave the monthly plan?</summary>
-            <p>You can take your whole site with you. After 12 months on a plan, Matthew hands it over for free. Before that, the handover fee is half a year of your plan: $90 for Artist Bio, $300 for Portfolio, or $600 for Studio. You get all the files, ready for any host.</p>
+            <summary>What if I leave the plan?</summary>
+            <p>After 12 months, Matthew hands the site over for free. Before that, the handover fee is half a year of your plan: $90, $300, or $600. You get every file, ready for any host.</p>
           </details>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section class="section" id="request" aria-labelledby="request-title" tabindex="-1">
-        <div class="stack measure">
-          <h2 id="request-title">Request a website</h2>
-          <p>Tell Matthew about the project. He replies by email to talk through what you need.</p>
+    <section class="section band web-cta" id="request" aria-labelledby="request-title" tabindex="-1">
+      <div class="wrapper web-cta__inner">
+        <h2 id="request-title" class="display" data-split>Let’s build <em>yours.</em></h2>
+        <div class="stack stack-l">
+          <p class="lead" data-reveal>Send your name, what the site is for, any sites you like, and your timeline. Matthew replies by email.</p>
+          <div class="cluster" data-reveal>
+            <a class="button button--primary magnetic" href="/contact?topic=website"><span class="button__label">Request a website</span></a>
+          </div>
         </div>
-        <div class="panel stack measure">
-          <p>Send a message through the contact form with your name, what the site is for, any sites you like, and your timeline.</p>
-          <div><a class="button button--primary" href="/contact?topic=website">Request a website</a></div>
-        </div>
-      </section>
-    </div>
+      </div>
+    </section>
   </main>
 
   <!-- Package examples: each pricing card opens one of these (js/examples.js). To change a
@@ -461,35 +489,50 @@
   </dialog>
 
   <!-- footer -->
-  <footer class="site-footer">
+  <footer class="site-footer band">
     <div class="wrapper">
-      <div class="site-footer__grid">
-        <div class="stack">
-          <a class="wordmark" href="/">Matthew Menard</a>
-          <p>Bass, composer, and conductor in Ottawa.</p>
-          <a href="/contact">Send Matthew a message</a>
+      <div class="site-footer__cta">
+        <p class="display" data-split>Let’s make <em>music.</em></p>
+        <div class="cluster" data-reveal>
+          <a class="button button--primary magnetic" href="/contact?topic=booking"><span class="button__label">Book Matthew to sing</span></a>
+          <a class="button magnetic" href="/compositions"><span class="button__label">Browse scores</span></a>
         </div>
-        <nav aria-label="Footer">
+      </div>
+      <div class="site-footer__grid">
+        <div>
+          <p class="site-footer__label">Matthew Menard</p>
           <ul>
-            <li><a href="/about">About</a></li>
+            <li>Bass singer and composer</li>
+            <li>Ottawa, Canada</li>
+          </ul>
+        </div>
+        <nav aria-label="Music">
+          <p class="site-footer__label">Music</p>
+          <ul>
+            <li><a href="/singing">Singing</a></li>
             <li><a href="/compositions">Compositions</a></li>
             <li><a href="/teaching">Teaching</a></li>
-            <li><a href="/contact">Contact</a></li>
+            <li><a href="/about">About</a></li>
           </ul>
         </nav>
-        <nav aria-label="Services and policies">
+        <nav aria-label="More">
+          <p class="site-footer__label">More</p>
           <ul>
+            <li><a href="/contact">Contact</a></li>
             <li><a href="/commissions" aria-current="page">Websites</a></li>
             <li><a href="/privacy">Privacy</a></li>
             <li><a href="/refund">Refund policy</a></li>
           </ul>
         </nav>
-        <ul class="cluster" aria-label="Social">
-          <li><a href="https://instagram.com/matthewmenardbass" rel="me"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Zm5-3.25a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5Z"/></svg><span class="visually-hidden">Instagram</span></a></li>
-          <li><a href="https://www.facebook.com/profile.php?id=61580524025330" rel="me"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.1h-3.1V8.9c0-.9.3-1.5 1.6-1.5h1.7V4.6a22 22 0 0 0-2.5-.1c-2.4 0-4.1 1.5-4.1 4.2v2.2H7.5V14h2.7v8h3.3Z"/></svg><span class="visually-hidden">Facebook</span></a></li>
-        </ul>
+        <div>
+          <p class="site-footer__label">Follow</p>
+          <ul class="site-footer__social">
+            <li><a href="https://instagram.com/matthewmenardbass" rel="me"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Zm5-3.25a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5Z"/></svg>Instagram</a></li>
+            <li><a href="https://www.facebook.com/profile.php?id=61580524025330" rel="me"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.1h-3.1V8.9c0-.9.3-1.5 1.6-1.5h1.7V4.6a22 22 0 0 0-2.5-.1c-2.4 0-4.1 1.5-4.1 4.2v2.2H7.5V14h2.7v8h3.3Z"/></svg>Facebook</a></li>
+          </ul>
+        </div>
       </div>
-      <p class="site-footer__legal">© 2026 Matthew Menard. All rights reserved. <a class="site-footer__studio" href="/studio">Studio</a></p>
+      <p class="site-footer__legal"><span>© 2026 Matthew Menard. All rights reserved.</span> <a href="/studio">Studio</a></p>
     </div>
   </footer>
   <!-- /footer -->

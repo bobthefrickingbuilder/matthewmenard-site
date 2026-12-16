@@ -2,33 +2,39 @@
 
 <header class="site-header">
   <div class="wrapper site-header__inner">
-    <a class="wordmark" href="/">Matthew Menard</a>
+    <a class="wordmark" href="/"><svg class="wordmark__clef" viewBox="0 0 40 48" aria-hidden="true" focusable="false"><circle cx="7.6" cy="15.2" r="4.7"/><path d="M4.4 14.2C5.6 5.4 15.6 1.8 23 5.3c8 3.8 9.4 15.6 2.3 24.6-6 7.6-13.8 12.2-22.3 16.4l-.7-1.2c7.6-4.4 14.2-9.8 18.2-16.4 4.4-7.4 4-17.2-2-20.8-5.4-3.2-11.6-.2-12.6 5.7z"/><circle cx="34.2" cy="13.2" r="2.6"/><circle cx="34.2" cy="24.6" r="2.6"/></svg><span>Matthew Menard</span></a>
     <nav class="nav" aria-label="Primary">
       <ul class="nav__list">
-        <li><a href="/about">About</a></li>
+        <li><a href="/singing">Singing</a></li>
         <li><a href="/compositions">Compositions</a></li>
         <li><a href="/teaching">Teaching</a></li>
+        <li><a href="/about">About</a></li>
         <li><a href="/commissions">Websites</a></li>
         <li><a href="/contact">Contact</a></li>
-        <li class="nav__store"><a href="/compositions">Store</a></li>
+        <li class="nav__cta"><a class="button button--primary" href="/contact?topic=booking">Book Matthew</a></li>
       </ul>
     </nav>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-open>Menu</button>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-open><span>Menu</span><span class="menu-toggle__icon" aria-hidden="true"><i></i><i></i></span></button>
   </div>
 </header>
 
 <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Site menu" hidden>
   <div class="mobile-menu__top">
-    <a class="wordmark" href="/">Matthew Menard</a>
-    <button class="menu-toggle" type="button" data-menu-close>Close</button>
+    <a class="wordmark" href="/"><svg class="wordmark__clef" viewBox="0 0 40 48" aria-hidden="true" focusable="false"><circle cx="7.6" cy="15.2" r="4.7"/><path d="M4.4 14.2C5.6 5.4 15.6 1.8 23 5.3c8 3.8 9.4 15.6 2.3 24.6-6 7.6-13.8 12.2-22.3 16.4l-.7-1.2c7.6-4.4 14.2-9.8 18.2-16.4 4.4-7.4 4-17.2-2-20.8-5.4-3.2-11.6-.2-12.6 5.7z"/><circle cx="34.2" cy="13.2" r="2.6"/><circle cx="34.2" cy="24.6" r="2.6"/></svg><span>Matthew Menard</span></a>
+    <button class="menu-toggle" type="button" data-menu-close><span>Close</span></button>
   </div>
   <ul class="mobile-menu__list">
     <li><a href="/">Home</a></li>
-    <li><a href="/about">About</a></li>
+    <li><a href="/singing">Singing</a></li>
     <li><a href="/compositions">Compositions</a></li>
     <li><a href="/teaching">Teaching</a></li>
+    <li><a href="/about">About</a></li>
     <li><a href="/commissions">Websites</a></li>
     <li><a href="/contact">Contact</a></li>
-    <li class="mobile-menu__store"><a href="/compositions">Store</a></li>
   </ul>
+  <div class="mobile-menu__foot cluster">
+    <a class="button button--primary" href="/contact?topic=booking">Book Matthew</a>
+    <a href="https://instagram.com/matthewmenardbass" rel="me">Instagram</a>
+    <a href="https://www.facebook.com/profile.php?id=61580524025330" rel="me">Facebook</a>
+  </div>
 </div>

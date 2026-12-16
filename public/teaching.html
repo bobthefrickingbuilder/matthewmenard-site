@@ -22,8 +22,8 @@
   <meta property="og:image:alt" content="Matthew Menard singing with a choir and string players">
   <meta name="twitter:card" content="summary_large_image">
   <script>document.documentElement.classList.replace("no-js","js")</script>
-  <link rel="preload" href="/fonts/fraunces-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/source-sans-3-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="/js/scheme.js"></script>
+  <link rel="preload" href="/fonts/eb-garamond-latin-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/tokens.css">
   <link rel="stylesheet" href="/css/base.css">
   <link rel="stylesheet" href="/css/components.css">
@@ -37,83 +37,108 @@
   
   <header class="site-header">
     <div class="wrapper site-header__inner">
-      <a class="wordmark" href="/">Matthew Menard</a>
+      <a class="wordmark" href="/"><svg class="wordmark__clef" viewBox="0 0 40 48" aria-hidden="true" focusable="false"><circle cx="7.6" cy="15.2" r="4.7"/><path d="M4.4 14.2C5.6 5.4 15.6 1.8 23 5.3c8 3.8 9.4 15.6 2.3 24.6-6 7.6-13.8 12.2-22.3 16.4l-.7-1.2c7.6-4.4 14.2-9.8 18.2-16.4 4.4-7.4 4-17.2-2-20.8-5.4-3.2-11.6-.2-12.6 5.7z"/><circle cx="34.2" cy="13.2" r="2.6"/><circle cx="34.2" cy="24.6" r="2.6"/></svg><span>Matthew Menard</span></a>
       <nav class="nav" aria-label="Primary">
         <ul class="nav__list">
-          <li><a href="/about">About</a></li>
+          <li><a href="/singing">Singing</a></li>
           <li><a href="/compositions">Compositions</a></li>
           <li><a href="/teaching" aria-current="page">Teaching</a></li>
+          <li><a href="/about">About</a></li>
           <li><a href="/commissions">Websites</a></li>
           <li><a href="/contact">Contact</a></li>
-          <li class="nav__store"><a href="/compositions">Store</a></li>
+          <li class="nav__cta"><a class="button button--primary" href="/contact?topic=booking">Book Matthew</a></li>
         </ul>
       </nav>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-open>Menu</button>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-open><span>Menu</span><span class="menu-toggle__icon" aria-hidden="true"><i></i><i></i></span></button>
     </div>
   </header>
   
   <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Site menu" hidden>
     <div class="mobile-menu__top">
-      <a class="wordmark" href="/">Matthew Menard</a>
-      <button class="menu-toggle" type="button" data-menu-close>Close</button>
+      <a class="wordmark" href="/"><svg class="wordmark__clef" viewBox="0 0 40 48" aria-hidden="true" focusable="false"><circle cx="7.6" cy="15.2" r="4.7"/><path d="M4.4 14.2C5.6 5.4 15.6 1.8 23 5.3c8 3.8 9.4 15.6 2.3 24.6-6 7.6-13.8 12.2-22.3 16.4l-.7-1.2c7.6-4.4 14.2-9.8 18.2-16.4 4.4-7.4 4-17.2-2-20.8-5.4-3.2-11.6-.2-12.6 5.7z"/><circle cx="34.2" cy="13.2" r="2.6"/><circle cx="34.2" cy="24.6" r="2.6"/></svg><span>Matthew Menard</span></a>
+      <button class="menu-toggle" type="button" data-menu-close><span>Close</span></button>
     </div>
     <ul class="mobile-menu__list">
       <li><a href="/">Home</a></li>
-      <li><a href="/about">About</a></li>
+      <li><a href="/singing">Singing</a></li>
       <li><a href="/compositions">Compositions</a></li>
       <li><a href="/teaching" aria-current="page">Teaching</a></li>
+      <li><a href="/about">About</a></li>
       <li><a href="/commissions">Websites</a></li>
       <li><a href="/contact">Contact</a></li>
-      <li class="mobile-menu__store"><a href="/compositions">Store</a></li>
     </ul>
+    <div class="mobile-menu__foot cluster">
+      <a class="button button--primary" href="/contact?topic=booking">Book Matthew</a>
+      <a href="https://instagram.com/matthewmenardbass" rel="me">Instagram</a>
+      <a href="https://www.facebook.com/profile.php?id=61580524025330" rel="me">Facebook</a>
+    </div>
   </div>
   <!-- /header -->
 
   <main id="main" tabindex="-1">
-    <div class="wrapper">
-      <!-- Free textbook. Each chapter is a PDF in public/teaching/; to add one, put the PDF there and
-           add a line to the right part below (and rebuild the ZIP). Donations: api/donate.js. -->
-      <header class="page-head textbook-head">
-        <div class="stack">
-          <p class="eyebrow">Teaching · Free textbook</p>
-          <h1>Music Theory Fundamentals</h1>
-          <p class="lead">A music theory textbook I’m writing, in 23 short chapters of two or three pages each. Start from the very first note on the staff and build up to chords and minor keys. Part 1 is free, and a donation of $5 or more unlocks Parts 2 to 4.</p>
-          <div class="cluster">
-            <a class="button button--secondary" href="/teaching/music-theory-ch01-what-written-music-shows.pdf" download>Start with Chapter 1</a>
-            <a class="button" href="/teaching/music-theory-fundamentals-part-1.zip" download>Download Part 1 (ZIP)</a>
-            <a class="link-arrow" href="#support">Unlock Parts 2 to 4</a>
+    <!-- Free textbook. Each chapter is a PDF in public/teaching/; to add one, put the PDF there and
+         add a line to the right part below (and rebuild the ZIP). Donations: api/donate.js. -->
+    <section class="book-hero band" aria-labelledby="page-title" data-band-top>
+      <div class="wrapper book-hero__inner">
+        <div class="stack stack-l book-hero__text">
+          <p class="eyebrow" data-reveal>Teaching · Free textbook</p>
+          <h1 id="page-title" class="display" data-split>Music Theory <em>Fundamentals</em></h1>
+          <p class="lead" data-reveal data-delay="400">A music theory textbook in short chapters of two or three pages. Start from the very first note on the staff and build up to chords and minor keys.</p>
+          <dl class="stats" data-stagger>
+            <div><dt>Chapters</dt><dd data-count="23">23</dd></div>
+            <div><dt>Parts</dt><dd data-count="4">4</dd></div>
+            <div><dt>Part 1</dt><dd>Free</dd></div>
+          </dl>
+          <div class="cluster" data-reveal data-delay="600">
+            <a class="button button--primary magnetic" href="/teaching/music-theory-ch01-what-written-music-shows.pdf" download><span class="button__label">Start with Chapter 1</span></a>
+            <a class="button magnetic" href="/teaching/music-theory-fundamentals-part-1.zip" download><span class="button__label">Download Part 1 (ZIP)</span></a>
           </div>
         </div>
-        <div class="textbook-fan" aria-hidden="true">
+        <div class="book-hero__fan" aria-hidden="true">
+          <div class="fan fan--large" data-reveal="scale" data-delay="300" data-parallax="0.06">
             <picture>
-              <source type="image/avif" srcset="/img/teach-ch15-400.avif 400w, /img/teach-ch15-800.avif 800w" sizes="(min-width: 52rem) 20vw, 40vw">
-              <source type="image/webp" srcset="/img/teach-ch15-400.webp 400w, /img/teach-ch15-800.webp 800w" sizes="(min-width: 52rem) 20vw, 40vw">
-              <img class="textbook-fan__page textbook-fan__page--3" src="/img/teach-ch15-400.jpg" srcset="/img/teach-ch15-400.jpg 400w, /img/teach-ch15-800.jpg 800w" sizes="(min-width: 52rem) 20vw, 40vw" width="1224" height="1584" alt="">
+              <source type="image/avif" srcset="/img/teach-ch15-400.avif 400w, /img/teach-ch15-800.avif 800w" sizes="(min-width: 56rem) 22vw, 44vw">
+              <source type="image/webp" srcset="/img/teach-ch15-400.webp 400w, /img/teach-ch15-800.webp 800w" sizes="(min-width: 56rem) 22vw, 44vw">
+              <img class="fan__page fan__page--3" src="/img/teach-ch15-800.jpg" srcset="/img/teach-ch15-400.jpg 400w, /img/teach-ch15-800.jpg 800w" sizes="(min-width: 56rem) 22vw, 44vw" width="1224" height="1584" alt="">
             </picture>
             <picture>
-              <source type="image/avif" srcset="/img/teach-ch08-400.avif 400w, /img/teach-ch08-800.avif 800w" sizes="(min-width: 52rem) 20vw, 40vw">
-              <source type="image/webp" srcset="/img/teach-ch08-400.webp 400w, /img/teach-ch08-800.webp 800w" sizes="(min-width: 52rem) 20vw, 40vw">
-              <img class="textbook-fan__page textbook-fan__page--2" src="/img/teach-ch08-400.jpg" srcset="/img/teach-ch08-400.jpg 400w, /img/teach-ch08-800.jpg 800w" sizes="(min-width: 52rem) 20vw, 40vw" width="1224" height="1584" alt="">
+              <source type="image/avif" srcset="/img/teach-ch08-400.avif 400w, /img/teach-ch08-800.avif 800w" sizes="(min-width: 56rem) 22vw, 44vw">
+              <source type="image/webp" srcset="/img/teach-ch08-400.webp 400w, /img/teach-ch08-800.webp 800w" sizes="(min-width: 56rem) 22vw, 44vw">
+              <img class="fan__page fan__page--2" src="/img/teach-ch08-800.jpg" srcset="/img/teach-ch08-400.jpg 400w, /img/teach-ch08-800.jpg 800w" sizes="(min-width: 56rem) 22vw, 44vw" width="1224" height="1584" alt="">
             </picture>
             <picture>
-              <source type="image/avif" srcset="/img/teach-ch01-400.avif 400w, /img/teach-ch01-800.avif 800w" sizes="(min-width: 52rem) 20vw, 40vw">
-              <source type="image/webp" srcset="/img/teach-ch01-400.webp 400w, /img/teach-ch01-800.webp 800w" sizes="(min-width: 52rem) 20vw, 40vw">
-              <img class="textbook-fan__page textbook-fan__page--1" src="/img/teach-ch01-400.jpg" srcset="/img/teach-ch01-400.jpg 400w, /img/teach-ch01-800.jpg 800w" sizes="(min-width: 52rem) 20vw, 40vw" width="1224" height="1584" alt="">
+              <source type="image/avif" srcset="/img/teach-ch01-400.avif 400w, /img/teach-ch01-800.avif 800w" sizes="(min-width: 56rem) 22vw, 44vw">
+              <source type="image/webp" srcset="/img/teach-ch01-400.webp 400w, /img/teach-ch01-800.webp 800w" sizes="(min-width: 56rem) 22vw, 44vw">
+              <img class="fan__page fan__page--1" src="/img/teach-ch01-800.jpg" srcset="/img/teach-ch01-400.jpg 400w, /img/teach-ch01-800.jpg 800w" sizes="(min-width: 56rem) 22vw, 44vw" width="1224" height="1584" alt="">
             </picture>
+          </div>
         </div>
-      </header>
+      </div>
+    </section>
 
-      <section class="section" id="chapters" aria-labelledby="chapters-title">
-        <div class="section-head">
-          <h2 id="chapters-title">Chapters</h2>
-          <p class="meta">23 chapters in four parts. Part 1 is free; Parts 2 to 4 unlock with any coffee.</p>
+    <section class="section wrapper" aria-labelledby="how-title">
+      <h2 id="how-title" class="visually-hidden">How it works</h2>
+      <ol class="how" role="list" data-stagger>
+        <li><span class="how__n">1</span><h3 class="h4">Read Part 1 free</h3><p>Seven chapters on reading pitch and rhythm. No sign-up.</p></li>
+        <li><span class="how__n">2</span><h3 class="h4">Buy me a coffee</h3><p>$5 or more, once or monthly, unlocks Parts 2 to 4 for good.</p></li>
+        <li><span class="how__n">3</span><h3 class="h4">Keep every chapter</h3><p>Your email link lists every chapter, and new ones appear there too.</p></li>
+      </ol>
+    </section>
+
+    <section class="section wrapper section--flush-top" id="chapters" aria-labelledby="chapters-title">
+      <div class="section-head">
+        <div class="stack">
+          <p class="eyebrow" data-reveal>Contents</p>
+          <h2 id="chapters-title" data-split>23 chapters <em>in four parts</em></h2>
         </div>
-        <div class="chapter-parts">
-          <section class="chapter-part" aria-labelledby="part-1">
-            <p class="eyebrow">Part 1 · Chapters 1–7</p>
+        <a class="link-arrow" href="#support">Unlock Parts 2 to 4</a>
+      </div>
+      <div class="chapter-parts">
+          <section class="chapter-part glow" data-reveal aria-labelledby="part-1">
+            <p class="eyebrow">Part 1 · Chapters 1–7 <span class="free-tag">Free</span></p>
             <h3 id="part-1">Reading Pitch and Rhythm</h3>
             <p class="chapter-part__blurb">The staff, the keyboard, clefs, and how rhythm is written.</p>
-            <ol class="chapter-list" role="list">
+            <ol class="chapter-list" role="list" data-stagger>
               <li><a href="/teaching/music-theory-ch01-what-written-music-shows.pdf" download><span class="chapter-list__n">1</span><span class="chapter-list__title">What Written Music Shows</span><span class="chapter-list__meta">PDF<span class="visually-hidden">,</span> · 2 pages</span></a></li>
               <li><a href="/teaching/music-theory-ch02-the-keyboard.pdf" download><span class="chapter-list__n">2</span><span class="chapter-list__title">The Keyboard</span><span class="chapter-list__meta">PDF<span class="visually-hidden">,</span> · 2 pages</span></a></li>
               <li><a href="/teaching/music-theory-ch03-clefs-and-the-grand-staff.pdf" download><span class="chapter-list__n">3</span><span class="chapter-list__title">Clefs and the Grand Staff</span><span class="chapter-list__meta">PDF<span class="visually-hidden">,</span> · 3 pages</span></a></li>
@@ -123,12 +148,12 @@
               <li><a href="/teaching/music-theory-ch07-slurs-signs-and-dynamics.pdf" download><span class="chapter-list__n">7</span><span class="chapter-list__title">Slurs, Signs, and Dynamics</span><span class="chapter-list__meta">PDF<span class="visually-hidden">,</span> · 2 pages</span></a></li>
             </ol>
           </section>
-          <section class="chapter-part" aria-labelledby="part-2">
+          <section class="chapter-part glow" data-reveal aria-labelledby="part-2">
             <p class="eyebrow">Part 2 · Chapters 8–13</p>
             <h3 id="part-2">Meter, Half Steps, and Key Signatures</h3>
             <p class="chapter-part__blurb">Time signatures, half and whole steps, major scales, and key signatures.</p>
-            <p class="chapter-part__lock"><a href="#support">Unlocks with a coffee</a></p>
-            <ol class="chapter-list" role="list">
+            <p class="chapter-part__lock"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2h1v7.5h-9V7h1Zm1.5 0h4V5a2 2 0 0 0-4 0v2Z"/></svg><a href="#support">Unlocks with a coffee</a></p>
+            <ol class="chapter-list" role="list" data-stagger>
               <li><a href="#support"><span class="chapter-list__n">8</span><span class="chapter-list__title">Beat, Meter, and Time Signatures</span><span class="chapter-list__meta">3 pages<span class="visually-hidden">, unlocks with a coffee</span></span></a></li>
               <li><a href="#support"><span class="chapter-list__n">9</span><span class="chapter-list__title">More Time Signatures and Beaming</span><span class="chapter-list__meta">2 pages<span class="visually-hidden">, unlocks with a coffee</span></span></a></li>
               <li><a href="#support"><span class="chapter-list__n">10</span><span class="chapter-list__title">Pickup Measures</span><span class="chapter-list__meta">3 pages<span class="visually-hidden">, unlocks with a coffee</span></span></a></li>
@@ -137,12 +162,12 @@
               <li><a href="#support"><span class="chapter-list__n">13</span><span class="chapter-list__title">Reading Key Signatures</span><span class="chapter-list__meta">3 pages<span class="visually-hidden">, unlocks with a coffee</span></span></a></li>
             </ol>
           </section>
-          <section class="chapter-part" aria-labelledby="part-3">
+          <section class="chapter-part glow" data-reveal aria-labelledby="part-3">
             <p class="eyebrow">Part 3 · Chapters 14–19</p>
             <h3 id="part-3">Intervals and Triads</h3>
             <p class="chapter-part__blurb">Scale degrees, intervals, triads, and the primary chords.</p>
-            <p class="chapter-part__lock"><a href="#support">Unlocks with a coffee</a></p>
-            <ol class="chapter-list" role="list">
+            <p class="chapter-part__lock"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2h1v7.5h-9V7h1Zm1.5 0h4V5a2 2 0 0 0-4 0v2Z"/></svg><a href="#support">Unlocks with a coffee</a></p>
+            <ol class="chapter-list" role="list" data-stagger>
               <li><a href="#support"><span class="chapter-list__n">14</span><span class="chapter-list__title">Tonic, Scale Degrees, and Key</span><span class="chapter-list__meta">2 pages<span class="visually-hidden">, unlocks with a coffee</span></span></a></li>
               <li><a href="#support"><span class="chapter-list__n">15</span><span class="chapter-list__title">Intervals</span><span class="chapter-list__meta">3 pages<span class="visually-hidden">, unlocks with a coffee</span></span></a></li>
               <li><a href="#support"><span class="chapter-list__n">16</span><span class="chapter-list__title">Interval Quality</span><span class="chapter-list__meta">3 pages<span class="visually-hidden">, unlocks with a coffee</span></span></a></li>
@@ -151,30 +176,33 @@
               <li><a href="#support"><span class="chapter-list__n">19</span><span class="chapter-list__title">Primary Chords and Chord Symbols</span><span class="chapter-list__meta">2 pages<span class="visually-hidden">, unlocks with a coffee</span></span></a></li>
             </ol>
           </section>
-          <section class="chapter-part" aria-labelledby="part-4">
+          <section class="chapter-part glow" data-reveal aria-labelledby="part-4">
             <p class="eyebrow">Part 4 · Chapters 20–23</p>
             <h3 id="part-4">Minor Keys</h3>
             <p class="chapter-part__blurb">Relative minor keys, the three forms of the minor scale, and chords and cadences in minor.</p>
-            <p class="chapter-part__lock"><a href="#support">Unlocks with a coffee</a></p>
-            <ol class="chapter-list" role="list">
+            <p class="chapter-part__lock"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2h1v7.5h-9V7h1Zm1.5 0h4V5a2 2 0 0 0-4 0v2Z"/></svg><a href="#support">Unlocks with a coffee</a></p>
+            <ol class="chapter-list" role="list" data-stagger>
               <li><a href="#support"><span class="chapter-list__n">20</span><span class="chapter-list__title">Relative Minor Keys</span><span class="chapter-list__meta">3 pages<span class="visually-hidden">, unlocks with a coffee</span></span></a></li>
               <li><a href="#support"><span class="chapter-list__n">21</span><span class="chapter-list__title">The Natural Minor Scale</span><span class="chapter-list__meta">2 pages<span class="visually-hidden">, unlocks with a coffee</span></span></a></li>
               <li><a href="#support"><span class="chapter-list__n">22</span><span class="chapter-list__title">Harmonic and Melodic Minor Scales</span><span class="chapter-list__meta">3 pages<span class="visually-hidden">, unlocks with a coffee</span></span></a></li>
               <li><a href="#support"><span class="chapter-list__n">23</span><span class="chapter-list__title">Chords and Cadences in Minor Keys</span><span class="chapter-list__meta">3 pages<span class="visually-hidden">, unlocks with a coffee</span></span></a></li>
             </ol>
           </section>
-        </div>
-      </section>
+      </div>
+    </section>
 
-      <section class="support" id="support" aria-labelledby="support-title">
-        <div class="stack support__text">
-          <p class="eyebrow">Support the book</p>
-          <h2 id="support-title">Free to start. Fuelled by coffee.</h2>
-          <p>I’m dedicated to making music accessible, which is why Part 1 of this book is free to download, no sign-up.</p>
-          <p>I also need to eat. Buy me a coffee, once or monthly, and Parts 2 to 4 are yours. I’ll email you a link to every chapter, and any chapters I add later appear there too.</p>
-          <p class="support__sign">— Matthew</p>
+    <section class="section band support" id="support" aria-labelledby="support-title">
+      <div class="wrapper support__inner">
+        <div class="stack stack-l support__text">
+          <p class="eyebrow" data-reveal>Support the book</p>
+          <h2 id="support-title" data-split>Free to start. <em>Fuelled by coffee.</em></h2>
+          <div class="stack" data-stagger>
+            <p>I’m dedicated to making music accessible, which is why Part 1 is free to download, no sign-up.</p>
+            <p>I also need to eat. Buy me a coffee, once or monthly, and Parts 2 to 4 are yours. I’ll email you a link to every chapter, and any chapters I add later appear there too.</p>
+            <p class="support__sign">— Matthew</p>
+          </div>
         </div>
-        <div class="support__options">
+        <div class="support__options" data-stagger>
           <form class="support__card" method="post" action="/api/donate">
             <input type="hidden" name="kind" value="monthly">
             <p class="eyebrow">Every month</p>
@@ -186,7 +214,7 @@
             <input type="hidden" name="kind" value="once">
             <fieldset class="amounts">
               <legend class="eyebrow">One time</legend>
-              <div class="amounts__options">
+              <div class="amounts__options segmented">
                 <label><input type="radio" name="amount" value="5"> $5</label>
                 <label><input type="radio" name="amount" value="10" checked> $10</label>
                 <label><input type="radio" name="amount" value="20"> $20</label>
@@ -198,44 +226,82 @@
               <input class="input" id="custom-amount" name="custom" type="number" inputmode="decimal" min="5" max="1000" step="any" placeholder="25">
               <p class="hint">$5 or more.</p>
             </div>
-            <button class="button button--secondary" type="submit" data-once-button>Give once</button>
+            <button class="button" type="submit" data-once-button>Give once</button>
           </form>
-          <p class="meta">Secure card payment. Amounts in Canadian dollars.</p>
+          <p class="meta">Secure card payment by Stripe. Amounts in Canadian dollars.</p>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
+
+    <section class="section wrapper" aria-labelledby="lessons-title">
+      <div class="split split--center">
+        <div class="stack stack-l">
+          <div class="stack">
+            <p class="eyebrow" data-reveal>Beyond the book</p>
+            <h2 id="lessons-title" data-split>Lessons <em>and conducting</em></h2>
+          </div>
+          <p data-reveal>Matthew is Assistant Conductor of the Ottawa Regional Youth Choir. For lessons, workshops, or a choir that needs a conductor, get in touch.</p>
+          <p class="placeholder todo">[TODO: owner to describe lessons offered (subjects, level, in person or online), or remove this sentence]</p>
+          <div class="cluster" data-reveal>
+            <a class="button button--secondary magnetic" href="/contact?topic=lessons"><span class="button__label">Ask about lessons</span></a>
+          </div>
+        </div>
+        <figure class="photo lessons__photo" data-wipe>
+          <picture>
+            <source type="image/avif" srcset="/img/conducting-choir-800.avif 800w, /img/conducting-choir-1200.avif 1200w, /img/conducting-choir-1600.avif 1600w, /img/conducting-choir-2000.avif 2000w" sizes="(min-width: 56rem) 44vw, 92vw">
+            <source type="image/webp" srcset="/img/conducting-choir-800.webp 800w, /img/conducting-choir-1200.webp 1200w, /img/conducting-choir-1600.webp 1600w, /img/conducting-choir-2000.webp 2000w" sizes="(min-width: 56rem) 44vw, 92vw">
+            <img src="/img/conducting-choir-800.jpg" srcset="/img/conducting-choir-800.jpg 800w, /img/conducting-choir-1200.jpg 1200w, /img/conducting-choir-1600.jpg 1600w, /img/conducting-choir-2000.jpg 2000w" sizes="(min-width: 56rem) 44vw, 92vw" width="2000" height="1334" loading="lazy" alt="Matthew Menard, seen from behind, conducting a choir holding black folders">
+          </picture>
+        </figure>
+      </div>
+    </section>
   </main>
 
   <!-- footer -->
-  <footer class="site-footer">
+  <footer class="site-footer band">
     <div class="wrapper">
-      <div class="site-footer__grid">
-        <div class="stack">
-          <a class="wordmark" href="/">Matthew Menard</a>
-          <p>Bass, composer, and conductor in Ottawa.</p>
-          <a href="/contact">Send Matthew a message</a>
+      <div class="site-footer__cta">
+        <p class="display" data-split>Let’s make <em>music.</em></p>
+        <div class="cluster" data-reveal>
+          <a class="button button--primary magnetic" href="/contact?topic=booking"><span class="button__label">Book Matthew to sing</span></a>
+          <a class="button magnetic" href="/compositions"><span class="button__label">Browse scores</span></a>
         </div>
-        <nav aria-label="Footer">
+      </div>
+      <div class="site-footer__grid">
+        <div>
+          <p class="site-footer__label">Matthew Menard</p>
           <ul>
-            <li><a href="/about">About</a></li>
+            <li>Bass singer and composer</li>
+            <li>Ottawa, Canada</li>
+          </ul>
+        </div>
+        <nav aria-label="Music">
+          <p class="site-footer__label">Music</p>
+          <ul>
+            <li><a href="/singing">Singing</a></li>
             <li><a href="/compositions">Compositions</a></li>
             <li><a href="/teaching" aria-current="page">Teaching</a></li>
-            <li><a href="/contact">Contact</a></li>
+            <li><a href="/about">About</a></li>
           </ul>
         </nav>
-        <nav aria-label="Services and policies">
+        <nav aria-label="More">
+          <p class="site-footer__label">More</p>
           <ul>
+            <li><a href="/contact">Contact</a></li>
             <li><a href="/commissions">Websites</a></li>
             <li><a href="/privacy">Privacy</a></li>
             <li><a href="/refund">Refund policy</a></li>
           </ul>
         </nav>
-        <ul class="cluster" aria-label="Social">
-          <li><a href="https://instagram.com/matthewmenardbass" rel="me"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Zm5-3.25a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5Z"/></svg><span class="visually-hidden">Instagram</span></a></li>
-          <li><a href="https://www.facebook.com/profile.php?id=61580524025330" rel="me"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.1h-3.1V8.9c0-.9.3-1.5 1.6-1.5h1.7V4.6a22 22 0 0 0-2.5-.1c-2.4 0-4.1 1.5-4.1 4.2v2.2H7.5V14h2.7v8h3.3Z"/></svg><span class="visually-hidden">Facebook</span></a></li>
-        </ul>
+        <div>
+          <p class="site-footer__label">Follow</p>
+          <ul class="site-footer__social">
+            <li><a href="https://instagram.com/matthewmenardbass" rel="me"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Zm5-3.25a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5Z"/></svg>Instagram</a></li>
+            <li><a href="https://www.facebook.com/profile.php?id=61580524025330" rel="me"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.1h-3.1V8.9c0-.9.3-1.5 1.6-1.5h1.7V4.6a22 22 0 0 0-2.5-.1c-2.4 0-4.1 1.5-4.1 4.2v2.2H7.5V14h2.7v8h3.3Z"/></svg>Facebook</a></li>
+          </ul>
+        </div>
       </div>
-      <p class="site-footer__legal">© 2026 Matthew Menard. All rights reserved. <a class="site-footer__studio" href="/studio">Studio</a></p>
+      <p class="site-footer__legal"><span>© 2026 Matthew Menard. All rights reserved.</span> <a href="/studio">Studio</a></p>
     </div>
   </footer>
   <!-- /footer -->

@@ -1,21 +1,25 @@
 /* ==========================================================================
-   Score Paper — design tokens
-   The only file allowed to contain raw color values.
-   Every text/background pairing used on the site is declared in the
-   @pairings block below and checked by `npm run check:contrast`.
+   Design tokens. The only file allowed to contain raw colour values.
+
+   Three colour schemes share one set of names. The default (Ink & Ivory) is
+   on :root; the others override only the colours, on :root[data-scheme="…"].
+   /js/scheme.js sets data-scheme from ?scheme= or the review bar.
+
+   Every text/background pairing is listed in the @pairings block at the end
+   and checked for every scheme by `npm run check:contrast`.
    ========================================================================== */
 
 @font-face {
-  font-family: "Fraunces";
-  src: url("/fonts/fraunces-latin-var.woff2") format("woff2");
-  font-weight: 100 900;
+  font-family: "EB Garamond";
+  src: url("/fonts/eb-garamond-latin-var.woff2") format("woff2");
+  font-weight: 400 800;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "Fraunces";
-  src: url("/fonts/fraunces-latin-var-italic.woff2") format("woff2");
-  font-weight: 100 900;
+  font-family: "EB Garamond";
+  src: url("/fonts/eb-garamond-latin-var-italic.woff2") format("woff2");
+  font-weight: 400 800;
   font-style: italic;
   font-display: swap;
 }
@@ -26,122 +30,195 @@
   font-style: normal;
   font-display: swap;
 }
-@font-face {
-  font-family: "Source Sans 3";
-  src: url("/fonts/source-sans-3-latin-var-italic.woff2") format("woff2");
-  font-weight: 200 900;
-  font-style: italic;
-  font-display: swap;
-}
 
+/* ---- Scheme 1: Ink & Ivory (default) ------------------------------------ */
 :root {
   color-scheme: light;
 
-  /* ---- Core palette (the five Score Paper colors) ----------------------- */
-  --ground: #f6f1e7;  /* Page background. Forest. */
-  --panel: #e8dcc6;   /* Fills, cards, borders, decoration. Moss. Never text on ground. */
-  --text: #1d1a16;    /* Body text. Mist. */
-  --accent: #7d1f2c;  /* Links, heading accents, focus ring. Sage. */
-  --spark: #a8401b;   /* Primary action only. One per view. Copper. */
+  /* Light pages */
+  --ground: #f4f0e8;      /* Page background. */
+  --ground-950: #e9e3d6;  /* Deeper tint: quiet bands, wells. */
+  --ground-850: #faf7f1;  /* Raised surface: cards. */
+  --ground-800: #ffffff;  /* Inputs, nested cards. */
+  --ground-700: #ece6da;  /* Hovered rows, disabled fills. */
 
-  /* ---- Tonal ramps ------------------------------------------------------ */
-  --ground-950: #ebe3d3; /* Deepest: footer, intro backdrop edges. */
-  --ground-850: #fbf8f2; /* Raised surface 1: cards on ground. */
-  --ground-800: #ffffff; /* Raised surface 2: inputs, nested cards. */
-  --ground-700: #ede6d9; /* Raised surface 3: hovered rows, disabled fills. */
+  --panel: #ddd4c3;       /* Hairlines, decoration. Never text. */
+  --panel-700: #d2c7b2;
+  --panel-400: #e8e1d4;
+  --panel-200: #857a68;   /* Control borders (3:1). */
 
-  --panel-700: #dfd0b5;  /* Moss pressed. */
-  --panel-400: #efe5d3;  /* Moss hover fill. */
-  --panel-200: #8c7f69;  /* Strong border: inputs and controls on ground (3:1). */
+  --text: #141311;
+  --text-muted: #46423b;
+  --text-subtle: #5f594f;
 
-  --text-muted: #4a443b; /* Secondary text: captions, meta, labels. */
-  --text-subtle: #635c50;/* Tertiary text: footnotes, timestamps. On ground and raised surfaces only. */
+  --accent: #7a1e2b;      /* Links, focus, small highlights. */
+  --accent-hover: #5c1520;
+  --accent-pressed: #66182a;
 
-  --accent-hover: #5e1520;  /* Link and sage button hover. */
-  --accent-pressed: #69192a;/* Sage button pressed. */
+  --spark: #8e2433;       /* Primary button. */
+  --spark-hover: #741c29;
+  --spark-pressed: #631724;
 
-  --spark-hover: #8f3414;   /* Copper button hover. */
-  --spark-pressed: #7a2c10; /* Copper button pressed. */
+  --danger: #9e1f2c;
+  --success: #2d6a3c;
 
-  /* ---- Status (forms) --------------------------------------------------- */
-  --danger: #9e1f2c;  /* Error text and error borders. */
-  --success: #2d6a3c; /* Success text. */
+  /* Dark bands (hero, performances, footer) */
+  --band: #151412;
+  --band-2: #211f1c;      /* Raised surface on a band. */
+  --band-line: #3d3933;   /* Hairlines on a band. Decoration only. */
+  --on-band: #f1ece2;
+  --on-band-muted: #b9b2a5;
+  --band-accent: #e0a6a3; /* Accent text and lines on a band. */
+}
 
-  /* ---- Semantic aliases ------------------------------------------------- */
+/* ---- Scheme 2: Midnight & Brass ----------------------------------------- */
+:root[data-scheme="midnight"] {
+  --ground: #f3f2ee;
+  --ground-950: #e5e4dd;
+  --ground-850: #f9f8f5;
+  --ground-800: #ffffff;
+  --ground-700: #eae8e2;
+
+  --panel: #d6d5cd;
+  --panel-700: #cac8be;
+  --panel-400: #e4e3dc;
+  --panel-200: #7c7a70;
+
+  --text: #10131c;
+  --text-muted: #414552;
+  --text-subtle: #5a5e6a;
+
+  --accent: #1f3a6e;
+  --accent-hover: #162b53;
+  --accent-pressed: #19305c;
+
+  --spark: #7a5210;
+  --spark-hover: #63420c;
+  --spark-pressed: #55390a;
+
+  --danger: #9e1f2c;
+  --success: #2d6a3c;
+
+  --band: #0e1526;
+  --band-2: #17213a;
+  --band-line: #2c3754;
+  --on-band: #eeeae0;
+  --on-band-muted: #aab0c0;
+  --band-accent: #d8b46e;
+}
+
+/* ---- Scheme 3: Forest & Bone -------------------------------------------- */
+:root[data-scheme="forest"] {
+  --ground: #f2efe6;
+  --ground-950: #e6e1d3;
+  --ground-850: #f8f6f0;
+  --ground-800: #ffffff;
+  --ground-700: #e9e5da;
+
+  --panel: #d5cfbd;
+  --panel-700: #c9c2ad;
+  --panel-400: #e3dfd2;
+  --panel-200: #7d7766;
+
+  --text: #141a16;
+  --text-muted: #3f4840;
+  --text-subtle: #586159;
+
+  --accent: #234a36;
+  --accent-hover: #183526;
+  --accent-pressed: #1c3c2c;
+
+  --spark: #9a4a1f;
+  --spark-hover: #7f3c18;
+  --spark-pressed: #6b3214;
+
+  --danger: #9e1f2c;
+  --success: #2d6a3c;
+
+  --band: #13231b;
+  --band-2: #1c3126;
+  --band-line: #2e463a;
+  --on-band: #eee9dc;
+  --on-band-muted: #aab6ab;
+  --band-accent: #e0a073;
+}
+
+/* ---- Everything that is not a colour ------------------------------------ */
+:root {
+  /* Semantic aliases (older pages and forms use these names) */
   --color-bg: var(--ground);
   --color-surface: var(--ground-850);
   --color-surface-2: var(--ground-800);
-  --color-fill: var(--panel);             /* Moss feature panels. Text on it: --text or --accent. */
+  --color-fill: var(--ground-950);
   --color-text: var(--text);
   --color-heading: var(--text);
   --color-link: var(--accent);
   --color-link-hover: var(--accent-hover);
-  --color-on-spark: var(--ground);        /* Text on copper buttons. */
-  --color-on-accent: var(--ground);       /* Text on sage buttons. */
-  --color-border-subtle: var(--panel);    /* Hairlines and dividers. Decoration only. */
-  --color-border-control: var(--panel-200); /* Input and control outlines (needs 3:1). */
+  --color-on-spark: var(--ground);
+  --color-on-accent: var(--ground);
+  --color-border-subtle: var(--panel);
+  --color-border-control: var(--panel-200);
   --color-focus: var(--accent);
   --color-disabled-bg: var(--ground-700);
   --color-disabled-text: var(--text-subtle);
 
-  /* ---- Focus ring ------------------------------------------------------- */
   --focus-width: 2px;
-  --focus-offset: 2px;
+  --focus-offset: 3px;
 
-  /* ---- Shadows (warm ink-tinted, never pure black) ---------------------- */
-  --shadow-color: 35 35% 25%;
-  --shadow-1: 0 1px 2px hsl(var(--shadow-color) / 0.12);
-  --shadow-2: 0 4px 12px hsl(var(--shadow-color) / 0.14), 0 1px 3px hsl(var(--shadow-color) / 0.1);
-  --shadow-3: 0 16px 40px hsl(var(--shadow-color) / 0.18), 0 4px 10px hsl(var(--shadow-color) / 0.1);
+  --shadow-color: 30 20% 15%;
+  --shadow-1: 0 1px 2px hsl(var(--shadow-color) / 0.08);
+  --shadow-2: 0 6px 18px hsl(var(--shadow-color) / 0.1), 0 1px 3px hsl(var(--shadow-color) / 0.06);
+  --shadow-3: 0 24px 60px hsl(var(--shadow-color) / 0.18), 0 6px 14px hsl(var(--shadow-color) / 0.08);
 
-  /* ---- Type ------------------------------------------------------------- */
-  --font-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-  --font-body: "Source Sans 3", "Segoe UI", system-ui, -apple-system, sans-serif;
+  /* Type: Garamond for reading and display, a plain sans for small labels. */
+  --font-display: "EB Garamond", Garamond, "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-body: "EB Garamond", Garamond, "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-ui: "Source Sans 3", "Segoe UI", system-ui, -apple-system, sans-serif;
 
-  /* Fluid scale, 360px → 1440px viewport. Ratio ~1.2 at small, ~1.333 at large. */
-  --step--1: clamp(0.83rem, 0.81rem + 0.1vw, 0.9rem);    /* Small print, captions. */
-  --step-0: clamp(1rem, 0.96rem + 0.19vw, 1.125rem);     /* Body. */
-  --step-1: clamp(1.2rem, 1.13rem + 0.33vw, 1.5rem);     /* Lead paragraph, h4. */
-  --step-2: clamp(1.44rem, 1.3rem + 0.6vw, 2rem);        /* h3. */
-  --step-3: clamp(1.73rem, 1.48rem + 1.08vw, 2.67rem);   /* h2. */
-  --step-4: clamp(2.07rem, 1.65rem + 1.87vw, 3.55rem);   /* h1. */
-  --step-5: clamp(2.49rem, 1.8rem + 3.07vw, 4.74rem);    /* Display, hero name. */
-  --step-6: clamp(2.99rem, 1.9rem + 4.83vw, 6.31rem);    /* Intro name, oversized display. */
+  --step--2: clamp(0.72rem, 0.7rem + 0.08vw, 0.78rem);  /* Labels, eyebrows. */
+  --step--1: clamp(0.9rem, 0.87rem + 0.12vw, 0.98rem);  /* Captions, meta. */
+  --step-0: clamp(1.13rem, 1.08rem + 0.22vw, 1.28rem);  /* Body. Garamond reads small, so it runs large. */
+  --step-1: clamp(1.32rem, 1.2rem + 0.5vw, 1.66rem);    /* Lead, h4. */
+  --step-2: clamp(1.6rem, 1.4rem + 0.9vw, 2.2rem);      /* h3. */
+  --step-3: clamp(2rem, 1.62rem + 1.7vw, 3.2rem);       /* h2. */
+  --step-4: clamp(2.5rem, 1.9rem + 2.8vw, 4.6rem);      /* h1. */
+  --step-5: clamp(3.1rem, 2rem + 5vw, 7rem);            /* Display. */
+  --step-6: clamp(3.6rem, 1.8rem + 8.4vw, 10.5rem);     /* Hero name. */
 
-  --leading-tight: 1.1;
-  --leading-snug: 1.3;
-  --leading-body: 1.6;
-  --tracking-caps: 0.12em;
-  --measure: 66ch;
+  --leading-tight: 1.02;
+  --leading-snug: 1.2;
+  --leading-body: 1.55;
+  --tracking-caps: 0.16em;
+  --measure: 64ch;
 
-  /* ---- Space (fluid, 4px base) ------------------------------------------ */
-  --space-3xs: clamp(0.25rem, 0.24rem + 0.05vw, 0.31rem);
-  --space-2xs: clamp(0.5rem, 0.48rem + 0.09vw, 0.56rem);
-  --space-xs: clamp(0.75rem, 0.72rem + 0.14vw, 0.88rem);
-  --space-s: clamp(1rem, 0.96rem + 0.19vw, 1.13rem);
-  --space-m: clamp(1.5rem, 1.44rem + 0.28vw, 1.69rem);
-  --space-l: clamp(2rem, 1.92rem + 0.37vw, 2.25rem);
-  --space-xl: clamp(3rem, 2.88rem + 0.56vw, 3.38rem);
-  --space-2xl: clamp(4rem, 3.67rem + 1.48vw, 5rem);
-  --space-3xl: clamp(6rem, 5.33rem + 2.96vw, 8rem);
-  --gutter: clamp(1rem, 0.5rem + 2.2vw, 2.5rem);
-  --page-max: 80rem;
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-s: 1rem;
+  --space-m: clamp(1.4rem, 1.3rem + 0.4vw, 1.7rem);
+  --space-l: clamp(2rem, 1.8rem + 0.8vw, 2.6rem);
+  --space-xl: clamp(3rem, 2.6rem + 1.6vw, 4.2rem);
+  --space-2xl: clamp(4rem, 3.2rem + 3.4vw, 6.5rem);
+  --space-3xl: clamp(5.5rem, 4rem + 6vw, 10rem);
+  --gutter: clamp(1.15rem, 0.4rem + 3.2vw, 3.5rem);
+  --page-max: 86rem;
+  --header-h: 4.5rem;
 
-  /* ---- Radii ------------------------------------------------------------ */
-  --radius-s: 4px;   /* Inputs, tags. */
-  --radius-m: 8px;   /* Buttons, cards. */
-  --radius-l: 16px;  /* Feature panels, media. */
+  --radius-s: 2px;
+  --radius-m: 4px;
+  --radius-l: 6px;
   --radius-pill: 999px;
 
-  /* ---- Motion ----------------------------------------------------------- */
+  /* Motion */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --dur-fast: 150ms;
-  --dur-med: 250ms;
-  --dur-slow: 600ms;      /* Image zooms, menu entrances. */
-  --dur-reveal: 900ms;    /* Content rising into view on scroll. */
-  --reveal-distance: 1.5rem;
-  --reveal-stagger: 90ms; /* Gap between items revealed together. */
+  --ease-spring: cubic-bezier(0.2, 1.4, 0.4, 1);
+  --dur-fast: 160ms;
+  --dur-med: 320ms;
+  --dur-slow: 700ms;
+  --dur-reveal: 1000ms;
+  --reveal-distance: 1.75rem;
+  --reveal-stagger: 80ms;
 }
 
 /* @pairings
@@ -149,13 +226,12 @@
    text            on ground-850      text
    text            on ground-800      text
    text            on ground-700      text
+   text            on ground-950      text
    text            on panel           text
-   text            on panel-700       text
-   text            on panel-400       text
    text-muted      on ground          text
    text-muted      on ground-850      text
    text-muted      on ground-800      text
-   text-muted      on panel           text
+   text-muted      on ground-950      text
    text-subtle     on ground          text
    text-subtle     on ground-850      text
    text-subtle     on ground-800      text
@@ -163,9 +239,8 @@
    accent          on ground          text
    accent          on ground-850      text
    accent          on ground-800      text
-   accent          on panel           text
+   accent          on ground-950      text
    accent-hover    on ground          text
-   accent-hover    on panel           text
    spark           on ground          text
    ground          on spark           text
    ground          on spark-hover     text
@@ -173,21 +248,26 @@
    ground          on accent          text
    ground          on accent-hover    text
    ground          on accent-pressed  text
+   ground          on text            text
    danger          on ground          text
    danger          on ground-800      text
    success         on ground          text
    success         on ground-800      text
    accent          on ground          ui
-   accent          on ground-850      ui
    accent          on ground-800      ui
-   accent          on panel           ui
    panel-200       on ground          ui
    panel-200       on ground-800      ui
    danger          on ground-800      ui
    spark           on ground          ui
    panel           on ground          decor
-   text            on ground-950      text
-   text-muted      on ground-950      text
-   accent          on ground-950      text
-   spark           on ground-950      ui
+   on-band         on band            text
+   on-band         on band-2          text
+   on-band-muted   on band            text
+   on-band-muted   on band-2          text
+   band-accent     on band            text
+   band-accent     on band-2          text
+   band            on on-band         text
+   band            on band-accent     text
+   band-accent     on band            ui
+   band-line       on band            decor
 */

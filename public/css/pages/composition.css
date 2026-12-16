@@ -1,82 +1,66 @@
-/* Composition page template. */
+/* A single composition: details on the left, buy box and first page on the right. */
+
+.breadcrumb.page-head { padding-block: var(--space-l) 0; }
 
 .work {
   display: grid;
   gap: var(--space-2xl);
   padding-block: var(--space-xl) var(--space-2xl);
 }
-
-@media (min-width: 56rem) {
-  .work {
-    grid-template-columns: 1.1fr 0.9fr;
-    align-items: start;
-  }
-
-  .work__aside {
-    position: sticky;
-    top: calc(4.5rem + var(--space-l));
-  }
+@media (min-width: 60rem) {
+  .work { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: var(--space-3xl); }
 }
+.work__head { --stack-space: var(--space-m); }
+.work__head h1 { font-size: var(--step-5); max-width: 13ch; }
+.work__head h1 em { font-style: italic; }
+.work__section { display: grid; gap: var(--space-s); }
+.work__section h2 { font-size: var(--step-2); }
+.work__back { margin-bottom: var(--space-2xl); }
 
-.work__head > * + * {
-  margin-block-start: var(--space-s);
-}
-
-.work__head h1 {
-  font-size: var(--step-5);
-  font-weight: 400;
-  font-style: italic;
-  line-height: 1;
+.work__aside { position: relative; }
+@media (min-width: 60rem) {
+  .work__aside { position: sticky; top: calc(var(--header-h) + var(--space-m)); align-self: start; }
 }
 
 .buy {
   display: grid;
   gap: var(--space-s);
-  padding: var(--space-m);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border-subtle);
+  padding: var(--space-l);
   border-radius: var(--radius-l);
+  background: var(--band);
+  color: var(--on-band);
+  --color-text: var(--on-band);
+  --text-subtle: var(--on-band-muted);
+  --color-link: var(--band-accent);
+  --accent: var(--band-accent);
+  --panel: var(--band-line);
+  --color-focus: var(--band-accent);
+  box-shadow: var(--shadow-3);
 }
+.buy .eyebrow { color: var(--band-accent); }
+.buy .meta a { color: var(--on-band); }
+.buy__price { font-family: var(--font-display); font-size: var(--step-4); line-height: 1; }
+.buy__price small { font-family: var(--font-ui); font-size: var(--step--1); color: var(--on-band-muted); }
+.buy form { display: grid; gap: var(--space-s); }
+.buy .button--primary {
+  --btn-bg: var(--on-band);
+  --btn-fg: var(--band);
+  --btn-border: var(--on-band);
+  --btn-hover-bg: var(--band-accent);
+  --btn-hover-fg: var(--band);
+  width: 100%;
+  padding-block: 1rem;
+}
+.buy__copies legend { margin-bottom: 0.5rem; font-family: var(--font-ui); font-size: var(--step--2); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--on-band-muted); }
+.buy .segmented { background: var(--band-2); border-color: var(--band-line); }
+.buy .segmented label:has(input:checked) { background: var(--on-band); color: var(--band); }
+.buy__total { font-family: var(--font-ui); font-size: var(--step--1); color: var(--on-band-muted); min-height: 1.5em; }
 
-.buy__price {
-  font-family: var(--font-display);
-  font-size: var(--step-3);
-  line-height: 1;
+.score-sample {
+  margin-top: var(--space-l);
+  overflow: hidden;
+  border-radius: var(--radius-s);
+  box-shadow: var(--shadow-2);
+  background: var(--ground-800);
 }
-
-/* Copies picker on choral scores. */
-.buy__copies {
-  display: grid;
-  gap: var(--space-3xs);
-  margin-block-end: var(--space-s);
-  border: 0;
-  padding: 0;
-}
-
-.buy__copies legend {
-  padding: 0;
-  font-weight: 600;
-}
-
-.buy__copies > label {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2xs);
-  min-height: 2.75rem;
-}
-
-.buy__copies input[type="radio"] {
-  width: 1.25rem;
-  height: 1.25rem;
-  accent-color: var(--accent);
-}
-
-.buy__total {
-  margin-block-end: var(--space-s);
-  font-weight: 600;
-}
-
-.work__section > h2 {
-  font-size: var(--step-2);
-  margin-block-end: var(--space-s);
-}
+.work__aside figcaption { margin-top: var(--space-xs); font-family: var(--font-ui); font-size: var(--step--1); color: var(--text-subtle); }

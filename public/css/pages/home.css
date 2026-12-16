@@ -1,690 +1,175 @@
-/* Home page. */
+/* Home. */
 
-/* ---- Hero: the name on a staff, a photo beside it ----------------------------
-   Five thin lines run across the whole page behind the name, like a stave on score
-   paper; the photo sits to the right (below on phones) and soaks in like ink. A faint
-   paper grain covers the hero. */
+/* ---- Hero: dark band, the name large on a staff, photo on the right ----- */
 .hero {
-  --gap: clamp(0.5rem, 1.5vw, 1rem);
   position: relative;
-  isolation: isolate;
-  overflow: hidden;
+  min-height: 100svh;
   display: grid;
-  align-items: center;
-  min-height: calc(100svh - 4.5rem);
-  padding-block: var(--space-xl) var(--space-3xl);
+  align-items: end;
+  overflow: hidden;
+  isolation: isolate;
+}
+.hero__inner {
+  position: relative;
+  z-index: 2;
+  padding-top: calc(var(--header-h) + var(--space-2xl));
+  padding-bottom: var(--space-2xl);
+}
+.hero__text { max-width: 52rem; }
+.hero__name { position: relative; margin-block: var(--space-m) var(--space-l); }
+.hero__name .staff {
+  position: absolute;
+  left: calc(var(--gutter) * -1);
+  right: -40vw;
+  top: 50%;
+  height: clamp(4rem, 2rem + 7vw, 9rem);
+  translate: 0 -48%;
+  color: var(--band-line);
+  z-index: -1;
+}
+.hero__title {
+  font-size: var(--step-6);
+  line-height: 0.86;
+  letter-spacing: -0.035em;
+  font-weight: 400;
+}
+.hero__title em { display: block; padding-left: 0.6em; color: var(--band-accent); }
+.hero__lead {
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-style: italic;
+  color: var(--on-band-muted);
+  margin-bottom: var(--space-l);
 }
 
-/* Paper grain (film grain, 106): fractal noise, multiplied so it only darkens a touch. */
-.hero::before {
+.hero__photo {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 0 auto;
+  width: min(46vw, 44rem);
+  overflow: hidden;
+}
+.hero__photo-inner { position: absolute; inset: -6% 0; }
+.hero__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
+.hero__photo::after {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: -2;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.3 0 0 0 0 0.22 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
-  opacity: 0.35;
-  mix-blend-mode: multiply;
-  pointer-events: none;
+  background:
+    linear-gradient(90deg, var(--band) 0%, color-mix(in srgb, var(--band) 40%, transparent) 30%, transparent 60%),
+    linear-gradient(0deg, color-mix(in srgb, var(--band) 70%, transparent) 0%, transparent 35%);
 }
 
-.hero__inner {
-  display: grid;
-  gap: var(--space-xl);
-  align-items: center;
-}
-
-@media (min-width: 56rem) {
-  .hero__inner {
-    grid-template-columns: 1.3fr 1fr;
+@media (max-width: 56rem) {
+  .hero { align-items: end; }
+  .hero__photo { width: 100%; inset: 0; }
+  .hero__photo::after {
+    background: linear-gradient(0deg, var(--band) 8%, color-mix(in srgb, var(--band) 55%, transparent) 50%, color-mix(in srgb, var(--band) 30%, transparent) 100%);
   }
+  .hero__inner { padding-top: 50svh; }
+  .hero__name .staff { right: calc(var(--gutter) * -1); }
 }
 
-.hero__text > * + * {
-  margin-block-start: var(--space-m);
-}
-
-.hero__name {
-  position: relative;
-  padding-block: 0.35em;
-}
-
-/* The staff: five hairlines from the left edge of the screen to the right, behind the name. */
-.hero__staff {
-  position: absolute;
-  z-index: -1;
-  inset-block: 0.55em 0.5em;
-  inset-inline-start: -100vw;
-  width: 300vw;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  font-size: clamp(3.25rem, 9vw, 8.5rem);
-  pointer-events: none;
-}
-
-.hero__staff i {
-  display: block;
-  height: 1px;
-  background: var(--panel-200);
-  opacity: 0.55;
-  transform-origin: 33.3% 50%;
-}
-
-.hero h1 {
-  font-size: clamp(3.25rem, 9vw, 8.5rem);
-  font-weight: 400;
-  line-height: 0.95;
-  letter-spacing: -0.02em;
-}
-
-.hero h1 .hero__word {
-  display: block;
-  width: fit-content;
-}
-
-.hero__word + .hero__word > span {
-  font-style: italic;
-  color: var(--accent);
-}
-
-.hero .lead {
-  max-width: 30ch;
-}
-
-/* The photo: a print laid on the page. */
-.hero__photo {
-  position: relative;
-  justify-self: center;
-  width: min(100%, 26rem);
-  aspect-ratio: 4 / 5;
-  margin: 0;
-  overflow: hidden;
-  border-radius: var(--radius-m);
-  background: var(--ground-700);
-  box-shadow: var(--shadow-3);
-}
-
-@media (min-width: 56rem) {
-  .hero__photo {
-    justify-self: end;
-    max-height: calc(100svh - 12rem);
-    width: auto;
-    height: min(40rem, calc(100svh - 12rem));
-  }
-}
-
-.hero__photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 40% 15%;
-}
-
-/* Ink bleed (181): page-coloured paper over the photo, with ink-shaped holes that grow
-   (home.js). Only drawn when it will animate; otherwise the photo shows at once. */
-.hero__ink {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: none;
-}
-
-.hero__ink-paper {
-  fill: var(--ground);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .js .hero__ink {
-    display: block;
-  }
-}
-
-/* Scroll button: bottom-right of the hero. A thin ring with a line that drops through
-   it, and a small "Scroll" beside it. It rises in a second after the hero shows, and
-   fades away once the page is scrolled (home.js). */
 .hero__scroll {
   position: absolute;
   z-index: 3;
-  inset-inline-end: var(--gutter);
-  inset-block-end: var(--space-m);
-  display: flex;
-  gap: var(--space-xs, 0.75rem);
-  align-items: center;
-  color: var(--text);
-  text-decoration: none;
-  transition: opacity 500ms var(--ease-out), translate 500ms var(--ease-out);
-}
-
-.hero__scroll.is-gone {
-  opacity: 0;
-  translate: 0 0.75rem;
-  pointer-events: none;
-}
-
-.hero__scroll-label {
-  font-size: var(--step--1);
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: color-mix(in srgb, var(--text) 80%, transparent);
-  transition: color 300ms, letter-spacing 400ms var(--ease-out);
-}
-
-.hero__scroll-ring {
-  position: relative;
+  right: var(--gutter);
+  bottom: var(--space-l);
   display: grid;
   place-items: center;
-  width: 3.25rem;
-  aspect-ratio: 1;
-  overflow: hidden;
-  border: 1px solid color-mix(in srgb, var(--text) 45%, transparent);
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid var(--band-line);
   border-radius: 50%;
-  background: color-mix(in srgb, var(--ground) 35%, transparent);
-  backdrop-filter: blur(8px);
-  transition: border-color 300ms, background-color 300ms, scale 400ms var(--ease-out);
+  transition: opacity var(--dur-med), border-color var(--dur-med);
 }
-
-/* A short line with a fine arrowhead, drawn in the middle of the ring. */
-.hero__scroll-line {
-  position: relative;
+.hero__scroll:hover { border-color: var(--on-band); }
+.hero__scroll span {
   width: 1px;
-  height: 1.25rem;
-  background: currentColor;
+  height: 1.1rem;
+  background: var(--on-band);
+  animation: scroll-cue 2.2s var(--ease-in-out) infinite;
+  transform-origin: top;
+}
+.hero__scroll.is-gone { opacity: 0; pointer-events: none; }
+@keyframes scroll-cue {
+  0% { transform: scaleY(0); transform-origin: top; }
+  45% { transform: scaleY(1); transform-origin: top; }
+  55% { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
 }
 
-.hero__scroll-line::after {
-  content: "";
-  position: absolute;
-  inset-block-end: 0;
-  inset-inline-start: 50%;
-  width: 0.45rem;
-  aspect-ratio: 1;
-  border-inline-end: 1px solid currentColor;
-  border-block-end: 1px solid currentColor;
-  translate: -50% 0;
-  rotate: 45deg;
-}
-
-.hero__scroll:hover .hero__scroll-ring,
-.hero__scroll:focus-visible .hero__scroll-ring {
-  border-color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 18%, transparent);
-  scale: 1.06;
-}
-
-.hero__scroll:hover .hero__scroll-label,
-.hero__scroll:focus-visible .hero__scroll-label {
-  color: var(--accent);
-  letter-spacing: 0.26em;
-}
-
-.hero__scroll:focus-visible {
-  outline: none;
-}
-
-.hero__scroll:focus-visible .hero__scroll-ring {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-}
-
-/* Phones: just the ring, so it stays clear of the buttons. */
-@media (max-width: 47.99rem) {
-  .hero__scroll-label {
-    display: none;
-  }
-
-  .hero__scroll-ring {
-    width: 2.75rem;
+/* As the hero leaves, the name lifts and fades (scroll-driven, where supported). */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__text {
+      animation: hero-out linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 80%;
+    }
+    @keyframes hero-out { to { opacity: 0; transform: translateY(-12vh); } }
   }
 }
 
-[data-parallax] {
-  transform: translateY(var(--parallax, 0%)) scale(1.12);
-  will-change: transform;
-}
-
-.bio-teaser {
+/* ---- Singing --------------------------------------------------------- */
+.home-singing {
   display: grid;
   gap: var(--space-xl);
   align-items: center;
 }
-
-@media (min-width: 52rem) {
-  .bio-teaser {
-    grid-template-columns: 0.8fr 1.2fr;
-  }
+@media (min-width: 56rem) {
+  .home-singing { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: var(--space-3xl); }
 }
-
-.contact-cta {
-  text-align: center;
-}
-
-.contact-cta > * {
-  margin-inline: auto;
-}
-
-.contact-cta .cluster {
-  justify-content: center;
-}
-
-/* ---- Hero motion ------------------------------------------------------------
-   The entrance starts when the page shows, or right after the intro when it plays
-   (intro.js removes .intro-on from <html>). */
-
-/* Each word rises out of its own mask. The padding gives italic letters room to
-   lean past their box (the "d" in Menard); the negative margin cancels it in the layout. */
-.hero__word {
-  display: inline-block;
-  overflow: hidden;
-  padding: 0.1em 0.2em 0.12em;
-  margin: -0.1em -0.2em -0.12em;
-}
-
-.hero__word > span {
-  display: inline-block;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .intro-on .hero__text > *,
-  .intro-on .hero__word > span,
-  .intro-on .hero__photo,
-  .intro-on .hero__staff i {
-    opacity: 0;
-  }
-
-  .js:not(.intro-on) .hero__text > * {
-    animation: rise-in 900ms var(--ease-out) both;
-  }
-
-  .js:not(.intro-on) .hero__text > :nth-child(1) { animation-delay: 300ms; }
-  .js:not(.intro-on) .hero__text > :nth-child(3) { animation-delay: 950ms; }
-  .js:not(.intro-on) .hero__text > :nth-child(4) { animation-delay: 1100ms; }
-
-  /* The name block itself stays put; the staff draws and the words slide up. */
-  .js:not(.intro-on) .hero__text > .hero__name {
-    animation: none;
-  }
-
-  .js:not(.intro-on) .hero__staff i {
-    animation: staff-draw 1600ms var(--ease-out) both;
-  }
-
-  .js:not(.intro-on) .hero__staff i:nth-child(2) { animation-delay: 90ms; }
-  .js:not(.intro-on) .hero__staff i:nth-child(3) { animation-delay: 180ms; }
-  .js:not(.intro-on) .hero__staff i:nth-child(4) { animation-delay: 270ms; }
-  .js:not(.intro-on) .hero__staff i:nth-child(5) { animation-delay: 360ms; }
-
-  .js:not(.intro-on) .hero__photo {
-    animation: photo-settle 1400ms var(--ease-out) 200ms both;
-  }
-
-  .js:not(.intro-on) .hero__word > span {
-    animation: word-up 1100ms var(--ease-out) both;
-    animation-delay: 600ms;
-  }
-
-  .js:not(.intro-on) .hero__word + .hero__word > span {
-    animation-delay: 730ms;
-  }
-
-  /* The scroll button rises in a second after the hero, then its line keeps
-     slipping down through the ring. */
-  .intro-on .hero__scroll {
-    opacity: 0;
-  }
-
-  .js:not(.intro-on) .hero__scroll {
-    animation: scroll-cue-in 900ms var(--ease-out) 1000ms backwards;
-  }
-
-  .js:not(.intro-on) .hero__scroll-line {
-    animation: scroll-cue-drop 2.4s cubic-bezier(0.65, 0, 0.35, 1) 1900ms infinite;
-  }
-}
-
-@keyframes scroll-cue-in {
-  from {
-    opacity: 0;
-    translate: 0 1rem;
-    filter: blur(4px);
-  }
-}
-
-/* Slides down out of the ring, then back in from the top. */
-@keyframes scroll-cue-drop {
-  0%, 15% { translate: 0 0; opacity: 1; }
-  50% { translate: 0 2.2rem; opacity: 0; }
-  51% { translate: 0 -2.2rem; opacity: 0; }
-  85%, 100% { translate: 0 0; opacity: 1; }
-}
-
-@keyframes word-up {
-  from {
-    transform: translateY(105%);
-  }
-}
-
-@keyframes staff-draw {
-  from {
-    transform: scaleX(0);
-  }
-}
-
-@keyframes photo-settle {
-  from {
-    translate: 0 1.5rem;
-  }
-}
-
-/* ---- Ensembles marquee ------------------------------------------------------ */
-.marquee {
-  display: grid;
-  gap: var(--space-s);
-  padding-block: var(--space-l);
-  border-block: 1px solid var(--color-border-subtle);
-}
-
-.marquee__viewport {
-  overflow: hidden;
-  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-}
-
-.marquee__track {
-  display: flex;
-  width: max-content;
-}
-
-.marquee__list {
-  display: flex;
-  flex: none;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.marquee__list li {
+.home-singing__photo { aspect-ratio: 4 / 5; }
+.home-singing__list { list-style: none; border-top: 1px solid var(--panel); }
+.home-singing__list li {
   display: flex;
   align-items: center;
+  gap: var(--space-s);
+  padding-block: 0.8rem;
+  border-bottom: 1px solid var(--panel);
+  font-size: var(--step-1);
   font-family: var(--font-display);
-  font-size: var(--step-3);
-  font-style: italic;
-  white-space: nowrap;
-  color: var(--text);
 }
-
-/* A thin upright rule between names. */
-.marquee__list li::after {
+.home-singing__list li::before {
   content: "";
-  width: 1px;
-  height: 0.9em;
-  margin-inline: var(--space-l);
-  background: var(--color-border-subtle);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .marquee__track {
-    animation: marquee 130s linear infinite; /* About 10s per name; keeps the speed steady as names are added. */
-  }
-
-  .marquee:hover .marquee__track {
-    animation-play-state: paused;
-  }
-}
-
-/* Reduced motion: no scrolling; the names wrap and the copy is hidden. */
-@media (prefers-reduced-motion: reduce) {
-  .marquee__track,
-  .marquee__list {
-    flex-wrap: wrap;
-    width: auto;
-    padding-inline: var(--gutter);
-  }
-
-  .marquee__list[aria-hidden] {
-    display: none;
-  }
-
-  .marquee__viewport {
-    mask-image: none;
-  }
-}
-
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-/* ---- Explore: three cards to the other pages ----------------------------------
-   Score and textbook pages sit as "paper" on moss, bleeding off the bottom, so the white page
-   never glares; the photo card is cropped to the same height. Text sits below, on the card. */
-.explore {
-  display: grid;
-  gap: var(--space-s);
-  margin-block-start: var(--space-m);
-  padding: 0;
-  list-style: none;
-}
-
-@media (min-width: 40rem) {
-  .explore {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-.explore__item {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  background: var(--color-surface);
-  border-radius: var(--radius-l);
-  transition: transform var(--dur-med) var(--ease-out), box-shadow var(--dur-med) var(--ease-out);
-}
-
-.explore__item:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-2);
-}
-
-.explore__media {
-  position: relative;
-  aspect-ratio: 16 / 10;
-  margin: 0;
-  overflow: hidden;
-  border-radius: 0;
-}
-
-.explore__media img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 20%;
-  transition: transform 1.4s var(--ease-out);
-}
-
-.explore__item:hover .explore__media img {
-  transform: scale(1.05);
-}
-
-.explore__media--paper {
-  background: var(--panel);
-}
-
-.explore__media--paper picture {
-  position: absolute;
-  inset-inline: 0;
-  inset-block-start: 9%;
-  width: 78%;
-  margin-inline: auto;
-}
-
-.explore__media--paper img {
-  height: auto;
-  border-radius: var(--radius-s);
-  box-shadow: var(--shadow-3);
-  filter: brightness(0.92);
-  transform: rotate(-2deg);
-  transition: transform var(--dur-slow) var(--ease-out);
-}
-
-.explore__item:hover .explore__media--paper img {
-  transform: rotate(0deg) translateY(-4%);
-}
-
-.explore__text {
-  display: grid;
-  gap: var(--space-3xs);
-  padding: var(--space-s) var(--space-m) var(--space-m);
-}
-
-.explore__text h3 {
-  font-size: var(--step-1);
-}
-
-.explore__text h3 a {
-  color: var(--text);
-  text-decoration: none;
-}
-
-/* The whole card is the link. */
-.explore__text h3 a::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-}
-
-.explore__text h3 a::after {
-  content: "→";
-  display: inline-block;
-  margin-inline-start: 0.3em;
-  color: var(--accent);
-  transition: transform var(--dur-med) var(--ease-out);
-}
-
-.explore__item:hover h3 a::after {
-  transform: translateX(4px);
-}
-
-.explore__item:has(a:focus-visible) {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
-.explore__text h3 a:focus-visible {
-  outline: none;
-}
-
-.explore__text p {
-  color: var(--text-muted);
-  font-size: var(--step--1);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .explore__item,
-  .explore__item:hover,
-  .explore__item:hover .explore__media img {
-    transform: none;
-  }
-}
-
-/* ---- Featured scores: staggered, the second set a little lower ------------ */
-.featured .work-card:nth-child(even) {
-  margin-block-start: var(--space-l);
-}
-
-/* ---- Photo strip: a row you scroll sideways --------------------------------- */
-.strip {
-  display: flex;
-  gap: var(--space-s);
-  margin: 0;
-  padding: var(--space-2xs) max(var(--gutter), (100% - var(--page-max)) / 2) var(--space-s);
-  list-style: none;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-padding-inline: max(var(--gutter), (100% - var(--page-max)) / 2);
-  scrollbar-width: thin;
-  scrollbar-color: var(--panel) transparent;
-}
-
-/* With a mouse the strip can be dragged (home.js). */
-@media (hover: hover) and (pointer: fine) {
-  .strip {
-    cursor: grab;
-  }
-
-  .strip.is-dragging {
-    cursor: grabbing;
-    scroll-snap-type: none;
-    user-select: none;
-  }
-}
-
-.strip:focus-visible {
-  outline-offset: -4px;
-}
-
-.strip > li {
-  flex: none;
-  scroll-snap-align: start;
-}
-
-.strip .photo {
-  height: clamp(16rem, 34vw, 26rem);
-  border-radius: var(--radius-l);
-}
-
-.strip .photo img {
-  width: auto;
-  height: 100%;
-}
-
-.strip__button {
-  display: inline-grid;
-  place-items: center;
-  width: 2.75rem;
-  aspect-ratio: 1;
-  border: 1.5px solid var(--panel-200);
+  width: 0.45rem;
+  height: 0.45rem;
   border-radius: 50%;
-  background: none;
-  color: var(--text);
-  font-size: var(--step-1);
-  cursor: pointer;
-  transition: border-color var(--dur-med) ease, background-color var(--dur-med) ease, transform var(--dur-med) var(--ease-out);
+  background: var(--accent);
+  flex-shrink: 0;
+  transition: transform var(--dur-med) var(--ease-spring);
+}
+.home-singing__list li:hover::before { transform: scale(1.8); }
+.home-singing__list span { transition: transform var(--dur-med) var(--ease-out); }
+.home-singing__list li:hover span { transform: translateX(0.4rem); }
+
+/* ---- Upcoming (band) ------------------------------------------------- */
+.upcoming .events { max-width: 64rem; }
+
+/* ---- Scores ---------------------------------------------------------- */
+.score-grid {
+  display: grid;
+  gap: var(--space-l) var(--space-m);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+}
+.score-grid__note { margin-top: var(--space-l); }
+
+.score-card { border-radius: var(--radius-l); padding: var(--space-s); background: var(--ground-850); transition: transform 700ms var(--ease-out), box-shadow 700ms var(--ease-out); }
+.score-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-3); }
+.score-card__media { aspect-ratio: 2550 / 3300; box-shadow: var(--shadow-1); border-radius: var(--radius-s); }
+.score-card__media img { height: 100%; object-fit: cover; }
+.score-card__body { display: grid; gap: 0.35rem; padding: var(--space-s) 0.25rem 0.25rem; }
+.score-card h3 { font-size: var(--step-1); line-height: 1.2; }
+
+
+
+/* ---- Textbook -------------------------------------------------------- */
+.home-book { display: grid; gap: var(--space-xl); align-items: center; }
+@media (min-width: 56rem) {
+  .home-book { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: var(--space-3xl); }
 }
 
-.strip__button:hover {
-  border-color: var(--accent);
-  background: var(--ground-800);
-  transform: scale(1.06);
-}
-
-.strip__button:disabled {
-  opacity: 0.4;
-  cursor: default;
-  transform: none;
-}
-
-.strip__controls {
-  align-items: center;
-}
-
-/* Bio teaser: give the arch room. */
-.bio-teaser .arch {
-  margin-block: var(--space-m);
-}
-
-/* The portrait drifts in very slowly, as if breathing. */
-@media (prefers-reduced-motion: no-preference) {
-  .arch img {
-    animation: breathe 18s ease-in-out infinite alternate;
-  }
-}
-
-@keyframes breathe {
-  to {
-    scale: 1.06;
-  }
-}
+/* ---- About ----------------------------------------------------------- */
+.home-about__photo { aspect-ratio: 4 / 5; max-width: 30rem; justify-self: end; width: 100%; }
+.home-about p:not(.eyebrow) { font-size: var(--step-1); line-height: 1.5; max-width: 34ch; }
