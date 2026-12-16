@@ -77,32 +77,37 @@
   .hero__name .staff { right: calc(var(--gutter) * -1); }
 }
 
-/* Scroll cue: a thin line that drops through a ring, bottom right. */
-.hero__scroll {
+/* Two ways in, set small in the bottom-right corner like a gallery placard. */
+.hero__index {
   position: absolute;
   z-index: 3;
   right: var(--gutter);
-  bottom: var(--space-l);
+  bottom: var(--space-xl);
   display: grid;
-  place-items: center;
-  width: 3rem;
-  height: 3rem;
-  border: 1px solid var(--band-line);
-  border-radius: 50%;
-  transition: border-color var(--dur-med);
+  gap: 0.9rem;
+  justify-items: end;
 }
-.hero__scroll:hover { border-color: var(--band-accent); }
-.hero__scroll span {
-  width: 1px;
-  height: 1.1rem;
-  background: var(--band-accent);
-  animation: scroll-cue 2.2s var(--ease-in-out) infinite;
+.hero__index a {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 0.25rem;
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--on-band);
+  text-decoration: none;
 }
-@keyframes scroll-cue {
-  0% { transform: scaleY(0); transform-origin: top; }
-  45% { transform: scaleY(1); transform-origin: top; }
-  55% { transform: scaleY(1); transform-origin: bottom; }
-  100% { transform: scaleY(0); transform-origin: bottom; }
+.hero__index i { display: block; width: 2.5rem; height: 1px; background: var(--band-accent); transition: width 600ms var(--ease-out); }
+.hero__index span { transition: color var(--dur-med) var(--ease-out); }
+.hero__index a:hover i, .hero__index a:focus-visible i { width: 5rem; }
+.hero__index a:hover span, .hero__index a:focus-visible span { color: var(--band-accent); }
+@media (max-width: 56rem) {
+  .hero__inner { padding-bottom: var(--space-l); }
+  .hero__index { position: relative; right: auto; bottom: auto; justify-items: start; padding: 0 var(--gutter) var(--space-2xl); }
+  .hero__index a { flex-direction: row; }
 }
 
 /* As the hero leaves, the name lifts and fades (scroll-driven, where supported). */
