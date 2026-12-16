@@ -129,11 +129,11 @@
   align-items: center;
 }
 @media (min-width: 56rem) {
-  .home-singing { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: var(--space-3xl); }
+  .home-singing { grid-template-columns: minmax(0, 36rem) minmax(0, 30rem); justify-content: center; gap: var(--space-2xl); }
 }
-.home-singing__photo { aspect-ratio: 4 / 5; }
+.home-singing__photo { aspect-ratio: 4 / 3; }
+.home-singing__photo img { object-position: 38% 50%; }
 .home-singing__list { list-style: none; border-top: 1px solid var(--panel); }
-.home-singing__list + .cluster { margin-top: var(--space-l); }
 .home-singing__list li {
   display: flex;
   align-items: center;
@@ -197,7 +197,7 @@
 }
 
 /* ---- About ----------------------------------------------------------- */
-.home-about__photo { aspect-ratio: 4 / 5; max-width: 30rem; justify-self: end; width: 100%; }
+.home-about__photo { aspect-ratio: 4 / 5; }
 .home-about p:not(.eyebrow) { font-size: var(--step-1); line-height: 1.5; max-width: 42ch; }
 /* The portrait's pale studio backdrop takes on the section's Almond tint. */
 .home-about__photo > picture { mix-blend-mode: multiply; }

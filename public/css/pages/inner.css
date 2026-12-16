@@ -103,7 +103,7 @@
 .roles strong { font-family: var(--font-display); font-size: var(--step-1); font-weight: 500; line-height: 1.2; }
 .roles span { font-family: var(--font-ui); font-size: var(--step--1); color: var(--text-muted); }
 
-.conducting__photo { aspect-ratio: 4 / 5; max-width: 30rem; }
+.conducting__photo { aspect-ratio: 4 / 5; }
 
 .short-bio {
   display: grid;

@@ -75,7 +75,7 @@
 .support__card:hover { border-color: var(--band-accent); transform: translateY(-3px); }
 .support__price { font-family: var(--font-ui); color: var(--on-band-muted); }
 .support__price span { font-family: var(--font-display); font-size: var(--step-4); line-height: 1; color: var(--on-band); margin-right: 0.3rem; }
-.support__card .button { justify-self: start; }
+.support__card .button { justify-self: start; margin-top: var(--space-xs); }
 .support .segmented { background: var(--band); border-color: var(--band-line); }
 .support .segmented label:has(input:checked) { background: var(--on-band); color: var(--band); }
 .support .input { background: var(--band); color: var(--on-band); border-color: var(--on-band-muted); }
