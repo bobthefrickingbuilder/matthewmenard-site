@@ -98,13 +98,30 @@
 .nav__list a[aria-current]::after { transform: scaleX(1); transform-origin: left; }
 .nav__list a[aria-current] { color: var(--accent); }
 
-.nav__cta .button { padding: 0.6rem 1.15rem; color: var(--btn-fg); }
-.nav__cta .button:hover { color: var(--btn-hover-fg, var(--color-bg)); }
-.site-header.is-over-band .nav__cta .button--primary {
-  background: var(--on-band);
-  color: var(--band);
-  border-color: var(--on-band);
+/* "Book Matthew": not a pill but a line from a concert programme, set off by a thin rule. */
+.nav__cta { padding-left: clamp(0.9rem, 0.2rem + 1.6vw, 2rem); border-left: 1px solid color-mix(in srgb, currentColor 25%, transparent); }
+.book-link {
+  display: inline-flex !important;
+  align-items: baseline;
+  gap: 0.45rem;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-style: italic;
+  letter-spacing: 0;
 }
+.book-link__arrow {
+  font-family: var(--font-ui);
+  font-style: normal;
+  font-size: 0.95em;
+  color: var(--spark);
+  transition: transform var(--dur-med) var(--ease-spring);
+}
+.book-link:hover .book-link__arrow { transform: translateX(0.35rem); }
+.nav__list a.book-link::after { background: var(--spark); height: 2px; }
+.site-header.is-over-band .book-link__arrow, .band .book-link__arrow { color: var(--band-accent); }
+.site-header.is-over-band .nav__list a.book-link::after { background: var(--band-accent); }
+.book-link--large { font-size: var(--step-2); color: var(--on-band); text-decoration: none; }
+.book-link--large .book-link__arrow { color: var(--band-accent); }
 
 .menu-toggle {
   display: none;
