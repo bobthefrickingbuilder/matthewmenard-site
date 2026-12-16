@@ -13,7 +13,8 @@
     "site-shots": "node scripts/site-shots.mjs",
     "partials": "node scripts/partials.mjs",
     "icons": "node scripts/icons.mjs",
-    "sitemap": "node scripts/sitemap.mjs"
+    "sitemap": "node scripts/sitemap.mjs",
+    "schemes": "node scripts/schemes.mjs"
   },
   "engines": {
     "node": ">=20"
