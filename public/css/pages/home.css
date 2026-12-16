@@ -77,37 +77,8 @@
   .hero__name .staff { right: calc(var(--gutter) * -1); }
 }
 
-/* Two ways in, set small in the bottom-right corner like a gallery placard. */
-.hero__index {
-  position: absolute;
-  z-index: 3;
-  right: var(--gutter);
-  bottom: var(--space-xl);
-  display: grid;
-  gap: 0.9rem;
-  justify-items: end;
-}
-.hero__index a {
-  display: inline-flex;
-  align-items: center;
-  gap: 1rem;
-  padding-block: 0.25rem;
-  font-family: var(--font-ui);
-  font-size: 0.9rem;
-  font-weight: 600;
-  letter-spacing: var(--tracking-caps);
-  text-transform: uppercase;
-  color: var(--on-band);
-  text-decoration: none;
-}
-.hero__index i { display: block; width: 2.5rem; height: 1px; background: var(--band-accent); transition: width 600ms var(--ease-out); }
-.hero__index span { transition: color var(--dur-med) var(--ease-out); }
-.hero__index a:hover i, .hero__index a:focus-visible i { width: 5rem; }
-.hero__index a:hover span, .hero__index a:focus-visible span { color: var(--band-accent); }
 @media (max-width: 56rem) {
   .hero__inner { padding-bottom: var(--space-l); }
-  .hero__index { position: relative; right: auto; bottom: auto; justify-items: start; padding: 0 var(--gutter) var(--space-2xl); }
-  .hero__index a { flex-direction: row; }
 }
 
 /* As the hero leaves, the name lifts and fades (scroll-driven, where supported). */
@@ -158,20 +129,6 @@
 
 /* ---- Upcoming (band) ------------------------------------------------- */
 .upcoming .events { max-width: 64rem; }
-.upcoming:has(.events__empty-row) { padding-block: var(--space-xl); }
-.upcoming:has(.events__empty-row) .wrapper {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-s) var(--space-xl);
-}
-.upcoming:has(.events__empty-row) .section-head { margin: 0; }
-.upcoming:has(.events__empty-row) .section-head > .link-arrow { display: none; }
-.upcoming:has(.events__empty-row) .events { flex: 1 1 24rem; max-width: 36rem; }
-.upcoming:has(.events__empty-row) .events__empty-row { padding: 0; border: 0; }
-.upcoming:has(.events__empty-row) .events__empty, .upcoming:has(.events__empty-row) .events__empty a { font-size: var(--step-1); }
-.upcoming .events__empty a { color: var(--band-accent); text-decoration: underline; text-underline-offset: 0.2em; }
 
 /* ---- Scores ---------------------------------------------------------- */
 .score-grid {
