@@ -29,7 +29,6 @@
   <link rel="stylesheet" href="/css/components.css">
   <link rel="stylesheet" href="/css/pages/home.css">
   <script type="module" src="/js/nav.js"></script>
-  <script type="module" src="/js/home.js"></script>
   <script type="module" src="/js/performances.js"></script>
 </head>
 <body>
@@ -96,13 +95,14 @@
             <h1 id="hero-title" class="hero__title" data-split>Matthew <em>Menard</em></h1>
           </div>
           <p class="hero__lead" data-reveal data-delay="500">Singer and composer.</p>
-          <div class="cluster hero__actions" data-reveal data-delay="700">
-            <a class="button button--primary magnetic" href="/contact?topic=booking"><span class="button__label">Book Matthew</span></a>
-            <a class="button magnetic" href="/compositions"><span class="button__label">Browse scores</span></a>
-          </div>
         </div>
       </div>
-      <a class="hero__scroll" href="#marquee" aria-label="Scroll to the rest of the page"><span aria-hidden="true"></span></a>
+      <nav class="hero__programme" aria-label="Start here">
+        <ol class="wrapper" data-stagger>
+          <li><a href="/contact?topic=booking"><span class="hero__num" aria-hidden="true">I.</span><span class="hero__act">Book Matthew to sing</span><span class="hero__note">Oratorio, opera, recitals, and services</span></a></li>
+          <li><a href="/compositions"><span class="hero__num" aria-hidden="true">II.</span><span class="hero__act">Scores for choirs and singers</span><span class="hero__note">PDF downloads, ready right away</span></a></li>
+        </ol>
+      </nav>
     </section>
 
     <section class="marquee" id="marquee" aria-labelledby="marquee-title">
@@ -205,7 +205,7 @@
           </div>
           <div class="score-card__body">
             <p class="eyebrow">Art song</p>
-            <h3><a href="/compositions/when-i-am-dead"><em>When I am dead, my dearest</em></a></h3>
+            <h3><a href="/compositions/when-i-am-dead"><em>When I am&nbsp;dead, my&nbsp;dearest</em></a></h3>
             <p class="meta">Bass voice and piano · $4.00</p>
           </div>
         </article>

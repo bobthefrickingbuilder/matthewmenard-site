@@ -5,15 +5,16 @@
   position: relative;
   min-height: 100svh;
   display: grid;
-  align-items: end;
+  grid-template-rows: 1fr auto;
   overflow: hidden;
   isolation: isolate;
 }
 .hero__inner {
   position: relative;
   z-index: 2;
+  align-self: end;
   padding-top: calc(var(--header-h) + var(--space-2xl));
-  padding-bottom: var(--space-2xl);
+  padding-bottom: var(--space-xl);
 }
 .hero__text { max-width: 52rem; }
 .hero__name { position: relative; margin-block: var(--space-m) var(--space-l); }
@@ -39,7 +40,6 @@
   font-size: var(--step-2);
   font-style: italic;
   color: var(--on-band-muted);
-  margin-bottom: var(--space-l);
 }
 
 .hero__photo {
@@ -49,15 +49,23 @@
   width: min(46vw, 44rem);
   overflow: hidden;
 }
-.hero__photo-inner { position: absolute; inset: -6% 0; }
-.hero__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
+.hero__photo-inner {
+  position: absolute;
+  inset: 0 0 -6%;
+  /* Fades in below the header, so the nav never sits on the face. */
+  -webkit-mask-image: linear-gradient(180deg, transparent calc(var(--header-h) * 0.6), currentColor calc(var(--header-h) + 7rem));
+  mask-image: linear-gradient(180deg, transparent calc(var(--header-h) * 0.6), currentColor calc(var(--header-h) + 7rem));
+}
+.hero__photo picture { display: block; height: 100%; }
+.hero__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 4%; }
 .hero__photo::after {
   content: "";
   position: absolute;
   inset: 0;
   background:
+    linear-gradient(180deg, color-mix(in srgb, var(--band) 85%, transparent) 0, transparent calc(var(--header-h) + 5rem)),
     linear-gradient(90deg, var(--band) 0%, color-mix(in srgb, var(--band) 40%, transparent) 30%, transparent 60%),
-    linear-gradient(0deg, color-mix(in srgb, var(--band) 70%, transparent) 0%, transparent 35%);
+    linear-gradient(0deg, var(--band) 0%, color-mix(in srgb, var(--band) 70%, transparent) 18%, transparent 45%);
 }
 
 @media (max-width: 56rem) {
@@ -70,34 +78,71 @@
   .hero__name .staff { right: calc(var(--gutter) * -1); }
 }
 
-.hero__scroll {
-  position: absolute;
-  z-index: 3;
-  right: var(--gutter);
-  bottom: var(--space-l);
+/* The two ways in, set like a concert programme along the foot of the hero. */
+.hero__programme { position: relative; z-index: 2; border-top: 1px solid var(--band-line); }
+.hero__programme ol {
+  list-style: none;
   display: grid;
-  place-items: center;
-  width: 3rem;
-  height: 3rem;
-  border: 1px solid var(--band-line);
-  border-radius: 50%;
-  transition: opacity var(--dur-med), border-color var(--dur-med);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
 }
-.hero__scroll:hover { border-color: var(--on-band); }
-.hero__scroll span {
-  width: 1px;
-  height: 1.1rem;
-  background: var(--on-band);
-  animation: scroll-cue 2.2s var(--ease-in-out) infinite;
-  transform-origin: top;
+.hero__programme li + li { border-top: 1px solid var(--band-line); }
+@media (min-width: 48rem) {
+  .hero__programme li + li { border-top: 0; border-left: 1px solid var(--band-line); padding-left: var(--space-l); }
 }
-.hero__scroll.is-gone { opacity: 0; pointer-events: none; }
-@keyframes scroll-cue {
-  0% { transform: scaleY(0); transform-origin: top; }
-  45% { transform: scaleY(1); transform-origin: top; }
-  55% { transform: scaleY(1); transform-origin: bottom; }
-  100% { transform: scaleY(0); transform-origin: bottom; }
+.hero__programme a {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas: "num act arrow" ". note .";
+  column-gap: var(--space-s);
+  align-items: baseline;
+  padding-block: var(--space-m) var(--space-l);
+  color: var(--on-band);
+  text-decoration: none;
 }
+.hero__num {
+  grid-area: num;
+  min-width: 1.6em;
+  font-family: var(--font-ui);
+  font-size: var(--step--1);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--band-accent);
+}
+.hero__act {
+  grid-area: act;
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-style: italic;
+  line-height: 1.15;
+}
+.hero__note { grid-area: note; margin-top: 0.3rem; font-family: var(--font-ui); font-size: var(--step--1); color: var(--on-band-muted); }
+.hero__programme a::after {
+  content: "→";
+  grid-area: arrow;
+  margin-right: var(--space-s);
+  font-family: var(--font-ui);
+  font-size: var(--step-1);
+  color: var(--band-accent);
+  transition: transform var(--dur-med) var(--ease-spring);
+}
+/* A rule draws in along the top of the line on hover, in orange. */
+.hero__programme a::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: 2px;
+  background: var(--band-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 700ms var(--ease-out);
+}
+.hero__programme a:hover::before, .hero__programme a:focus-visible::before { transform: none; }
+.hero__programme a:hover::after { transform: translateX(0.5rem); }
+.hero__programme a:hover .hero__act { color: var(--band-accent); }
+.hero__act { transition: color var(--dur-med) var(--ease-out); }
 
 /* As the hero leaves, the name lifts and fades (scroll-driven, where supported). */
 @supports (animation-timeline: view()) {
@@ -146,6 +191,20 @@
 
 /* ---- Upcoming (band) ------------------------------------------------- */
 .upcoming .events { max-width: 64rem; }
+.upcoming:has(.events__empty-row) { padding-block: var(--space-xl); }
+.upcoming:has(.events__empty-row) .wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-s) var(--space-xl);
+}
+.upcoming:has(.events__empty-row) .section-head { margin: 0; }
+.upcoming:has(.events__empty-row) .section-head > .link-arrow { display: none; }
+.upcoming:has(.events__empty-row) .events { flex: 1 1 24rem; max-width: 36rem; }
+.upcoming:has(.events__empty-row) .events__empty-row { padding: 0; border: 0; }
+.upcoming:has(.events__empty-row) .events__empty, .upcoming:has(.events__empty-row) .events__empty a { font-size: var(--step-1); }
+.upcoming .events__empty a { color: var(--band-accent); text-decoration: underline; text-underline-offset: 0.2em; }
 
 /* ---- Scores ---------------------------------------------------------- */
 .score-grid {
@@ -160,7 +219,7 @@
 .score-card__media { aspect-ratio: 2550 / 3300; box-shadow: var(--shadow-1); border-radius: var(--radius-s); }
 .score-card__media img { height: 100%; object-fit: cover; }
 .score-card__body { display: grid; gap: 0.35rem; padding: var(--space-s) 0.25rem 0.25rem; }
-.score-card h3 { font-size: var(--step-1); line-height: 1.2; }
+.score-card h3 { font-size: clamp(1.2rem, 1.1rem + 0.4vw, 1.45rem); line-height: 1.2; text-wrap: balance; }
 
 
 
