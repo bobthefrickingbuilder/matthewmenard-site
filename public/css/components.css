@@ -291,7 +291,6 @@
     color var(--dur-med) var(--ease-out),
     border-color var(--dur-med) var(--ease-out),
     background-color var(--dur-med) var(--ease-out),
-    transform 600ms var(--ease-spring),
     box-shadow var(--dur-med) var(--ease-out);
 }
 /* Fill wipes up from the bottom on hover (liquid fill, webassets 073, kept calm). */
@@ -307,9 +306,9 @@
 }
 .button:hover::before { transform: none; }
 .button:hover { color: var(--btn-hover-fg, var(--color-bg)); border-color: var(--btn-hover-bg, var(--color-text)); }
-.button:active { transform: scale(0.97); }
 .button[disabled] { opacity: 0.55; pointer-events: none; }
-.button__label { display: inline-block; transition: transform 600ms var(--ease-spring); }
+/* Buttons stay put: only the fill moves. */
+.button__label { display: inline-block; }
 
 .button--primary {
   --btn-bg: var(--spark);

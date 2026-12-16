@@ -133,6 +133,7 @@
 }
 .home-singing__photo { aspect-ratio: 4 / 5; }
 .home-singing__list { list-style: none; border-top: 1px solid var(--panel); }
+.home-singing__list + .cluster { margin-top: var(--space-l); }
 .home-singing__list li {
   display: flex;
   align-items: center;
