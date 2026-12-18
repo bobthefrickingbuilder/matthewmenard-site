@@ -6,7 +6,7 @@
 // date is required (YYYY-MM-DD). title is required. ensemble, venue, and url are optional.
 
 export default [
-  { date: "2026-12-20", title: "Lessons and Carols" },
+  { date: "2026-12-20", title: "Lessons and Carols", ensemble: "St. Joseph’s Parish Choir", venue: "St. Joseph’s Parish, Ottawa", url: "https://www.st-josephs.ca/calendar" },
   { date: "2026-12-24", title: "Christmas Eve Concert", ensemble: "Capital Chamber Choir", url: "https://capitalchamberchoir.ca/" },
   { date: "2027-01-31", title: "Young Maestros’ Showcase", ensemble: "Ottawa Regional Youth Choir", venue: "St. Joseph’s Parish, Ottawa", url: "https://oryc.ca/event/young-maestros-showcase/" },
   { date: "2027-03-07", title: "Songs for St. Joe’s Supper Table", ensemble: "Ottawa Regional Youth Choir", venue: "St. Joseph’s Parish, Ottawa", url: "https://oryc.ca/event/st-joes-supper-table-concert/" },
