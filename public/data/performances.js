@@ -7,7 +7,7 @@
 
 export default [
   { date: "2026-12-20", title: "Lessons and Carols" },
-  { date: "2026-12-24", title: "Christmas Eve Concert", ensemble: "Capital Chamber Choir" },
+  { date: "2026-12-24", title: "Christmas Eve Concert", ensemble: "Capital Chamber Choir", url: "https://capitalchamberchoir.ca/" },
   { date: "2027-01-31", title: "Young Maestros’ Showcase", ensemble: "Ottawa Regional Youth Choir", venue: "St. Joseph’s Parish, Ottawa", url: "https://oryc.ca/event/young-maestros-showcase/" },
   { date: "2027-03-07", title: "Songs for St. Joe’s Supper Table", ensemble: "Ottawa Regional Youth Choir", venue: "St. Joseph’s Parish, Ottawa", url: "https://oryc.ca/event/st-joes-supper-table-concert/" },
   { date: "2027-04-25", title: "From Darkness to Light: Rachmaninoff and Gjeilo", ensemble: "Ottawa Regional Youth Choir", venue: "St. Joseph’s Parish, Ottawa", url: "https://oryc.ca/event/from-darkness-to-light/" },

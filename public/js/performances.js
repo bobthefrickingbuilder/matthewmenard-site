@@ -29,7 +29,16 @@ for (const list of document.querySelectorAll("[data-performances]")) {
       const body = document.createElement("div");
       const title = document.createElement(p.url ? "a" : "strong");
       title.textContent = p.title;
-      if (p.url) title.href = p.url;
+      if (p.url) {
+        title.href = p.url;
+        title.target = "_blank";
+        title.rel = "noopener";
+        const arrow = document.createElement("span");
+        arrow.className = "events__arrow";
+        arrow.setAttribute("aria-hidden", "true");
+        arrow.textContent = "↗";
+        title.append(arrow);
+      }
       body.append(title);
       const detail = [p.ensemble, p.venue].filter(Boolean).join(" · ");
       if (detail) {
